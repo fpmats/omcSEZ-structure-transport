@@ -1,0 +1,1565 @@
+
+   OpenMP run-time library returned nthreads = 28
+
+ egrad (scc-wj3) : TURBOMOLE rev. V7-7-1 compiled 3 Feb 2023 at 10:13:59
+ Copyright (C) 2023 TURBOMOLE GmbH, Karlsruhe
+
+
+    2024-07-24 23:14:10.952 
+
+
+
+
+                               e g r a d
+
+                             TURBOMOLE GmbH
+
+
+             integral direct evaluation of excited state
+                     and polarizability gradients
+                 and first-order nonadiabatic couplings
+
+
+
+          OpenMP Shared-Memory Parallelization: 28 CPUs.
+
+            By: Yannick J. Franzke and Christof Holzer
+
+
+
+          references (see also programs escf, dscf and ridft) 
+
+          review 
+          F. Furche and D. Rappoport,  
+          "Density functional methods for excited states: 
+          equilibrium structure and electronic spectra",
+          ch. III of "Computational Photochemistry", ed. by 
+          M. Olivucci, vol. 16 of "Theoretical and Computational 
+          Chemistry", Elsevier, Amsterdam, 2005.
+
+          nonorthonormal Krylov space methods 
+          F. Furche, B. T. Krull, B. D. Nguyen, J. Kwon, 
+          J. Chem. Phys. 144 (2016), 174105.
+
+          RI-J method 
+          D. Rappoport and F. Furche, 
+          J. Chem. Phys. 122 (2005), 064105.
+
+          Lagrangian method, implementation, benchmarks 
+          F. Furche and R. Ahlrichs,
+          J. Chem. Phys. 117 (2002), 7433;
+          J. Chem. Phys. 121 (2004), 12772 (E).
+
+          Polarizability derivatives, Raman intensities 
+          D. Rappoport and F. Furche, 
+          J. Chem. Phys. 126 (2007), 201104.
+
+          First-order nonadiabatic couplings 
+          R. Send and F. Furche, 
+          J. Chem. Phys. 132 (2010), 044107.
+                                     
+
+
+
+
+              +--------------------------------------------------+
+              | Atomic coordinate, charge and isotop information |
+              +--------------------------------------------------+
+
+                    atomic coordinates            atom    charge  isotop
+        284.49385101  306.81376854  119.97243037    h      1.000     0
+        283.36250000  307.70980000  118.47640000    c      6.000     0
+        284.29001549  309.50056805  117.97186457    h      1.000     0
+        283.12820000  305.98260000  116.18230000    c      6.000     0
+        282.13963720  304.22155971  116.68916656    h      1.000     0
+        281.97633856  306.88737745  114.70104304    h      1.000     0
+        286.68026325  302.99130225  114.91859490    n      7.000     0
+        285.74835289  301.35607525  115.26463251    h      1.000     0
+        285.68799237  305.38282426  115.17583427    c      6.000     0
+        289.09359596  303.16991851  114.14126419    c      6.000     0
+        290.33160606  301.57184142  113.77333869    h      1.000     0
+        289.69899125  305.57752401  113.88986106    n      7.000     0
+        287.61871389  306.97683054  114.52555279    c      6.000     0
+        287.63955316  309.02681716  114.49454884    h      1.000     0
+        281.49488027  308.17029652  119.26563968    h      1.000     0
+        290.86195734  319.91050028  107.45054803    h      1.000     0
+        291.65470000  317.99740000  107.27030000    c      6.000     0
+        291.48528643  317.04961593  109.11562512    h      1.000     0
+        290.31670000  316.50460000  105.19730000    c      6.000     0
+        290.59963194  317.41873713  103.34806716    h      1.000     0
+        291.10945422  314.58324941  105.03513629    h      1.000     0
+        286.91759780  316.25285634  105.43671266    s     16.000     0
+        293.68416682  318.16715756  106.83712355    h      1.000     0
+        299.26801178  318.35645767  114.96333517    h      1.000     0
+        300.46830000  317.02610000  116.01780000    c      6.000     0
+        301.54500366  318.11977413  117.42310015    h      1.000     0
+        298.90180000  314.96820000  117.27450000    c      6.000     0
+        297.62455155  314.07194197  115.89442377    h      1.000     0
+        300.13307437  313.47824839  118.05434430    h      1.000     0
+        297.03250473  316.30289109  119.82529076    s     16.000     0
+        301.84877012  316.19326456  114.71344584    h      1.000     0
+        301.46063431  314.86992899  111.38615681    h      1.000     0
+        302.59810000  313.85890000  109.98020000    c      6.000     0
+        303.75090481  312.44913676  110.98682763    h      1.000     0
+        300.88790000  312.63630000  108.01670000    c      6.000     0
+        299.70860910  314.07465095  107.08805274    h      1.000     0
+        302.00493446  311.73580023  106.50539429    h      1.000     0
+        300.04046886  308.29446546  109.77148726    n      7.000     0
+        301.79738837  307.63558777  109.39546145    h      1.000     0
+        299.16303357  310.67972611  109.17891182    c      6.000     0
+        298.19477379  306.96518083  110.90147956    c      6.000     0
+        298.38829393  305.01883038  111.53240797    h      1.000     0
+        296.13734005  308.35899087  111.09814708    n      7.000     0
+        296.69996564  310.67753974  110.04034542    c      6.000     0
+        295.29853274  312.17933246  109.95884778    h      1.000     0
+        303.89516088  315.22311884  109.09792456    h      1.000     0
+        292.86980000  306.96330000  112.63520000    fe    26.000     0
+        293.09705411  304.05591658  110.20745005    n      7.000     0
+        290.84700658  308.98771625  110.13101832    n      7.000     0
+        292.77017551  309.90667583  114.98720540    n      7.000     0
+        294.87534439  304.94632894  115.10790574    n      7.000     0
+        294.19459802  301.74916667  110.57482456    c      6.000     0
+        293.96951674  300.19085497  108.33787893    c      6.000     0
+        292.69664011  301.61742182  106.59207169    c      6.000     0
+        292.14934737  304.01163676  107.80660552    c      6.000     0
+        290.09871553  308.19756957  107.79379889    c      6.000     0
+        288.44151118  310.03321135  106.61896451    c      6.000     0
+        288.17558401  311.96535639  108.33349703    c      6.000     0
+        289.73435182  311.29072065  110.47855144    c      6.000     0
+        291.58125661  312.17657326  114.64135966    c      6.000     0
+        292.10359299  313.89078834  116.69504132    c      6.000     0
+        293.69264627  312.61172028  118.30182650    c      6.000     0
+        294.04335641  310.11969567  117.22025628    c      6.000     0
+        295.72878234  305.78058910  117.39721387    c      6.000     0
+        297.06640984  303.79045599  118.71908827    c      6.000     0
+        297.00676957  301.71842220  117.16728755    c      6.000     0
+        295.66118964  302.49162015  114.91578527    c      6.000     0
+        295.35263598  300.97389309  112.79833512    c      6.000     0
+        296.11777926  299.06234776  112.86736922    h      1.000     0
+        290.76090858  305.91997367  106.67479558    c      6.000     0
+        290.07155512  305.57676356  104.76419015    h      1.000     0
+        290.09176689  312.80644888  112.58341687    c      6.000     0
+        289.16883228  314.64444653  112.62030910    h      1.000     0
+        295.41317567  308.19339590  118.35785769    c      6.000     0
+        296.27688580  308.59055914  120.18418653    h      1.000     0
+        291.95512502  300.94762643  103.96088930    c      6.000     0
+        289.88856124  301.00136569  103.71262836    h      1.000     0
+        292.59391620  299.04030643  103.45218749    h      1.000     0
+        292.77231913  302.27252481  102.57890389    h      1.000     0
+        294.97274721  297.57066276  108.10234486    c      6.000     0
+        294.56434055  296.76556026  106.23429693    h      1.000     0
+        297.03691108  297.51378892  108.36914150    h      1.000     0
+        294.13812253  296.29917769  109.52441290    h      1.000     0
+        287.25158475  309.75138744  104.08248566    c      6.000     0
+        286.51868300  311.57725028  103.42078657    h      1.000     0
+        285.67243030  308.39290719  104.13372928    h      1.000     0
+        288.61398292  309.05746989  102.67211690    h      1.000     0
+        286.51385061  314.25699652  108.24790215    c      6.000     0
+        286.95473428  315.46633918  109.87968951    h      1.000     0
+        283.71231841  313.57176499  108.40022491    c      6.000     0
+        282.53017328  315.28292041  108.38339211    h      1.000     0
+        283.33228372  312.52901149  110.15929424    h      1.000     0
+        283.14484665  312.37290647  106.80016275    h      1.000     0
+        291.13192637  316.52683297  116.90041726    c      6.000     0
+        292.47709169  317.70520342  117.95453903    h      1.000     0
+        289.29774309  316.58859688  117.88739549    h      1.000     0
+        290.86295122  317.40065595  115.03464371    h      1.000     0
+        294.99932880  313.59030377  120.61075088    c      6.000     0
+        296.26950200  312.12121781  121.35649029    h      1.000     0
+        293.21451223  314.39098265  122.72792137    c      6.000     0
+        291.93246962  315.90657333  122.11659745    h      1.000     0
+        294.28688171  315.07569188  124.37205515    h      1.000     0
+        292.05645972  312.77126736  123.32694129    h      1.000     0
+        298.22970631  304.05983547  121.26763510    c      6.000     0
+        299.14818272  302.30122584  121.87415751    h      1.000     0
+        296.80782077  304.55335063  122.70588166    h      1.000     0
+        299.67359890  305.55970436  121.29326712    h      1.000     0
+        298.09226251  299.15431685  117.58459253    c      6.000     0
+        299.52839241  298.68617627  116.15114863    h      1.000     0
+        299.00067579  299.00765361  119.44407018    h      1.000     0
+        296.62709735  297.67860195  117.48688189    h      1.000     0
+ 
+       center of nuclear mass  :  292.82458744  308.81391556  112.62806957
+       center of nuclear charge:  292.83792888  308.86168726  112.63318836
+
+   *************************************************************************
+   ironIII                                                                  
+   *************************************************************************
+
+
+
+              +--------------------------------------------------+
+              |               basis set information              |
+              +--------------------------------------------------+
+
+              we will work with the 1s 3p 5d 7f 9g ... basis set
+              ...i.e. with spherical basis functions...
+
+   type   atoms  prim   cont   basis
+   ---------------------------------------------------------------------------
+    h       56      7      5   def2-SVP   [2s1p|4s1p]
+    c       44     24     14   def2-SVP   [3s2p1d|7s4p1d]
+    n        8     24     14   def2-SVP   [3s2p1d|7s4p1d]
+    s        2     36     18   def2-SVP   [4s3p1d|10s7p1d]
+    fe       1     73     31   def2-SVP   [5s3p2d1f|14s9p5d1f]
+   ---------------------------------------------------------------------------
+   total:  111   1785   1075
+   ---------------------------------------------------------------------------
+
+   total number of primitive shells          :   76
+   total number of contracted shells         :  507
+   total number of cartesian basis functions : 1134
+   total number of SCF-basis functions       : 1075
+
+
+ residuum convergence criterium   :  0.10E-04
+
+
+ integral neglect threshold       :  0.29E-11
+ integral storage threshold THIZE :  0.10E-04
+ integral storage threshold THIME :         5
+
+
+  UHF mode switched on !
+ STATIC POLARIZABILITY CALCULATION
+
+            FOUND DFT-FLAG !
+
+ 
+             FOUND RI-J FLAG !
+ 
+  
+ AUXILIARY BASIS SET information:
+
+              we will work with the 1s 3p 5d 7f 9g ... basis set
+              ...i.e. with spherical basis functions...
+
+   type   atoms  prim   cont   basis
+   ---------------------------------------------------------------------------
+    h       56     16     11   def2-SVP   [3s1p1d|5s2p1d]
+    c       44     70     49   def2-SVP   [6s4p3d1f1g|12s5p4d2f1g]
+    n        8     70     49   def2-SVP   [6s4p3d1f1g|12s5p4d2f1g]
+    s        2     77     51   def2-SVP   [8s4p3d1f1g|14s5p5d2f1g]
+    fe       1    107     89   def2-SVP   [8s5p5d2f3g|19s5p5d3f3g]
+   ---------------------------------------------------------------------------
+   total:  111   4797   3355
+   ---------------------------------------------------------------------------
+
+   total number of primitive shells          :  118
+   total number of contracted shells         : 1117
+   total number of cartesian basis functions : 4088
+   total number of SCF-basis functions       : 3355
+
+
+ symmetry group of the molecule :   c1 
+
+ the group has the following generators :
+   c1(z)
+
+    1 symmetry operations found
+
+ there are 1 real representations :   a   
+
+ maximum number of shells which are related by symmetry :  1
+
+ 
+
+ determining totally symmetric integral contributions 
+    - equivalent to irreducible tensor elements - 
+ which can be formed within each triple of representations :
+
+             representation triple      contributions
+
+              a     a     a               1
+
+    mo occupation :
+   irrep   mo's   occupied
+    a     1075      217
+ 
+ number of basis functions   :  1075
+ number of occupied orbitals :   217
+ 
+ ALPHA-Occupation:                   217
+ BETA-Occupation :                   216
+  
+           ------------------
+           density functional
+           ------------------
+ PBE0 hybrid functional
+ exchange:    3/4 (LDA+PBE) + 1/4 HF
+ correlation: LDA (PW) + PBE
+ spherical integration : Lebedev's spherical grid
+ spherical gridsize    :                     4
+    i.e. gridpoints    :                   434
+  maximum batchsize    :                   100
+ value for diffuse not defined
+ radial integration    : Chebyshev 2nd kind (scaling 3)
+ radial gridsize       :                     6
+ integration cells     :                   111
+ partition function    : becke
+ partition sharpness   :                     3
+  
+ 
+ Derivatives of quadrature weights will be included
+ 
+  
+           ----------------------
+               RI - INFORMATION
+           ----------------------
+
+ biggest AO integral is expected to be    16.005642089
+
+ Threshold for integral neglect (rithr2):   0.29E-11
+ Threshold for integral neglect (rithr1):   0.29E-11
+
+ Contributions to RI integral batches: 
+  neglected integral batches:                 59431
+  direct contribution:                         9560
+  memory contribution:                 59787
+ Core memory available (ricore)            8000 MiB
+ Core memory needed for (P|Q) and Cholesky 86 MiB
+ Core memory used for integrals            7211 MiB
+  
+ ****************************************
+ Memory allocated for RIDFT 7297 MiB
+ ****************************************
+                                            
+  MOs are in ASCII format !
+
+
+ reading orbital data $uhfmo_alpha  from file alpha
+ orbital characterization : scfconv=7
+
+ reading orbital data $uhfmo_beta  from file beta
+ orbital characterization : scfconv=7
+ preparing DFT   numerical integration ....
+          Overall gridpoints after grid construction =       1025628
+ Ordering of quadrature gridpoints disabled.
+
+ Calculating ground state density on molecular grid
+
+ Integral of ground state total density: Na =   432.9998015292628    
+
+ Integral of ground state spin density:  Nb =  0.9999997378822553    
+
+
+
+ number of non-frozen orbitals          :  1075
+ number of non-frozen occupied orbitals :   217
+
+ number of non-frozen orbitals          :  1075
+ number of non-frozen occupied orbitals :   216
+
+                        -------------------
+                         excitation vector 
+                        -------------------
+
+
+ dimension of super-tensorspace: 1
+
+          IRREP   tensor space dimension   number of roots
+
+           a            371730                   3
+
+ maximum number of Davidson iterations set to   35
+
+
+ machine precision:  2.22D-16
+
+
+ logfile dipl_a    will be constructed
+
+
+
+
+                       Nonorthonormal Krylov Space Iteration
+
+
+ total number of roots to be determined: 3
+
+
+ maximum core memory set to       224000 MB,
+ corresponding to    11387 vectors in CAO basis
+
+
+ maximum number of simultaneously treated vectors (including degeneracy):        3
+
+
+ Iteration IRREP Converged      Max. Euclidean
+                 roots          residual norm
+
+    1       a        0        5.037119466561008D+00
+ 
+    2       a        0        1.642081588526715D+00
+ 
+    3       a        0        6.731775706602541D-01
+ 
+    4       a        0        2.239114744066616D-01
+ 
+    5       a        0        8.532946070155906D-02
+ 
+    6       a        0        4.168776850249909D-02
+ 
+    7       a        0        3.884811818445293D-02
+ 
+    8       a        0        4.752549430795257D-02
+ 
+    9       a        0        4.421463436596158D-02
+ 
+   10       a        0        3.361702285484470D-02
+ 
+   11       a        0        2.195577020395625D-02
+ 
+   12       a        0        1.501618577273881D-02
+ 
+   13       a        0        1.096446264273527D-02
+ 
+   14       a        0        8.587424454377419D-03
+ 
+   15       a        0        6.982942242716368D-03
+ 
+   16       a        0        5.603838053381782D-03
+ 
+   17       a        0        4.448309621967568D-03
+ 
+   18       a        0        2.753513852910723D-03
+ 
+   19       a        0        1.763087150601263D-03
+ 
+   20       a        0        9.272401636798339D-04
+ 
+   21       a        0        5.511801831030487D-04
+ 
+   22       a        0        3.427196518054263D-04
+ 
+   23       a        0        2.452135656727475D-04
+ 
+   24       a        0        1.975357774735885D-04
+ 
+   25       a        0        1.408260371021743D-04
+ 
+   26       a        0        7.552988189094464D-05
+ 
+   27       a        1        3.573739296970480D-05
+ 
+   28       a        1        1.489318194103866D-05
+ 
+   29       a        3        7.884609969899230D-06
+ 
+
+ converged!
+
+ Eigenpairs written on logfile dipl_a   
+
+
+
+ IRREP   Vector     Frequency            Euclidean residual norm
+
+  a         1    0.000000000000000D+00    6.147839939450145D-06
+            2    0.000000000000000D+00    4.204142883987496D-06
+            3    0.000000000000000D+00    7.884609969899230D-06
+
+
+
+ Irreducible components of electric dipole vector:
+
+ IRREP column      x          y          z
+
+  a       1      1.000      0.000      0.000
+  a       1      0.000      1.000      0.000
+  a       1      0.000      0.000      1.000
+
+ Irreducible components of magnetic dipole vector:
+
+ IRREP column      x          y          z
+
+  a       1      1.000      0.000      0.000
+  a       1      0.000      1.000      0.000
+  a       1      0.000      0.000      1.000
+
+
+
+
+                           1st frequency
+
+
+ Frequency:                               0.000000000000000    
+
+ Frequency / eV:                          0.000000000000000    
+
+ Frequency / nm:                        inf; freq=0
+
+ Frequency / cm^(-1):                     0.000000000000000    
+
+
+ Electronic dipole polarizability (length representation):
+
+   xx     574.0347350900771    
+   yy     737.7055248317683       1/3*trace:         664.6284095214371    
+   zz     682.1449686424660    
+   xy    -68.71908279183020    
+   xz     92.02748159021166       Anisotropy:        252.8444922576079    
+   yz     34.51939277905136    
+
+
+ Electronic rotatory dispersion (length representation):
+
+ ## NOTE: since TM version 6.2 signs have been corrected ##
+
+   xx     396.3111902102607    
+   yy    -8.789959335595881       1/3*trace:        -28.43065175075876    
+   zz    -472.8131861269411    
+   xy     12664.47847309190    
+   yx    -13448.12243242469    
+   xz    -35822.12704729171       Anisotropy:        88069.78384554529    
+   zx     35061.34640561577    
+   yz     34945.29781828006    
+   zy    -33098.97230499263    
+
+   specific rotation [alpha] in deg*[dm(g/cc)]^(-1)   0.000000000000000    
+
+          IRREP   tensor space dimension   number of roots
+
+           a            371730                   3
+
+          IRREP   tensor space dimension   number of roots
+
+           a            371730                   3
+
+                       ----------------------
+                        CPKS right-hand side 
+                       ----------------------
+
+
+          IRREP   tensor space dimension   number of roots
+
+           a            371730                   6
+
+                          ----------------
+                           CPKS equations 
+                          ----------------
+
+
+ logfile rman_a    will be constructed
+
+
+
+
+                       Nonorthonormal Krylov Space Iteration
+
+
+ total number of roots to be determined: 6
+
+
+ maximum core memory set to       224000 MB,
+ corresponding to    11387 vectors in CAO basis
+
+
+ maximum number of simultaneously treated vectors (including degeneracy):        6
+
+
+ Iteration IRREP Converged      Max. Euclidean
+                 roots          residual norm
+
+    1       a        0        3.796989523163889D+00
+ 
+    2       a        0        8.747312846253659D-01
+ 
+    3       a        0        5.867562242463820D-01
+ 
+    4       a        0        9.335950487872035D-01
+ 
+    5       a        0        1.052570220165957D+00
+ 
+    6       a        0        5.368962033620687D-01
+ 
+    7       a        0        3.332743924272150D-01
+ 
+    8       a        0        2.533435727232998D-01
+ 
+    9       a        0        1.458106761917263D-01
+ 
+   10       a        0        8.266345477776696D-02
+ 
+   11       a        0        6.577913556221196D-02
+ 
+   12       a        0        6.069363501913859D-02
+ 
+   13       a        0        3.141483256322312D-02
+ 
+   14       a        0        1.677351776816836D-02
+ 
+   15       a        0        7.559994204777200D-03
+ 
+   16       a        0        3.196500116263645D-03
+ 
+   17       a        0        1.523321515372389D-03
+ 
+   18       a        0        6.420578039683111D-04
+ 
+   19       a        0        2.589023906288665D-04
+ 
+   20       a        1        1.088887070954310D-04
+ 
+   21       a        1        4.286681657730308D-05
+ 
+   22       a        3        1.791603048136833D-05
+ 
+   23       a        6        8.260830658927856D-06
+ 
+
+ converged!
+
+ Eigenpairs written on logfile rman_a   
+
+
+
+ IRREP   Vector     Frequency            Euclidean residual norm
+
+  a         1    0.000000000000000D+00    5.748321380692658D-06
+            2    0.000000000000000D+00    3.862371243788761D-06
+            3    0.000000000000000D+00    6.774457526483084D-06
+            4    0.000000000000000D+00    7.514220593360107D-06
+            5    0.000000000000000D+00    7.974070457694795D-06
+            6    0.000000000000000D+00    8.260830658927856D-06
+
+
+
+                          -------------------
+                           relaxed densities 
+                          -------------------
+
+
+    ----------------------------------------
+     S+T+V CONTRIBUTIONS TO POL. GRADIENT 
+    ----------------------------------------
+
+ 1e-integral 1st. derivatives will be neglected if expon. factor < 0.100000E-10
+
+
+    ----------------------------------------
+     DIPOLE CONTRIBUTION TO POL. GRADIENT   
+    ----------------------------------------
+  dipole integral derivatives will be neglected if
+  expon. factor < 0.100000E-09
+
+    -----------------------------------------------
+     TWO ELECTRON CONTRIBUTIONS TO POL. GRADIENT 
+    -----------------------------------------------
+
+ setting up bound for integral derivative estimation
+
+ increment for numerical differentiation : 0.00050000
+
+ biggest AO integral is expected to be    16.005642089
+ biggest cartesian 1st derivative AO integral is expected to be    52.990976098
+
+ biggest 1-particle AO density matrix element is expected to be  106.5244338327
+
+ core memory to be involved in 2e-gradient :
+   symmetry shell pair data              :         1
+   two particle density+dens. estimates  :    138778
+   derivative integrals                  :     63002
+   derivative integral bound             :    386334
+   totally                               :    449334
+
+
+ setting up bound for integral derivative estimation
+
+ increment for numerical differentiation : 0.00050000
+
+ biggest AO integral is expected to be    16.005642089
+ biggest cartesian 1st derivative AO integral is expected to be    52.990976098
+
+ 2e-integral 1st. derivatives will be neglected if expon. factor < 0.100000E-06
+ outer boundary for 2e-integral derivative neglection is 0.146876E-11
+
+ Integrated ground state density     :   432.9998015292614    
+
+ Integrated ground state spin density:  0.9999997378819820    
+
+
+          ------------------------------------------------------
+            cartesian derivatives of electronic polarizability  
+          ------------------------------------------------------
+
+                              --------------------
+                                 xx   component
+                              --------------------
+
+  ATOM            1 h            2 c            3 h            4 c 
+ d(alpha)/dx   0.8208235D+00 -0.2807259D+04  0.1480001D+01 -0.3927237D+04
+ d(alpha)/dy  -0.4785912D+00  0.5946913D+03  0.1516557D+01  0.1613463D+03
+ d(alpha)/dz   0.3886354D+00  0.8807845D+03 -0.8494754D+00  0.1052349D+04
+
+  ATOM            5 h            6 h            7 n            8 h 
+ d(alpha)/dx  -0.4606863D+01 -0.7000971D+01  0.3333599D+01 -0.3340398D+01
+ d(alpha)/dy  -0.4313251D+01  0.2643926D+01 -0.4321619D+01 -0.3110748D+01
+ d(alpha)/dz   0.7455607D+00 -0.3454553D+01 -0.1286861D+01  0.8422771D+00
+
+  ATOM            9 c           10 c           11 h           12 n 
+ d(alpha)/dx  -0.1808391D+02 -0.2510729D-01  0.2783615D+01  0.1409427D+01
+ d(alpha)/dy   0.6316187D+00 -0.8661802D+01 -0.1436314D+01  0.1012219D+02
+ d(alpha)/dz   0.4983248D+01 -0.1924957D+00 -0.7581094D+00  0.1355907D+00
+
+  ATOM           13 c           14 h           15 h           16 h 
+ d(alpha)/dx   0.9396148D+01  0.8240385D+00 -0.1069383D+02 -0.6143005D+00
+ d(alpha)/dy   0.6868964D+01  0.3127394D+01  0.1891991D+01  0.8897124D+00
+ d(alpha)/dz  -0.2747829D+01 -0.5334956D+00  0.3186020D+01 -0.3526852D+00
+
+  ATOM           17 c           18 h           19 c           20 h 
+ d(alpha)/dx   0.3295204D+03  0.6524399D+00 -0.1803034D+04 -0.2724801D+00
+ d(alpha)/dy   0.3917727D+03 -0.6402814D+00 -0.1103958D+03  0.4666321D+00
+ d(alpha)/dz  -0.4777138D+03  0.4133408D+00  0.1555133D+03 -0.6514851D+00
+
+  ATOM           21 h           22 s           23 h           24 h 
+ d(alpha)/dx   0.2088665D+01 -0.9403419D+01  0.8069017D+01 -0.1520546D+01
+ d(alpha)/dy  -0.2481078D+01  0.1839945D+01  0.1852889D+00  0.1502633D+00
+ d(alpha)/dz   0.3490818D+00 -0.2417647D+01 -0.9907738D+00 -0.2864053D+00
+
+  ATOM           25 c           26 h           27 c           28 h 
+ d(alpha)/dx  -0.9382654D+03  0.4779358D+01 -0.1551791D+04 -0.3672401D+01
+ d(alpha)/dy  -0.2303915D+03  0.1577337D+01 -0.1281283D+03 -0.1027663D+01
+ d(alpha)/dz  -0.1220075D+03  0.2485117D+01  0.5556995D+02 -0.6842853D+00
+
+  ATOM           29 h           30 s           31 h           32 h 
+ d(alpha)/dx   0.3861111D+01  0.3562887D+01  0.5715815D+01 -0.2140370D+01
+ d(alpha)/dy  -0.1584568D+01  0.4560889D+01 -0.1263033D+01  0.3966924D+00
+ d(alpha)/dz   0.9928246D+00 -0.1355912D+01 -0.2358624D+01  0.9447521D+00
+
+  ATOM           33 c           34 h           35 c           36 h 
+ d(alpha)/dx  -0.1625206D+04  0.4261681D+01 -0.1054915D+03 -0.2185448D+01
+ d(alpha)/dy   0.1088837D+04 -0.1399107D+01 -0.4808109D+03  0.8678108D+00
+ d(alpha)/dz   0.5090603D+02  0.7086630D+00 -0.1109951D+03 -0.1654407D-01
+
+  ATOM           37 h           38 n           39 h           40 c 
+ d(alpha)/dx   0.5076095D+01 -0.6029408D+00  0.8434708D+01  0.6481375D+01
+ d(alpha)/dy  -0.1551484D+01 -0.3547681D+01 -0.2376751D+01  0.8122794D+01
+ d(alpha)/dz  -0.2644948D+01  0.2922490D+01 -0.1737633D+01 -0.4415752D+01
+
+  ATOM           41 c           42 h           43 n           44 c 
+ d(alpha)/dx   0.3174059D+01 -0.1983205D+00 -0.5266725D+01 -0.7191581D+01
+ d(alpha)/dy  -0.4002998D+01 -0.2348770D+01  0.6185530D+00  0.2879341D+01
+ d(alpha)/dz   0.2645581D+00  0.8078515D+00  0.1585566D+01  0.1345558D+00
+
+  ATOM           45 h           46 h           47 fe          48 n 
+ d(alpha)/dx  -0.2497383D+01  0.7221337D+01 -0.1401074D+04  0.2225089D+00
+ d(alpha)/dy   0.1453380D+01  0.3705656D+01 -0.5133902D+03 -0.2747811D+00
+ d(alpha)/dz   0.2554232D+00 -0.2843283D+01  0.4282130D+03  0.2157416D+01
+
+  ATOM           49 n           50 n           51 n           52 c 
+ d(alpha)/dx   0.6508984D+01  0.4350031D+00 -0.3560870D+01 -0.2521071D+00
+ d(alpha)/dy  -0.3268639D+01 -0.1706890D+01  0.4750581D+01  0.3423540D+01
+ d(alpha)/dz   0.6045441D+01  0.9640255D+00 -0.2642992D+01  0.1132250D+01
+
+  ATOM           53 c           54 c           55 c           56 c 
+ d(alpha)/dx   0.1515189D+01 -0.6014906D+00 -0.1980694D+01 -0.9628693D+01
+ d(alpha)/dy  -0.2160407D+01 -0.3839851D+01  0.3210716D+01  0.9707813D+01
+ d(alpha)/dz  -0.4312414D+01 -0.1175314D+01 -0.5617909D+00 -0.4511850D+01
+
+  ATOM           57 c           58 c           59 c           60 c 
+ d(alpha)/dx   0.3243339D+01 -0.6094968D+01 -0.8233691D+01 -0.2012711D+01
+ d(alpha)/dy  -0.1830106D+02  0.1697113D+02 -0.1905375D+01 -0.1518928D+01
+ d(alpha)/dz  -0.1231102D+02  0.1420785D+02 -0.9363635D+01 -0.2688578D+01
+
+  ATOM           61 c           62 c           63 c           64 c 
+ d(alpha)/dx  -0.2473475D+01  0.4143185D+01  0.1994395D+01  0.4371808D+01
+ d(alpha)/dy   0.3404729D+01  0.8104671D+01 -0.4468804D+01 -0.6637187D+01
+ d(alpha)/dz   0.3048012D+01  0.4414308D+01 -0.3357552D+01 -0.7767086D-01
+
+  ATOM           65 c           66 c           67 c           68 c 
+ d(alpha)/dx   0.2798789D+01  0.1125335D+01  0.5702276D+01  0.1495400D+01
+ d(alpha)/dy   0.1029575D+02 -0.9958500D+01 -0.5475985D+00 -0.2233938D+01
+ d(alpha)/dz   0.7675812D+01 -0.8840681D+01  0.6829671D+01 -0.3789604D+01
+
+  ATOM           69 h           70 c           71 h           72 c 
+ d(alpha)/dx   0.1086023D+01  0.1358507D+01 -0.9210382D+00 -0.4832743D+00
+ d(alpha)/dy  -0.1555122D+01 -0.7683835D+01  0.4280386D-01  0.3054136D+01
+ d(alpha)/dz   0.3311049D+00 -0.1087484D+01 -0.1401349D+01  0.8710962D+01
+
+  ATOM           73 h           74 c           75 h           76 c 
+ d(alpha)/dx  -0.1625070D+01  0.7768196D+00  0.1305653D+01  0.4749490D+01
+ d(alpha)/dy   0.2370530D+01  0.6280452D+01  0.7548341D-01 -0.6205535D+00
+ d(alpha)/dz  -0.5718332D+00  0.9992976D+00  0.1662072D+01  0.1468910D+01
+
+  ATOM           77 h           78 h           79 h           80 c 
+ d(alpha)/dx  -0.6522133D+01  0.1433606D+00  0.4839852D+00 -0.5925358D+01
+ d(alpha)/dy  -0.1986751D+00 -0.4733843D+00  0.7905684D+00  0.1229721D+01
+ d(alpha)/dz  -0.8123538D+00 -0.1584373D+00 -0.5599060D+00 -0.1397758D+01
+
+  ATOM           81 h           82 h           83 h           84 c 
+ d(alpha)/dx   0.4068048D+00  0.7858900D+01 -0.2260697D+00  0.5639434D+01
+ d(alpha)/dy  -0.7783127D-01 -0.7038371D+00 -0.3252809D+00  0.3770417D+01
+ d(alpha)/dz  -0.4818045D+00  0.4341208D+00  0.1006935D+01  0.3373891D+01
+
+  ATOM           85 h           86 h           87 h           88 c 
+ d(alpha)/dx  -0.2969598D+01 -0.8457192D+01  0.9670546D+00  0.7974309D+01
+ d(alpha)/dy   0.1256163D+01 -0.3985086D+01 -0.1315638D+01 -0.3858018D+01
+ d(alpha)/dz  -0.1027055D+01 -0.1355957D+01 -0.5464699D+00  0.1556037D+01
+
+  ATOM           89 h           90 c           91 h           92 h 
+ d(alpha)/dx  -0.1057565D+00 -0.2771187D+01 -0.7292641D+01 -0.1142197D+01
+ d(alpha)/dy   0.4182972D+00 -0.6309906D+01  0.6912309D+01 -0.5312992D+00
+ d(alpha)/dz   0.2081087D+01  0.2349455D+00 -0.2269557D+00  0.2494538D+01
+
+  ATOM           93 h           94 c           95 h           96 h 
+ d(alpha)/dx  -0.2203051D+01  0.3263852D+01  0.2879577D+01 -0.6687810D+01
+ d(alpha)/dy  -0.1152787D+01 -0.2456397D+01  0.4940675D+00  0.6744598D+00
+ d(alpha)/dz  -0.2921460D+01 -0.3488640D+01  0.2096877D+01  0.2170187D+01
+
+  ATOM           97 h           98 c           99 h          100 c 
+ d(alpha)/dx  -0.1082444D+01 -0.8532268D+01  0.2435500D+01  0.2179180D+01
+ d(alpha)/dy   0.2960975D+00 -0.6555427D+01 -0.1051553D+00  0.1727039D+01
+ d(alpha)/dz  -0.5242302D+00  0.3817355D+00  0.4263045D+00 -0.6293223D+00
+
+  ATOM          101 h          102 h          103 h          104 c 
+ d(alpha)/dx  -0.2747548D+01  0.1665185D+01 -0.3247878D+01 -0.4685368D+01
+ d(alpha)/dy   0.1120815D+01  0.3295239D+00 -0.2143297D+01 -0.2871527D+01
+ d(alpha)/dz  -0.3872252D+00  0.8614097D+00  0.6263356D+00 -0.3192250D+01
+
+  ATOM          105 h          106 h          107 h          108 c 
+ d(alpha)/dx   0.3703159D+01 -0.1381903D+01  0.6596739D+01 -0.4140505D+01
+ d(alpha)/dy  -0.2058849D+01  0.1027899D+01  0.3639419D+01  0.3612373D+01
+ d(alpha)/dz   0.1131332D+01  0.8606418D+00  0.1063255D+01  0.1855507D+01
+
+  ATOM          109 h          110 h          111 h 
+ d(alpha)/dx   0.6593326D+01  0.3524093D+01 -0.1578230D+01
+ d(alpha)/dy  -0.2082302D+01 -0.6382298D+00 -0.9568427D+00
+ d(alpha)/dz  -0.3139751D+01  0.2156009D+01 -0.7119120D+00
+ 
+                              --------------------
+                                 yy   component
+                              --------------------
+
+  ATOM            1 h            2 c            3 h            4 c 
+ d(alpha)/dx   0.4583057D+00  0.5595353D+03  0.7131278D+00 -0.6886699D+03
+ d(alpha)/dy  -0.9698957D+00 -0.1031636D+04  0.3837891D+01 -0.1649245D+04
+ d(alpha)/dz   0.2744921D+00 -0.5231623D+01 -0.4858303D+00 -0.1406777D+03
+
+  ATOM            5 h            6 h            7 n            8 h 
+ d(alpha)/dx  -0.1760298D+01 -0.5829172D+00 -0.1336368D+01 -0.2816634D+01
+ d(alpha)/dy  -0.4716330D+01  0.7551390D+00  0.1272468D+01 -0.6154431D+01
+ d(alpha)/dz   0.8141179D+00 -0.2726022D+00  0.2906524D+00  0.1012961D+01
+
+  ATOM            9 c           10 c           11 h           12 n 
+ d(alpha)/dx  -0.1286520D+01  0.1128689D+01  0.1658007D+00  0.8704892D+00
+ d(alpha)/dy  -0.1538051D+01 -0.9425918D+00 -0.2798589D+01  0.2878385D+00
+ d(alpha)/dz   0.4370936D+00  0.1325235D+00 -0.3706178D-01 -0.1565057D+00
+
+  ATOM           13 c           14 h           15 h           16 h 
+ d(alpha)/dx   0.9975559D-01 -0.3766134D+00 -0.6458166D+00 -0.2503016D+01
+ d(alpha)/dy   0.7204501D+00  0.1703669D+01  0.1153562D+01  0.1061567D+02
+ d(alpha)/dz  -0.3567493D+00  0.2100931D+00  0.1136555D+00  0.2175110D+00
+
+  ATOM           17 c           18 h           19 c           20 h 
+ d(alpha)/dx  -0.1239851D+04 -0.1603067D+01  0.4698887D+03  0.7845458D+00
+ d(alpha)/dy  -0.1193104D+04 -0.4831768D+01 -0.2123168D+04  0.3714902D+01
+ d(alpha)/dz   0.1459439D+04  0.4087538D+01 -0.8952863D+03 -0.2992548D+01
+
+  ATOM           21 h           22 s           23 h           24 h 
+ d(alpha)/dx   0.1202598D+00  0.7838660D+00  0.1586339D+01 -0.1316251D+01
+ d(alpha)/dy  -0.5903368D+01  0.8879101D+01  0.2273196D+01  0.4567298D+01
+ d(alpha)/dz   0.5829863D+00 -0.7864112D+01 -0.6056775D+00 -0.8555691D+00
+
+  ATOM           25 c           26 h           27 c           28 h 
+ d(alpha)/dx  -0.5307559D+03  0.2198461D+01 -0.1651930D+03 -0.2732543D+01
+ d(alpha)/dy  -0.1288632D+04  0.4878408D+01 -0.1157660D+04 -0.2773424D+01
+ d(alpha)/dz   0.5755700D+03  0.2551813D+01 -0.4647935D+03 -0.1746450D+01
+
+  ATOM           29 h           30 s           31 h           32 h 
+ d(alpha)/dx   0.5332681D+00  0.3271271D+01  0.4242997D+00 -0.6174498D+00
+ d(alpha)/dy  -0.2493901D+01  0.1308774D+02 -0.9063138D+00  0.1912969D+01
+ d(alpha)/dz   0.6493286D+00 -0.3008835D+01 -0.5024656D+00  0.7703754D+00
+
+  ATOM           33 c           34 h           35 c           36 h 
+ d(alpha)/dx   0.5802971D+03  0.4368502D+00 -0.6719624D+03 -0.1102354D+01
+ d(alpha)/dy  -0.1021820D+04 -0.2038267D+01 -0.6547164D+03  0.3618533D+01
+ d(alpha)/dz  -0.2345960D+03  0.5267242D-01  0.2392240D+03 -0.9298919D+00
+
+  ATOM           37 h           38 n           39 h           40 c 
+ d(alpha)/dx   0.6646557D+00  0.5110498D+00  0.8346172D+00  0.7332349D+01
+ d(alpha)/dy  -0.1100086D+01  0.1150504D+01 -0.6280888D+00  0.2459659D+01
+ d(alpha)/dz  -0.5100946D+00 -0.7545775D+00 -0.3415619D+00 -0.2742825D+01
+
+  ATOM           41 c           42 h           43 n           44 c 
+ d(alpha)/dx   0.1678645D+01  0.6487066D+00 -0.1667430D+01 -0.4998769D+01
+ d(alpha)/dy  -0.3647533D+01 -0.2102317D+01  0.5526129D+01 -0.3465685D+01
+ d(alpha)/dz   0.4230464D+00  0.4051613D+00 -0.1606165D+01  0.3623703D+01
+
+  ATOM           45 h           46 h           47 fe          48 n 
+ d(alpha)/dx  -0.7321669D+00  0.2786949D+01 -0.4310172D+03  0.9262749D+00
+ d(alpha)/dy   0.1854065D+01  0.5352708D+01 -0.1096152D+04  0.1028603D+02
+ d(alpha)/dz  -0.3621330D+00 -0.1830263D+01 -0.2820269D+02  0.9070933D+01
+
+  ATOM           49 n           50 n           51 n           52 c 
+ d(alpha)/dx   0.2311159D+01 -0.8572246D-01 -0.3387478D+01 -0.3749797D+01
+ d(alpha)/dy  -0.8384759D+00 -0.1514861D+02  0.5417789D+00 -0.5400439D+01
+ d(alpha)/dz   0.6991725D+01 -0.7744281D+01 -0.5774741D+01 -0.1107316D+02
+
+  ATOM           53 c           54 c           55 c           56 c 
+ d(alpha)/dx   0.1441732D+02 -0.1438728D+02  0.2507623D+01 -0.1822569D+01
+ d(alpha)/dy  -0.2529506D+02  0.1757458D+02 -0.1451742D+02 -0.2591002D+00
+ d(alpha)/dz   0.1660840D+02 -0.1730686D+02 -0.5655451D+01 -0.4944685D+01
+
+  ATOM           57 c           58 c           59 c           60 c 
+ d(alpha)/dx   0.1184168D+01 -0.1229104D+02  0.7660480D+01  0.8639113D+01
+ d(alpha)/dy  -0.7139325D+01  0.2100632D+02  0.2248272D+00  0.1367219D+02
+ d(alpha)/dz  -0.9120726D+01 -0.4442485D+01  0.4432279D+01  0.1964746D+02
+
+  ATOM           61 c           62 c           63 c           64 c 
+ d(alpha)/dx  -0.2040164D+02  0.2379831D+02  0.2114717D+01  0.2092550D+01
+ d(alpha)/dy   0.1934335D+02 -0.1080288D+02  0.9205620D+01 -0.3008931D+01
+ d(alpha)/dz  -0.2704095D+02  0.2677735D+02  0.3017830D+01  0.3840297D+01
+
+  ATOM           65 c           66 c           67 c           68 c 
+ d(alpha)/dx   0.1132878D+01  0.5188374D+01 -0.2400498D+01  0.2368452D+01
+ d(alpha)/dy   0.9848010D+01 -0.2081562D+02  0.2869246D+01 -0.8649413D+01
+ d(alpha)/dz   0.7552830D+01  0.1466569D+01  0.3613594D+00  0.5685185D+01
+
+  ATOM           69 h           70 c           71 h           72 c 
+ d(alpha)/dx   0.3439826D+01 -0.4360051D+01 -0.3912672D+00 -0.5889671D+01
+ d(alpha)/dy  -0.9948260D+01  0.5494558D+01 -0.7244641D+00  0.8341569D+01
+ d(alpha)/dz  -0.4984310D-01 -0.3753969D+01 -0.1111241D+01 -0.1226529D+02
+
+  ATOM           73 h           74 c           75 h           76 c 
+ d(alpha)/dx  -0.3772801D+01  0.3763800D+01  0.6199404D+00 -0.9980715D-01
+ d(alpha)/dy   0.6918130D+01 -0.2114348D+01  0.1418996D+01  0.5771305D+01
+ d(alpha)/dz   0.3187710D+00  0.2525260D+01  0.1665227D+01  0.4752444D+01
+
+  ATOM           77 h           78 h           79 h           80 c 
+ d(alpha)/dx  -0.2480527D+01  0.1435454D+01  0.5936307D+00 -0.2689097D+01
+ d(alpha)/dy  -0.1658447D+01 -0.9090825D+01  0.1012266D+01  0.1475969D+02
+ d(alpha)/dz  -0.9970023D+00 -0.2781982D+01 -0.1141670D+01 -0.2971174D+01
+
+  ATOM           81 h           82 h           83 h           84 c 
+ d(alpha)/dx  -0.1732078D+01  0.5780922D+01 -0.2868868D+01  0.2593909D+01
+ d(alpha)/dy  -0.5573174D+01 -0.3332401D+01 -0.1110175D+02 -0.3624073D+01
+ d(alpha)/dz  -0.5910609D+01  0.1986191D+01  0.6766125D+01  0.2742595D+01
+
+  ATOM           85 h           86 h           87 h           88 c 
+ d(alpha)/dx  -0.1576690D+01 -0.1535914D+01  0.4467072D+00  0.3412911D+01
+ d(alpha)/dy   0.6364170D+01 -0.1668980D+01 -0.7800542D+00 -0.1437790D+02
+ d(alpha)/dz  -0.7689494D+00 -0.2696892D+00 -0.5254884D+00  0.1031418D+02
+
+  ATOM           89 h           90 c           91 h           92 h 
+ d(alpha)/dx   0.9788504D+00  0.1492682D+01 -0.3368843D+01  0.4228544D+00
+ d(alpha)/dy   0.2477931D+01 -0.3565946D+01  0.6882865D+01 -0.1384244D+01
+ d(alpha)/dz   0.1783123D+01 -0.2330678D+01 -0.1095931D+00  0.1327684D+01
+
+  ATOM           93 h           94 c           95 h           96 h 
+ d(alpha)/dx  -0.3477375D+00  0.2756421D+01  0.2793908D+01 -0.5020106D+01
+ d(alpha)/dy  -0.1154336D+01 -0.9519137D+01  0.6445161D+01  0.3788661D+01
+ d(alpha)/dz  -0.7148509D+00 -0.1491953D+01  0.3529522D+01  0.3420235D+01
+
+  ATOM           97 h           98 c           99 h          100 c 
+ d(alpha)/dx  -0.1360973D+01 -0.1164341D+02  0.1693327D+01  0.1508069D+00
+ d(alpha)/dy   0.3698419D+01 -0.1332945D+02 -0.3950498D+01  0.1764139D+01
+ d(alpha)/dz  -0.4423510D+01 -0.5026791D+01  0.3485005D+00 -0.3376265D+00
+
+  ATOM          101 h          102 h          103 h          104 c 
+ d(alpha)/dx  -0.1546624D+01  0.1258932D+01 -0.2986651D+00 -0.3054828D+01
+ d(alpha)/dy   0.3644250D+01  0.2930379D+01 -0.2699084D+01  0.2339104D+01
+ d(alpha)/dz   0.3202090D+00  0.2406923D+01 -0.5188466D+00 -0.2191486D+01
+
+  ATOM          105 h          106 h          107 h          108 c 
+ d(alpha)/dx   0.1983684D+01 -0.2455235D+00  0.1147538D+01 -0.3237382D+00
+ d(alpha)/dy  -0.5237030D+01 -0.1512148D+00  0.1766444D+01  0.1407880D+02
+ d(alpha)/dz   0.1785247D+01  0.7690534D+00 -0.2987092D-01  0.1564028D+01
+
+  ATOM          109 h          110 h          111 h 
+ d(alpha)/dx   0.3121441D+01  0.1298561D+01 -0.5556084D+01
+ d(alpha)/dy  -0.4855103D+01 -0.1664835D+01 -0.1120928D+02
+ d(alpha)/dz  -0.4410907D+01  0.3757161D+01 -0.7902099D+00
+ 
+                              --------------------
+                                 zz   component
+                              --------------------
+
+  ATOM            1 h            2 c            3 h            4 c 
+ d(alpha)/dx   0.1052883D+01  0.1018748D+02  0.6565204D+00 -0.1200335D+03
+ d(alpha)/dy  -0.1662260D+01 -0.9054594D+02  0.5398388D+00  0.1051743D+03
+ d(alpha)/dz   0.4608426D+01 -0.2082731D+03 -0.9905109D+00 -0.2844364D+03
+
+  ATOM            5 h            6 h            7 n            8 h 
+ d(alpha)/dx  -0.5571755D+00 -0.9256563D+00 -0.9294845D+00 -0.4532227D+00
+ d(alpha)/dy  -0.5994189D+00  0.1401816D+01 -0.1047001D+01 -0.4208243D+00
+ d(alpha)/dz   0.1264789D+01 -0.2595000D+01  0.1029879D+01  0.4533210D+00
+
+  ATOM            9 c           10 c           11 h           12 n 
+ d(alpha)/dx  -0.2650073D+01  0.4449339D+00  0.4126821D+00 -0.3968468D+00
+ d(alpha)/dy  -0.5425017D+00 -0.4044958D+00 -0.4162183D+00  0.9561621D+00
+ d(alpha)/dz   0.2742590D+01 -0.4593346D+00  0.3485743D-01  0.4651422D+00
+
+  ATOM           13 c           14 h           15 h           16 h 
+ d(alpha)/dx   0.1882754D+01 -0.6575412D-01 -0.2851162D+01 -0.2846352D+00
+ d(alpha)/dy   0.1004421D+01  0.7413865D+00  0.3241608D+00  0.2902240D+00
+ d(alpha)/dz  -0.1393167D+01  0.2923142D-01  0.3246256D+01  0.2456738D+00
+
+  ATOM           17 c           18 h           19 c           20 h 
+ d(alpha)/dx   0.1670404D+02 -0.5775570D+00 -0.9426871D+02  0.1273544D+01
+ d(alpha)/dy  -0.5572326D+03 -0.2513433D+01  0.8461523D+03  0.3382216D+01
+ d(alpha)/dz   0.4082071D+03  0.5412849D+01 -0.2086710D+04 -0.9514916D+01
+
+  ATOM           21 h           22 s           23 h           24 h 
+ d(alpha)/dx   0.4248153D-01 -0.1057179D+01  0.4669626D+00 -0.4672412D+00
+ d(alpha)/dy  -0.7880096D+00  0.3639243D+01 -0.2534432D+00  0.6334029D+00
+ d(alpha)/dz  -0.5949396D+00 -0.1041986D+02 -0.6742841D+00 -0.1783873D+01
+
+  ATOM           25 c           26 h           27 c           28 h 
+ d(alpha)/dx   0.4157255D+03  0.1646022D+01 -0.7417008D+03 -0.2013295D+01
+ d(alpha)/dy   0.3623642D+03  0.1181432D+01 -0.4674454D+03 -0.1645817D+01
+ d(alpha)/dz  -0.2435805D+01  0.3058058D+01 -0.1264104D+04 -0.4027742D+01
+
+  ATOM           29 h           30 s           31 h           32 h 
+ d(alpha)/dx   0.6843180D-01 -0.5827153D+00  0.1935165D+01 -0.1851403D+01
+ d(alpha)/dy  -0.2264426D+00  0.4275131D+01 -0.1851400D+01  0.2156497D+01
+ d(alpha)/dz   0.1262413D+01  0.5621366D+01 -0.4197213D+01  0.4743686D+01
+
+  ATOM           33 c           34 h           35 c           36 h 
+ d(alpha)/dx  -0.2041458D+03  0.3508684D+00  0.4820852D+03 -0.7754865D+00
+ d(alpha)/dy   0.4146934D+03 -0.6177335D+00 -0.1199952D+03  0.1464919D+01
+ d(alpha)/dz   0.3027187D+02  0.1820667D+01 -0.1799147D+04 -0.2862096D+01
+
+  ATOM           37 h           38 n           39 h           40 c 
+ d(alpha)/dx   0.2822347D+01  0.7484137D+00  0.8218643D+00  0.2336317D+01
+ d(alpha)/dy  -0.1693474D+01 -0.1973726D-01 -0.1387566D+00  0.3448352D+00
+ d(alpha)/dz  -0.6250954D+01 -0.6957043D+00 -0.7046286D+00 -0.3985641D+01
+
+  ATOM           41 c           42 h           43 n           44 c 
+ d(alpha)/dx   0.3268795D+00 -0.6856734D-01 -0.5959782D+00 -0.1868225D+01
+ d(alpha)/dy  -0.5537690D+00 -0.7274595D+00  0.1440624D+01 -0.2060155D+00
+ d(alpha)/dz   0.7163329D+00  0.1568612D+00 -0.7007534D-01  0.1982286D+01
+
+  ATOM           45 h           46 h           47 fe          48 n 
+ d(alpha)/dx  -0.4019176D+00  0.7714452D+00  0.2374948D+03 -0.2887429D+01
+ d(alpha)/dy   0.3366813D+00  0.1004046D+01  0.2971949D+02  0.9204154D+01
+ d(alpha)/dz  -0.2718854D+00 -0.1921998D+01 -0.2108153D+03  0.1650866D+01
+
+  ATOM           49 n           50 n           51 n           52 c 
+ d(alpha)/dx   0.5927782D+01  0.3329744D+01 -0.4918750D+01  0.5235538D+00
+ d(alpha)/dy  -0.7810280D+01 -0.1028722D+02  0.9504682D+01 -0.7471934D+01
+ d(alpha)/dz   0.4314615D+01 -0.1141461D+01 -0.2504972D+01 -0.9081413D+01
+
+  ATOM           53 c           54 c           55 c           56 c 
+ d(alpha)/dx   0.9279738D+01 -0.7978566D+01  0.2971420D+01 -0.3211760D+01
+ d(alpha)/dy  -0.8223907D+01  0.3006560D+01 -0.1698766D+01  0.7418297D+01
+ d(alpha)/dz   0.1540612D+02 -0.2399696D+02  0.2149218D+01 -0.9581138D+00
+
+  ATOM           57 c           58 c           59 c           60 c 
+ d(alpha)/dx   0.2857024D+00 -0.2394064D+01 -0.4382331D+01  0.1248751D+01
+ d(alpha)/dy  -0.1320111D+02  0.1889270D+02  0.5098596D+01  0.9525037D+01
+ d(alpha)/dz  -0.2299816D+02  0.1456907D+02 -0.7136252D+01  0.8504874D+01
+
+  ATOM           61 c           62 c           63 c           64 c 
+ d(alpha)/dx  -0.1256065D+02  0.1239476D+02 -0.3190279D+01 -0.6439923D+00
+ d(alpha)/dy   0.7653419D+01  0.1356871D+01  0.2654275D+00 -0.6265961D+01
+ d(alpha)/dz  -0.1581274D+02  0.2425216D+02 -0.1689641D+01 -0.1387731D+01
+
+  ATOM           65 c           66 c           67 c           68 c 
+ d(alpha)/dx   0.4474211D+01 -0.2623882D+01  0.5761116D+01  0.9443195D+00
+ d(alpha)/dy   0.1191154D+02 -0.1535579D+02 -0.5977654D+01 -0.3203611D+01
+ d(alpha)/dz   0.2293036D+02 -0.1471594D+02  0.9855876D+01  0.2398928D+00
+
+  ATOM           69 h           70 c           71 h           72 c 
+ d(alpha)/dx   0.3654337D+00  0.3295206D+00 -0.2828769D+01 -0.1912020D+01
+ d(alpha)/dy  -0.8026711D+00 -0.1581791D+01 -0.1457615D+01  0.3341295D+01
+ d(alpha)/dz   0.1291192D+00 -0.9223952D+01 -0.8420801D+01 -0.4545131D+00
+
+  ATOM           73 h           74 c           75 h           76 c 
+ d(alpha)/dx  -0.8527096D+00  0.1794225D+01  0.3090238D+01  0.2335878D+01
+ d(alpha)/dy   0.1163292D+01  0.2650222D+01  0.1421645D+01 -0.2155093D+01
+ d(alpha)/dz  -0.4588607D+00  0.8161482D+01  0.7719302D+01  0.1391430D+02
+
+  ATOM           77 h           78 h           79 h           80 c 
+ d(alpha)/dx  -0.5251371D+01  0.1951181D+01  0.2547577D+01  0.6334587D+00
+ d(alpha)/dy   0.1310508D+01 -0.4345921D+01  0.5596399D+01  0.3300740D+01
+ d(alpha)/dz  -0.3758542D+01 -0.3246617D+01 -0.1054885D+02  0.3544520D+01
+
+  ATOM           81 h           82 h           83 h           84 c 
+ d(alpha)/dx  -0.4739692D+00  0.9852529D+00 -0.6869877D+00  0.1878741D+01
+ d(alpha)/dy  -0.2677206D+01 -0.3866514D+00 -0.7569563D+00  0.3393643D+01
+ d(alpha)/dz  -0.6510935D+01 -0.8215727D+00  0.1245963D+01  0.1046284D+02
+
+  ATOM           85 h           86 h           87 h           88 c 
+ d(alpha)/dx  -0.1867491D+01 -0.3970109D+01  0.4057620D+01  0.1145223D+01
+ d(alpha)/dy   0.3546445D+01 -0.3758367D+01 -0.3270186D+01 -0.9943731D+01
+ d(alpha)/dz  -0.3383984D+01 -0.2991451D+01 -0.8454483D+01  0.5962935D+01
+
+  ATOM           89 h           90 c           91 h           92 h 
+ d(alpha)/dx   0.1024136D+01  0.5706861D+00 -0.6683725D+00  0.3625202D-01
+ d(alpha)/dy   0.1297163D+01  0.3066120D+01  0.5094281D+00 -0.1610432D+01
+ d(alpha)/dz   0.3880216D+01 -0.2623839D+01 -0.4986345D+00  0.4052060D+01
+
+  ATOM           93 h           94 c           95 h           96 h 
+ d(alpha)/dx  -0.1135131D+01  0.1712062D+01  0.1114326D+01 -0.2791391D+01
+ d(alpha)/dy  -0.1024264D+01 -0.4071065D+01  0.1944100D+01  0.1126432D+01
+ d(alpha)/dz  -0.2680419D+01  0.1646711D+00  0.2525701D+01  0.3433780D+01
+
+  ATOM           97 h           98 c           99 h          100 c 
+ d(alpha)/dx  -0.4256457D+00 -0.1276598D+01  0.6726410D+00 -0.8524015D+01
+ d(alpha)/dy   0.6038862D+00 -0.8046783D+01 -0.2021579D+01  0.3734287D+00
+ d(alpha)/dz  -0.3296579D+01 -0.8045680D+01  0.2382684D+01 -0.2560288D+01
+
+  ATOM          101 h          102 h          103 h          104 c 
+ d(alpha)/dx  -0.4713033D+00  0.5491263D+01 -0.7299944D+00 -0.2377391D+00
+ d(alpha)/dy   0.1772774D+01  0.3459692D+01 -0.2702674D+01 -0.3645177D+01
+ d(alpha)/dz  -0.9212967D+00  0.1206225D+02  0.3034117D+01 -0.1367841D+02
+
+  ATOM          105 h          106 h          107 h          108 c 
+ d(alpha)/dx   0.1732234D+01 -0.5502724D+01  0.2306389D+01 -0.2619932D+01
+ d(alpha)/dy  -0.4495453D+01  0.2678017D+01  0.4290898D+01  0.2236617D+01
+ d(alpha)/dz   0.3863513D+01  0.1112580D+02  0.2740591D+01 -0.3867713D+01
+
+  ATOM          109 h          110 h          111 h 
+ d(alpha)/dx   0.1024226D+01  0.2427589D+01 -0.6918952D+00
+ d(alpha)/dy  -0.1799395D+00 -0.1414489D+01 -0.1248454D+01
+ d(alpha)/dz  -0.1259632D+01  0.6987888D+01  0.1174559D+01
+ 
+                              --------------------
+                                 xy   component
+                              --------------------
+
+  ATOM            1 h            2 c            3 h            4 c 
+ d(alpha)/dx  -0.3695052D+00  0.6546697D+02  0.1723334D+01 -0.1565631D+04
+ d(alpha)/dy   0.8071125D+00 -0.2259043D+03  0.1341186D+01 -0.1698060D+04
+ d(alpha)/dz  -0.1770214D+00 -0.2460914D+03 -0.4363372D+00  0.3479858D+03
+
+  ATOM            5 h            6 h            7 n            8 h 
+ d(alpha)/dx  -0.2938471D+01  0.9319820D+00  0.2091965D+01 -0.2770488D+01
+ d(alpha)/dy  -0.3606884D+01 -0.2054828D+01 -0.1216279D+01 -0.4025409D+01
+ d(alpha)/dz   0.9455968D+00  0.5454304D+00 -0.1045152D+01  0.6907803D+00
+
+  ATOM            9 c           10 c           11 h           12 n 
+ d(alpha)/dx   0.7696651D+00 -0.6859995D+00  0.4072870D+00  0.4095249D+01
+ d(alpha)/dy   0.2114359D+01 -0.5294685D+00  0.1169481D-01 -0.1110896D+01
+ d(alpha)/dz  -0.7184888D+00  0.1419957D+00 -0.2567032D+00 -0.1490162D+01
+
+  ATOM           13 c           14 h           15 h           16 h 
+ d(alpha)/dx  -0.3315510D+01  0.1030801D+01  0.2028509D+01  0.2128894D+01
+ d(alpha)/dy   0.2623374D+01  0.1023290D+01 -0.1982268D+01 -0.1631807D+01
+ d(alpha)/dz   0.6379057D+00 -0.2565613D+00 -0.7746160D+00 -0.3629268D+00
+
+  ATOM           17 c           18 h           19 c           20 h 
+ d(alpha)/dx   0.9423960D+02 -0.3677242D+00 -0.1213174D+04  0.1024178D+01
+ d(alpha)/dy  -0.1401717D+04  0.2251721D+00 -0.2052946D+03  0.9333338D+00
+ d(alpha)/dz  -0.2141468D+03 -0.8009830D+00  0.1371889D+03 -0.5305944D+00
+
+  ATOM           21 h           22 s           23 h           24 h 
+ d(alpha)/dx  -0.1773899D+01  0.2487808D+01  0.3182348D+01  0.7923233D+00
+ d(alpha)/dy   0.1913494D+01 -0.4638523D+01  0.1905602D+01 -0.4052320D+00
+ d(alpha)/dz   0.6392125D-01  0.3458310D+01 -0.6980693D+00  0.6813810D+00
+
+  ATOM           25 c           26 h           27 c           28 h 
+ d(alpha)/dx  -0.7498119D+03  0.3288653D+01 -0.1480305D+04 -0.3097732D+01
+ d(alpha)/dy  -0.8099929D+03  0.2886683D+01  0.5936085D+02 -0.1343629D+01
+ d(alpha)/dz   0.1031312D+04  0.2604069D+01 -0.5637089D+03 -0.1067829D+01
+
+  ATOM           29 h           30 s           31 h           32 h 
+ d(alpha)/dx  -0.1324285D+01  0.6059643D+01  0.6674946D+00  0.4218027D+00
+ d(alpha)/dy   0.1621924D+01  0.5172700D+01  0.1027397D+01 -0.6509961D+00
+ d(alpha)/dz  -0.3626781D+00 -0.3025577D+01  0.4545410D+00 -0.1061251D+01
+
+  ATOM           33 c           34 h           35 c           36 h 
+ d(alpha)/dx  -0.5571352D+03 -0.8851980D+00 -0.3830835D+03  0.7340969D+00
+ d(alpha)/dy   0.3396887D+03  0.1253891D+01 -0.8446733D+03 -0.3630069D+00
+ d(alpha)/dz  -0.1018832D+04 -0.8985204D+00  0.1057125D+04  0.6347264D+00
+
+  ATOM           37 h           38 n           39 h           40 c 
+ d(alpha)/dx   0.5533030D+00  0.4741525D+00 -0.1359419D+01  0.5478085D+01
+ d(alpha)/dy   0.4441605D+00 -0.2515000D+01  0.1386804D+01  0.5003444D+01
+ d(alpha)/dz   0.9647957D-01  0.1273034D+01  0.1457395D+00 -0.2367555D+01
+
+  ATOM           41 c           42 h           43 n           44 c 
+ d(alpha)/dx   0.2438314D+01 -0.1258155D+01 -0.2663467D+01 -0.5531220D+01
+ d(alpha)/dy  -0.3008649D+01 -0.5859997D+00  0.3719793D+01 -0.1105588D+01
+ d(alpha)/dz   0.1508635D+00  0.5100485D+00 -0.7780007D+00  0.1766876D+01
+
+  ATOM           45 h           46 h           47 fe          48 n 
+ d(alpha)/dx   0.1032780D+00  0.4396871D+01 -0.1044036D+04 -0.4837906D+00
+ d(alpha)/dy  -0.8019871D+00  0.4573977D+01 -0.8791290D+03  0.1143405D+01
+ d(alpha)/dz   0.5200857D+00 -0.2427444D+01  0.1412717D+03 -0.1865454D+01
+
+  ATOM           49 n           50 n           51 n           52 c 
+ d(alpha)/dx  -0.3907580D+01  0.2094049D+01  0.3949087D+01 -0.2136214D+01
+ d(alpha)/dy  -0.9060038D+00 -0.5561558D+01 -0.3396705D+01 -0.3560376D+01
+ d(alpha)/dz  -0.7440677D+01  0.1371342D+01  0.3632922D+01 -0.2891828D+01
+
+  ATOM           53 c           54 c           55 c           56 c 
+ d(alpha)/dx  -0.3225246D+01 -0.6682964D+00  0.5269248D+00  0.7799154D+01
+ d(alpha)/dy   0.5040866D+01 -0.5103691D+00 -0.2141306D+01 -0.7139144D+01
+ d(alpha)/dz   0.3883322D+01  0.3962252D+00  0.1966967D+01  0.8216644D+01
+
+  ATOM           57 c           58 c           59 c           60 c 
+ d(alpha)/dx  -0.7162787D+01  0.7119396D+01  0.3724164D+01  0.4484301D+01
+ d(alpha)/dy   0.1617278D+02 -0.1722866D+02  0.2791985D+01  0.1001057D+02
+ d(alpha)/dz   0.8866664D+01 -0.1150437D+02  0.8522182D+01  0.9262034D+01
+
+  ATOM           61 c           62 c           63 c           64 c 
+ d(alpha)/dx  -0.5452969D+01  0.8805664D+01  0.2097140D+00 -0.4867741D+01
+ d(alpha)/dy  -0.3756255D+01 -0.4437132D+00  0.4431592D+01  0.7605689D+01
+ d(alpha)/dz  -0.1390164D+02  0.8553219D+01 -0.3471400D+01 -0.3145408D+01
+
+  ATOM           65 c           66 c           67 c           68 c 
+ d(alpha)/dx   0.2262911D+01 -0.2283936D+01 -0.4478981D+01 -0.1883562D+01
+ d(alpha)/dy  -0.1295598D+02  0.1279377D+02  0.2002146D+01  0.2601101D+01
+ d(alpha)/dz  -0.5981586D+01  0.9382490D+01 -0.5907857D+01  0.4607456D+01
+
+  ATOM           69 h           70 c           71 h           72 c 
+ d(alpha)/dx  -0.1851519D+01 -0.2544677D+01 -0.1644967D+00 -0.1787799D+01
+ d(alpha)/dy   0.3393811D+01  0.3949412D+01 -0.5648309D+00 -0.4700577D+01
+ d(alpha)/dz  -0.4079708D+00  0.7068089D+00 -0.2894585D+00 -0.9714666D+01
+
+  ATOM           73 h           74 c           75 h           76 c 
+ d(alpha)/dx   0.2111474D+01  0.3714922D+01  0.1320494D+00  0.2387392D+01
+ d(alpha)/dy  -0.3338854D+01 -0.6833369D+01  0.8495887D+00 -0.1386031D+01
+ d(alpha)/dz   0.6701483D+00 -0.5661484D+00  0.7572046D+00  0.6561290D+00
+
+  ATOM           77 h           78 h           79 h           80 c 
+ d(alpha)/dx  -0.2681944D+01 -0.1852596D+01 -0.5661847D-01  0.5300014D+01
+ d(alpha)/dy  -0.1267111D+01  0.7225671D+00  0.9507653D+00 -0.1893020D+01
+ d(alpha)/dz  -0.8045711D+00  0.3408044D+00 -0.4226362D-01 -0.1419814D+00
+
+  ATOM           81 h           82 h           83 h           84 c 
+ d(alpha)/dx  -0.1418490D+01 -0.5117604D+01 -0.2327491D+01  0.1362370D+01
+ d(alpha)/dy  -0.3516487D+00  0.2276775D+01 -0.8350517D+00  0.3416466D+01
+ d(alpha)/dz   0.8701173D+00 -0.2893860D+00 -0.3221212D+00 -0.1951379D+01
+
+  ATOM           85 h           86 h           87 h           88 c 
+ d(alpha)/dx   0.1167460D+01 -0.1558400D+01 -0.5921554D+00 -0.6461542D+01
+ d(alpha)/dy  -0.2145362D+01 -0.2863220D+01  0.1502500D+00  0.4844323D+01
+ d(alpha)/dz   0.1270001D+01  0.1515309D+00  0.3281193D+00 -0.3006653D+01
+
+  ATOM           89 h           90 c           91 h           92 h 
+ d(alpha)/dx   0.7121899D-01  0.6173624D-01  0.5054895D+01 -0.1309243D+01
+ d(alpha)/dy   0.3219585D+00  0.7185327D+01 -0.6151627D+01 -0.1903078D+01
+ d(alpha)/dz  -0.1668900D+01 -0.1674003D+00  0.1523705D+00  0.8667844D+00
+
+  ATOM           93 h           94 c           95 h           96 h 
+ d(alpha)/dx  -0.5627131D+00 -0.5897621D+01  0.1609711D+01  0.4776548D+01
+ d(alpha)/dy  -0.1466271D+01  0.9628860D+00  0.1711524D+01 -0.1866209D+01
+ d(alpha)/dz   0.8651308D-03  0.6679763D+00  0.4268312D-01 -0.1444873D+01
+
+  ATOM           97 h           98 c           99 h          100 c 
+ d(alpha)/dx   0.1781860D+01 -0.7720705D+01 -0.1424106D+00 -0.9333563D-02
+ d(alpha)/dy  -0.5020020D+00 -0.1062990D+02  0.3721290D+00  0.3992943D+01
+ d(alpha)/dz   0.1009210D+01  0.5016008D+00 -0.4709684D+00 -0.2706710D+01
+
+  ATOM          101 h          102 h          103 h          104 c 
+ d(alpha)/dx   0.1700950D+01  0.1271990D+01 -0.1227935D+01  0.1901996D+00
+ d(alpha)/dy  -0.2021839D+01  0.7174038D+00 -0.2188575D+01 -0.3879270D+01
+ d(alpha)/dz   0.2483093D+00  0.1196485D+01  0.2890672D+00  0.1636024D+01
+
+  ATOM          105 h          106 h          107 h          108 c 
+ d(alpha)/dx  -0.2449750D+01  0.2419596D+00  0.1257645D+01  0.5934641D+01
+ d(alpha)/dy   0.3204886D+01  0.7813154D-01  0.2202809D+01 -0.3300107D+01
+ d(alpha)/dz  -0.1404892D+01 -0.3505392D+00 -0.1049199D+00 -0.9696731D+00
+
+  ATOM          109 h          110 h          111 h 
+ d(alpha)/dx  -0.4776789D+01 -0.2615397D+01 -0.1894047D+01
+ d(alpha)/dy   0.3115710D+01  0.9468989D+00 -0.2469484D+00
+ d(alpha)/dz   0.2817234D+01 -0.2327349D+01  0.7697242D+00
+ 
+                              --------------------
+                                 xz   component
+                              --------------------
+
+  ATOM            1 h            2 c            3 h            4 c 
+ d(alpha)/dx   0.1789357D+01  0.9954912D+03 -0.3046842D+00 -0.3494346D+03
+ d(alpha)/dy  -0.1633238D+00 -0.5408447D+03 -0.7366575D+00  0.8450371D+02
+ d(alpha)/dz   0.6679268D+00 -0.6587622D+03  0.1237339D+01 -0.1941980D+04
+
+  ATOM            5 h            6 h            7 n            8 h 
+ d(alpha)/dx   0.7565976D+00 -0.1516418D+01 -0.2458223D+01  0.1046037D+01
+ d(alpha)/dy   0.1522763D+01 -0.1165156D-01  0.1661087D+01  0.1166819D+01
+ d(alpha)/dz  -0.1769931D+01 -0.1812768D+01 -0.9008299D-01 -0.7094955D+00
+
+  ATOM            9 c           10 c           11 h           12 n 
+ d(alpha)/dx   0.5765221D+01  0.2202290D+00 -0.1271381D+01 -0.6799106D+00
+ d(alpha)/dy  -0.5828798D+00  0.3948740D+01  0.5669040D+00 -0.3977367D+01
+ d(alpha)/dz  -0.4934038D+01  0.3728542D+00  0.3931598D+00  0.2725629D+00
+
+  ATOM           13 c           14 h           15 h           16 h 
+ d(alpha)/dx  -0.2763668D+01 -0.4955314D+00  0.5062041D+01 -0.3174625D+00
+ d(alpha)/dy  -0.3480572D+01 -0.1230424D+01 -0.1064218D+01  0.1457614D+00
+ d(alpha)/dz   0.2421496D+01 -0.8927877D-01 -0.3450815D+01 -0.3653715D+00
+
+  ATOM           17 c           18 h           19 c           20 h 
+ d(alpha)/dx  -0.6602349D+03  0.7209282D+00 -0.4980406D+03 -0.1657932D+01
+ d(alpha)/dy   0.2512835D+03 -0.6695254D+00  0.1162984D+03 -0.2399987D+00
+ d(alpha)/dz  -0.5185239D+03  0.9339621D+00 -0.7729013D+03  0.9004760D+00
+
+  ATOM           21 h           22 s           23 h           24 h 
+ d(alpha)/dx  -0.1322748D+00 -0.2889261D+01 -0.1152437D+01 -0.7181619D+00
+ d(alpha)/dy   0.1144023D+00  0.1935716D+01 -0.4472007D+00  0.4228056D+00
+ d(alpha)/dz   0.1013120D+01 -0.5210152D+01  0.1568918D+01 -0.6857722D-01
+
+  ATOM           25 c           26 h           27 c           28 h 
+ d(alpha)/dx  -0.6722092D+03  0.2069754D+01 -0.6196192D+03 -0.1392955D+01
+ d(alpha)/dy   0.8151348D+03  0.1527745D+01 -0.6382582D+03 -0.1111251D+01
+ d(alpha)/dz   0.1747346D+03  0.2310450D+01 -0.9672869D+03 -0.8584182D+00
+
+  ATOM           29 h           30 s           31 h           32 h 
+ d(alpha)/dx   0.3378453D+00  0.3553931D+01 -0.2538881D+01  0.1357767D+01
+ d(alpha)/dy  -0.9109135D-01  0.7624345D+00  0.1281759D+01 -0.9742685D+00
+ d(alpha)/dz   0.4285162D+00 -0.1539854D+01  0.3174004D+01 -0.1750615D+01
+
+  ATOM           33 c           34 h           35 c           36 h 
+ d(alpha)/dx  -0.2323590D+03  0.1220510D+01 -0.1298465D+04 -0.9599276D+00
+ d(alpha)/dy  -0.9828536D+03 -0.1090425D+01  0.4288854D+03  0.6859143D+00
+ d(alpha)/dz  -0.2685588D+03  0.1327486D+01 -0.4651090D+03 -0.4706979D+00
+
+  ATOM           37 h           38 n           39 h           40 c 
+ d(alpha)/dx  -0.3480590D+01  0.1244299D+01 -0.2293916D+01 -0.2509154D+01
+ d(alpha)/dy   0.1635907D+01  0.2285749D+01  0.7010561D+00 -0.2809177D+01
+ d(alpha)/dz   0.3856172D+01 -0.9164398D+00  0.1356141D+01  0.4178082D+01
+
+  ATOM           41 c           42 h           43 n           44 c 
+ d(alpha)/dx  -0.2256573D+01  0.6008896D+00  0.2829400D+01  0.3083020D+01
+ d(alpha)/dy   0.2463702D+01  0.1028124D+01 -0.1029501D+01 -0.1553864D+01
+ d(alpha)/dz   0.4625315D-01 -0.3019170D+00 -0.7647279D+00 -0.1485986D+01
+
+  ATOM           45 h           46 h           47 fe          48 n 
+ d(alpha)/dx   0.4861944D+00 -0.2061697D+01  0.2495704D+02  0.5227522D+00
+ d(alpha)/dy   0.7717249D-01 -0.1620380D+01 -0.1479382D+03 -0.1089487D+01
+ d(alpha)/dz  -0.3144181D+00  0.2169371D+01 -0.2579241D+03 -0.1135714D+01
+
+  ATOM           49 n           50 n           51 n           52 c 
+ d(alpha)/dx   0.5816295D+01  0.1666941D+01 -0.3737634D+01  0.7604257D-01
+ d(alpha)/dy  -0.5838852D+01 -0.2650610D+01  0.5565218D+01  0.1949572D+01
+ d(alpha)/dz   0.4115308D+01  0.1842496D+01 -0.2865916D+01  0.5321889D+01
+
+  ATOM           53 c           54 c           55 c           56 c 
+ d(alpha)/dx  -0.2280167D+01  0.1445175D+00 -0.4235536D+01 -0.8679132D+01
+ d(alpha)/dy   0.2275002D+00 -0.7734687D+01  0.6909393D+01  0.1085981D+02
+ d(alpha)/dz  -0.4368911D+01 -0.1841165D+01  0.1972188D+01 -0.2423771D+01
+
+  ATOM           57 c           58 c           59 c           60 c 
+ d(alpha)/dx   0.2269526D+01 -0.1396521D+01 -0.7235943D+01 -0.9303643D+00
+ d(alpha)/dy  -0.1840152D+02  0.1730302D+02  0.4304955D+01  0.3153738D+01
+ d(alpha)/dz  -0.1489004D+02  0.1752525D+02 -0.9972003D+01 -0.2488579D+01
+
+  ATOM           61 c           62 c           63 c           64 c 
+ d(alpha)/dx  -0.1269300D+01  0.4505629D+01  0.2407171D+01  0.3665662D+01
+ d(alpha)/dy   0.9073661D+00  0.7763275D+01 -0.5831678D+01 -0.6397993D+01
+ d(alpha)/dz  -0.2832524D+01  0.8025261D+01 -0.4574006D+01  0.8287362D+00
+
+  ATOM           65 c           66 c           67 c           68 c 
+ d(alpha)/dx   0.3467643D+01 -0.2743921D+01  0.6038164D+01 -0.1808023D+01
+ d(alpha)/dy   0.1346121D+02 -0.1188652D+02 -0.3615014D+01 -0.2357982D+01
+ d(alpha)/dz   0.1186037D+02 -0.1319506D+02  0.9741938D+01 -0.5757289D+01
+
+  ATOM           69 h           70 c           71 h           72 c 
+ d(alpha)/dx   0.2698660D+00  0.1986335D+01 -0.1591077D+01  0.2417630D+01
+ d(alpha)/dy  -0.2017733D+00 -0.1047412D+02 -0.8569973D-01  0.2923232D+01
+ d(alpha)/dz   0.5998751D+00 -0.2362532D+01 -0.2802921D+01  0.5463834D+01
+
+  ATOM           73 h           74 c           75 h           76 c 
+ d(alpha)/dx  -0.5556553D+00  0.1289811D+01  0.1997106D+01  0.4803367D+01
+ d(alpha)/dy   0.8239095D+00  0.6728832D+01  0.4533283D+00  0.5629972D+00
+ d(alpha)/dz  -0.1014462D+01  0.2176991D+01  0.3227305D+01  0.9258620D+00
+
+  ATOM           77 h           78 h           79 h           80 c 
+ d(alpha)/dx  -0.4257140D+01 -0.1389455D+01 -0.2528590D+01  0.8659395D+00
+ d(alpha)/dy  -0.3097588D+00 -0.5080076D-01 -0.9941327D-01 -0.4624637D+00
+ d(alpha)/dz  -0.2144293D+01  0.9064436D+00  0.1428007D+01  0.7511986D+00
+
+  ATOM           81 h           82 h           83 h           84 c 
+ d(alpha)/dx  -0.1380909D+01 -0.1563937D+01  0.5152800D+00  0.6131682D+01
+ d(alpha)/dy   0.1303769D+00  0.4713862D+00  0.1828056D+00  0.1536063D+01
+ d(alpha)/dz   0.1661620D+00  0.1214402D+01 -0.7886376D+00  0.3564526D+01
+
+  ATOM           85 h           86 h           87 h           88 c 
+ d(alpha)/dx  -0.2614407D+01 -0.5425675D+01 -0.1310312D+01  0.3801981D+01
+ d(alpha)/dy   0.2003432D+01 -0.2859348D+01 -0.1151622D+01 -0.5136932D+01
+ d(alpha)/dz  -0.1551508D+01 -0.2490936D+01  0.2024717D+00  0.1472221D+01
+
+  ATOM           89 h           90 c           91 h           92 h 
+ d(alpha)/dx   0.1296637D+01 -0.7788976D+00 -0.1323539D+01  0.2168394D+01
+ d(alpha)/dy  -0.2150869D+00 -0.1757871D+01  0.1144188D+01  0.8818297D+00
+ d(alpha)/dz   0.1522737D+01  0.2257084D+01 -0.1977431D+01 -0.2338781D+01
+
+  ATOM           93 h           94 c           95 h           96 h 
+ d(alpha)/dx  -0.2108901D+01 -0.4382385D+01  0.2275258D+01  0.3785785D+01
+ d(alpha)/dy  -0.3878815D+00 -0.9065217D+00  0.6899722D+00 -0.5439392D+00
+ d(alpha)/dz  -0.1977139D+01  0.1402017D+01  0.7063524D+00 -0.2620827D+01
+
+  ATOM           97 h           98 c           99 h          100 c 
+ d(alpha)/dx  -0.1974349D+00 -0.3225445D+01  0.8368248D+00 -0.2385233D+01
+ d(alpha)/dy   0.3575878D+00 -0.3848968D+01 -0.7191791D+00 -0.2194858D+01
+ d(alpha)/dz  -0.6925003D+00 -0.1858854D+01  0.3442479D+00 -0.2143277D+01
+
+  ATOM          101 h          102 h          103 h          104 c 
+ d(alpha)/dx   0.8337191D+00  0.2381830D+01  0.2667503D+01 -0.5656976D+01
+ d(alpha)/dy  -0.2763914D+00  0.9838623D+00  0.2024554D+01 -0.9668834D+00
+ d(alpha)/dz  -0.3957011D+00  0.2370256D+01 -0.1774612D+01 -0.3790071D+01
+
+  ATOM          105 h          106 h          107 h          108 c 
+ d(alpha)/dx   0.3055896D+01  0.1520884D+01  0.3954447D+01 -0.1147989D+01
+ d(alpha)/dy  -0.2844208D+01  0.8249483D+00  0.2837371D+01  0.1005569D+01
+ d(alpha)/dz   0.1850088D+01  0.1006007D+00  0.2078582D+01 -0.3986864D+01
+
+  ATOM          109 h          110 h          111 h 
+ d(alpha)/dx  -0.3777471D+00  0.2920371D+01  0.2306482D+00
+ d(alpha)/dy  -0.1168558D+00 -0.7822140D+00 -0.1257655D+00
+ d(alpha)/dz   0.1692628D+01  0.3888376D+01 -0.6058511D-01
+ 
+                              --------------------
+                                 yz   component
+                              --------------------
+
+  ATOM            1 h            2 c            3 h            4 c 
+ d(alpha)/dx  -0.2749887D+00 -0.4882108D+03 -0.3498372D+00  0.5123428D+03
+ d(alpha)/dy   0.1045029D+01 -0.3130257D+03 -0.3247009D+00 -0.6188052D+02
+ d(alpha)/dz  -0.1043777D+01 -0.1020870D+04  0.7895884D+00 -0.5268577D+03
+
+  ATOM            5 h            6 h            7 n            8 h 
+ d(alpha)/dx   0.6046665D+00  0.1650534D+00 -0.1381139D+01  0.6687557D+00
+ d(alpha)/dy   0.9663805D+00 -0.5092928D+00  0.4629098D+00  0.1502194D+01
+ d(alpha)/dz  -0.1177712D+01  0.8154395D+00 -0.3083967D+00 -0.1202154D+01
+
+  ATOM            9 c           10 c           11 h           12 n 
+ d(alpha)/dx  -0.5336443D+00  0.3134430D+00 -0.4000717D+00 -0.1707877D+01
+ d(alpha)/dy  -0.1244077D+01  0.6080736D+00  0.8888142D-01 -0.1550636D+00
+ d(alpha)/dz   0.2050913D+00 -0.6796379D+00 -0.2493463D+00  0.9315866D+00
+
+  ATOM           13 c           14 h           15 h           16 h 
+ d(alpha)/dx   0.1615028D+01 -0.2837359D+00 -0.1190879D+01 -0.2753875D-01
+ d(alpha)/dy  -0.1107222D+01 -0.5143544D+00  0.1098892D+01 -0.5830948D+00
+ d(alpha)/dz   0.8418603D-01  0.2985029D+00  0.6140306D+00  0.1359974D+01
+
+  ATOM           17 c           18 h           19 c           20 h 
+ d(alpha)/dx  -0.3217237D+02  0.6356433D+00  0.1716217D+02 -0.8128161D+00
+ d(alpha)/dy   0.2818804D+03  0.3721497D+01 -0.7675003D+03 -0.3770697D+01
+ d(alpha)/dz  -0.1783289D+04 -0.3741239D+01  0.5145555D+03  0.5075290D+01
+
+  ATOM           21 h           22 s           23 h           24 h 
+ d(alpha)/dx   0.6785005D+00  0.1439173D+00 -0.4990355D+00  0.9865308D+00
+ d(alpha)/dy   0.1162902D+01 -0.6612715D+01 -0.4657289D+00 -0.1355708D+01
+ d(alpha)/dz  -0.1016019D+01  0.8443314D+01  0.4107448D+00  0.1712145D+01
+
+  ATOM           25 c           26 h           27 c           28 h 
+ d(alpha)/dx   0.5440911D+03  0.1801820D+01 -0.7831445D+03 -0.2058789D+01
+ d(alpha)/dy  -0.3340719D+03  0.2392981D+01 -0.3395855D+03 -0.2244545D+01
+ d(alpha)/dz   0.1282911D+03  0.2335807D+01 -0.1346116D+04 -0.2119190D+01
+
+  ATOM           29 h           30 s           31 h           32 h 
+ d(alpha)/dx  -0.8467976D+00  0.6748772D+00  0.2750656D+00 -0.1025428D+01
+ d(alpha)/dy   0.3043872D+00  0.6091641D+01 -0.1078068D+01  0.1531819D+01
+ d(alpha)/dz  -0.1047234D+01  0.1661013D+01 -0.5180159D+00  0.2050979D+01
+
+  ATOM           33 c           34 h           35 c           36 h 
+ d(alpha)/dx  -0.7646989D+03 -0.4823901D+00  0.1884685D+03  0.1060740D+01
+ d(alpha)/dy  -0.3125255D+03  0.7223996D+00 -0.8353005D+03 -0.2002677D+01
+ d(alpha)/dz  -0.5302257D+02 -0.6125245D+00 -0.1070858D+04  0.1657607D+01
+
+  ATOM           37 h           38 n           39 h           40 c 
+ d(alpha)/dx   0.1821763D+00  0.1797605D+00  0.1615454D+00 -0.2189346D+01
+ d(alpha)/dy  -0.1309097D+01  0.6255854D+00 -0.3864076D+00 -0.2105664D+01
+ d(alpha)/dz  -0.2466851D+00 -0.4625073D+00 -0.4048463D+00  0.2544714D+01
+
+  ATOM           41 c           42 h           43 n           44 c 
+ d(alpha)/dx  -0.1798371D+01  0.1613663D+00  0.1586775D+01  0.2533755D+01
+ d(alpha)/dy   0.2134446D+01  0.7796046D+00 -0.3646126D+01  0.1278159D+01
+ d(alpha)/dz  -0.8930578D+00 -0.5679259D+00  0.8865301D+00 -0.1155705D+01
+
+  ATOM           45 h           46 h           47 fe          48 n 
+ d(alpha)/dx   0.3909401D+00 -0.1455548D+01  0.5969070D+02 -0.2200802D+01
+ d(alpha)/dy  -0.3988807D+00 -0.1660993D+01 -0.4175928D+03  0.1017003D+02
+ d(alpha)/dz   0.3322254D+00  0.1965508D+01 -0.3136433D+03  0.4298060D+01
+
+  ATOM           49 n           50 n           51 n           52 c 
+ d(alpha)/dx  -0.4862728D+01  0.3154200D+01  0.3908317D+01 -0.2699319D+01
+ d(alpha)/dy   0.2127626D+01 -0.1401275D+02 -0.4878269D+01 -0.1193543D+02
+ d(alpha)/dz  -0.6585417D+01 -0.3695660D+01  0.6598831D+01 -0.2120773D+02
+
+  ATOM           53 c           54 c           55 c           56 c 
+ d(alpha)/dx   0.1433870D+02 -0.1496356D+02  0.6996314D+01  0.1171811D+02
+ d(alpha)/dy  -0.8304839D+01  0.1810075D+02 -0.1747983D+02 -0.1706034D+02
+ d(alpha)/dz   0.2545462D+02 -0.1622009D+02 -0.2713901D+01  0.8032691D+01
+
+  ATOM           57 c           58 c           59 c           60 c 
+ d(alpha)/dx  -0.1113055D+02  0.9497151D+00  0.7387981D+01  0.6173548D+01
+ d(alpha)/dy   0.2337779D+02 -0.2011826D+02 -0.6934134D+00  0.1894744D+02
+ d(alpha)/dz   0.9731267D+01 -0.1885587D+02  0.1770722D+02  0.2169666D+02
+
+  ATOM           61 c           62 c           63 c           64 c 
+ d(alpha)/dx  -0.2125240D+02  0.2161823D+02 -0.2859263D+01 -0.7817011D+01
+ d(alpha)/dy   0.7590045D+01 -0.1409427D+02  0.1554128D+02  0.1528767D+02
+ d(alpha)/dz  -0.2972510D+02  0.2425711D+02  0.4227430D+00 -0.7022436D+01
+
+  ATOM           65 c           66 c           67 c           68 c 
+ d(alpha)/dx   0.4689106D+01  0.5303139D+01 -0.7374255D+01  0.7094121D+01
+ d(alpha)/dy  -0.2206680D+02  0.1520763D+02  0.2302736D+01  0.3641279D+01
+ d(alpha)/dz  -0.7411538D+01  0.1819163D+02 -0.1920739D+02  0.1679005D+02
+
+  ATOM           69 h           70 c           71 h           72 c 
+ d(alpha)/dx  -0.4672408D+00 -0.9378195D+01 -0.2663171D+00 -0.9410707D+01
+ d(alpha)/dy   0.3346332D-01  0.1593779D+02 -0.1702056D+01 -0.5069701D+01
+ d(alpha)/dz  -0.1456460D+01 -0.1309286D+01 -0.1653896D+01 -0.1684985D+02
+
+  ATOM           73 h           74 c           75 h           76 c 
+ d(alpha)/dx   0.6902510D+00  0.7777161D+01  0.3982898D+00  0.2194329D+01
+ d(alpha)/dy  -0.6300201D+00 -0.1503846D+02  0.1982178D+01  0.4271774D+01
+ d(alpha)/dz   0.1830818D+01  0.1748556D+01  0.1684597D+01  0.4573175D+01
+
+  ATOM           77 h           78 h           79 h           80 c 
+ d(alpha)/dx  -0.3203266D+01  0.1083570D+01 -0.1566030D-01 -0.1280200D+01
+ d(alpha)/dy  -0.1146055D+01 -0.5683896D+01 -0.8236185D+00  0.2236727D+01
+ d(alpha)/dz  -0.1647680D+01 -0.3278944D+01 -0.1143296D+01  0.5082284D+01
+
+  ATOM           81 h           82 h           83 h           84 c 
+ d(alpha)/dx  -0.3277280D+00  0.1931360D+01  0.2849272D+00 -0.3508444D+00
+ d(alpha)/dy  -0.3949495D+01 -0.7956419D+00  0.4545387D+00  0.3758508D+01
+ d(alpha)/dz  -0.5593037D+01 -0.1348865D+01 -0.2006103D+01 -0.8891441D+00
+
+  ATOM           85 h           86 h           87 h           88 c 
+ d(alpha)/dx   0.1194245D+01 -0.1062502D+00  0.1732840D+00 -0.2517354D+01
+ d(alpha)/dy  -0.2384340D+01 -0.1980658D+01 -0.1547627D+01  0.1048363D+02
+ d(alpha)/dz   0.2465466D+01 -0.4936877D+00 -0.4370351D+00 -0.9690657D+01
+
+  ATOM           89 h           90 c           91 h           92 h 
+ d(alpha)/dx  -0.9005560D+00  0.1742989D+00  0.9861059D+00 -0.5461950D+00
+ d(alpha)/dy   0.4344497D+00  0.1753619D+00 -0.1392638D+01  0.1738571D+01
+ d(alpha)/dz  -0.5584349D+00  0.4659895D+01  0.1267536D+01 -0.2188061D+01
+
+  ATOM           93 h           94 c           95 h           96 h 
+ d(alpha)/dx   0.6328999D-01  0.1076304D+01  0.1004950D+01 -0.2825799D+01
+ d(alpha)/dy  -0.1034192D+01 -0.3716812D+01  0.3180409D+01  0.2438406D+01
+ d(alpha)/dz  -0.1018335D+01 -0.4341209D+01  0.3032296D+01  0.3664608D+01
+
+  ATOM           97 h           98 c           99 h          100 c 
+ d(alpha)/dx  -0.3207565D+00 -0.3932865D+01 -0.3400189D+00 -0.5967547D+01
+ d(alpha)/dy  -0.1560398D+01 -0.9955539D+01 -0.7268640D+00 -0.7426115D+00
+ d(alpha)/dz   0.1611698D+01 -0.6486724D+01 -0.1007055D+01 -0.6252930D+00
+
+  ATOM          101 h          102 h          103 h          104 c 
+ d(alpha)/dx  -0.3029027D+00  0.2563832D+01  0.1657142D+01  0.9951040D+00
+ d(alpha)/dy   0.1504603D+01  0.3907324D+01  0.1440214D+01 -0.3172375D+01
+ d(alpha)/dz   0.1089596D+01  0.4824976D+01 -0.1811121D+01  0.1836726D+01
+
+  ATOM          105 h          106 h          107 h          108 c 
+ d(alpha)/dx  -0.1703942D+01  0.4072221D+00  0.2115853D+00 -0.1170211D+00
+ d(alpha)/dy   0.3801294D+01  0.1757606D+01  0.1048882D+01 -0.3323560D+01
+ d(alpha)/dz  -0.3040811D+01 -0.1270262D+01  0.5398113D+00  0.3012888D+01
+
+  ATOM          109 h          110 h          111 h 
+ d(alpha)/dx  -0.1086068D+00 -0.1480571D+01  0.1651086D+01
+ d(alpha)/dy   0.3135797D-01  0.2313716D+01  0.3048543D+01
+ d(alpha)/dz  -0.6617345D+00 -0.4092925D+01 -0.1858066D+01
+ 
+
+   *** electronic polarizability derivatives written onto file control ***
+
+
+
+    ------------------------------------------------------------------------
+         total  cpu-time : 23 hours  9 minutes and 56 seconds
+         total wall-time : 50 minutes and  5 seconds
+    ------------------------------------------------------------------------
+
+   ****  egrad : all done  ****
+
+
+    2024-07-25 00:04:16.123 
+
+ egrad ended normally

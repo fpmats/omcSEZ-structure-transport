@@ -1,0 +1,384 @@
+#!/bin/bash -l
+
+# Run the shared memory Turbomole 7.7.1 
+# using the $TMPDIR to maximize efficiency.
+# The turbomole modules automatically set many parameters. 
+
+# Output directly from this script is in $JOB_ID-qsub.out,
+# Output from Turbomole is in
+# $JOB_ID/
+
+# The job is executed in a scratch directory, only the important
+# files are copied back. Besides avoiding network/backup/mirroring/indexing
+# problems relating to scratch files, there is a smaller memory
+# footprint in the directory containing the job submission and output.
+
+# Many user specific qsub options such as -M user_email have been
+# removed, see link for their description to add them back
+# https://www.bu.edu/tech/support/research/system-usage/running-jobs/submitting-jobs/
+
+# Being paranoid, the time limit is at 2 days, feel free to adjust.
+
+# This job runs on the qonos queue.
+
+# Turbomole jobs should be run on CPUs with the AVX instruction
+# set, due to linked libraries.
+# At present, all job nodes have this capability.
+
+# Script collated by:
+# Luke Nambi Mohanam
+
+#$ -N siteE
+#$ -pe omp 16
+#$ -l h_rt=48:00:00
+#  #$ -l mem_per_core=16G
+#$ -cwd
+#  #$ -j y
+#$ -o $JOB_ID-qsub.out
+#$ -e $JOB_ID-qsub.err
+#$ -q qonos
+
+# get code to exit if error encountered
+# set -e
+
+
+# set INDEX_JOB variable for naming
+if [ "$SGE_TASK_ID" == "undefined" ] ; then
+  INDEX_JOB=1
+else
+  INDEX_JOB=$SGE_TASK_ID
+fi
+
+
+# Identify submission directory, matching -cwd option.
+#  this is the simplest way to ensure files are copied from and back from
+#   the correct path. And locks the standard output file path.
+SUBMIT_DIR=$PWD
+
+# create output directory, store submission script inside
+OUTPUT_DIR=$PWD/TURBOMOLE-$JOB_ID-$INDEX_JOB
+mkdir $OUTPUT_DIR
+cat $0 > $OUTPUT_DIR/$JOB_ID.$INDEX_JOB.qsub
+echo "" >> $OUTPUT_DIR/$JOB_ID.$INDEX_JOB.qsub
+cat $PWD/control >> $OUTPUT_DIR/$JOB_ID.$INDEX_JOB.qsub
+
+# Function to always call upon script termination
+
+function end_job_steps {
+
+#Copy back ALL output files
+     cp summary.txt $OUTPUT_DIR/.
+     wait
+}
+
+trap end_job_steps EXIT
+
+# Command to create input when there isn't a reference control file ready
+# For reference. The job commands below match this define exactly.
+define_run(){
+define 1> define.out 2> define.err <<EODEFINEIN
+
+ironII
+a ../coord
+*
+no
+b all def2-SVP
+*
+eht
+
+0
+y
+dft
+func pbe0
+grid 4
+on
+*
+ri
+on
+*
+dsp
+on
+*
+q
+EODEFINEIN
+cat define.err >> summary.txt
+# modifications for better thresholds
+sed -i '/$scfiterlimit/d' control
+sed -i '/$ricore/d' control
+sed -i '/$maxcor/d' control
+sed -i 's/automatic=.1/automatic=.01/g' control
+sed -i '/gridsize/ a \ \ \ weight\ derivatives\ \ \ on' control
+sed -i '/$scfconv/ a $pop mulliken mo 215-217' control
+sed -i '/$scfconv/ a $maxcor\ \ \ 8000\ MiB\ \ per_core' control
+sed -i '/$scfconv/ a $ricore\ \ \ \ \ \ 8000' control
+sed -i '/$scfconv/ a $scfiterlimit\ \ \ \ \ \ \ 700' control
+sed -i '/$scfconv/ a $denconv\ \ \ 1.d-7' control
+sed -i '/$disp3/ a $coupled\ states\ all' control
+sed -i '/$disp3/ a $do_etf' control
+sed -i '/$disp3/ a $nacme\ pseudo' control
+sed -i '/$disp3/ a $exopt\ 3' control
+sed -i '/$disp3/ a \ a\ \ \ \ \ \ \ \ \ \ \ 7' control
+sed -i '/$disp3/ a $soes' control
+sed -i '/$disp3/ a $scfinstab\ rpas' control
+sed -i '/$disp3/ a $beta\ shells' control
+sed -i '/$disp3/ a $alpha\ shells' control
+sed -i '/$disp3/ a $uhfmo_beta\ \ \ \ file=beta' control
+sed -i '/$disp3/ a $uhfmo_alpha\ \ \ file=alpha' control
+sed -i '/$alpha\ shells/ a \ a\ \ \ \ \ \ \ 1-217\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (\ 1\ )' control
+sed -i '/$beta\ shells/ a \ a\ \ \ \ \ \ \ 1-217\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (\ 1\ )' control
+echo '$uhfmo_alpha   expanded   format(4d20.14)' > alpha
+echo '$uhfmo_beta   expanded   format(4d20.14)' > beta
+}
+
+# Command to run ridft, post-processing, and summarize post-processing
+ridft_run(){
+ridft 1> ridft.out 2> ridft.err
+# error checking
+if [ "$?" -ne "0" ]; then
+  echo "ridft exited with error code, stop" > ./job.problem
+  mkdir $OUTPUT_DIR/problem
+  cp * $OUTPUT_DIR/problem/.
+  exit 1
+fi
+cat ridft.err >> summary.txt
+# No errors, processing output
+grep '|  total energy ' ridft.out  >> summary.txt
+echo "Convergence information:" >> summary.txt
+grep 'max. resid.' ridft.out | tail -2 >> summary.txt
+grep 'virial theorem' ridft.out >> summary.txt
+}
+
+# Command to run egrad, post-processing, and summarize post-processing
+egrad_run(){
+sed -i 's/$maxcor/#$maxcor/g' control
+sed -i '/$maxcor/ a $rpacor\ \ \ \ \ 16000\ \ \ in_total' control
+egrad 1> egrad.out 2> egrad.err
+# error checking
+if [ "$?" -ne "0" ]; then
+  echo "egrad exited with error code, stop" > ./job.problem
+  mkdir $OUTPUT_DIR/problem
+  cp * $OUTPUT_DIR/problem/.
+  exit 1
+fi
+cat egrad.err >> summary.txt
+# No errors, processing output
+cat exspectrum >> summary.txt
+echo "NACV summary:" >> summary.txt
+grep -A6 '|maximum component of gradient|' egrad.out  >> summary.txt
+echo "Convergence information:" >> summary.txt
+grep -B3 'converged' egrad.out  > krylov_conv.txt
+grep 'a' krylov_conv.txt >> summary.txt
+}
+
+
+# check scratch directory
+TMP_FREE_SPACE=$(df $TMPDIR | awk '{print $4}' | tail -n 1) #free space on $TMPDIR in KB
+if (( $TMP_FREE_SPACE < 150000000 )); then # make sure there is 150GB of space
+  echo "not enough space on TMPDIR"
+  exit 1
+fi
+echo "qsub output for Turbomole 7.7.1"
+echo ""
+echo "SPACE ON TMPDIR:"
+echo $TMP_FREE_SPACE
+
+# cp is used instead of rsync to avoid extra scanning --
+# failed copying can not be restarted!
+
+#populate scratch directory
+## with only submit directory, subdirectories left out!
+cp $SUBMIT_DIR/* $TMPDIR/.
+wait
+echo "Temp directory created!"
+cd $TMPDIR
+rm $JOB_ID-qsub.out
+rm $JOB_ID-qsub.err
+
+#load turbomole, needed before programs can be accessed
+module use ${MODULE_PATH}
+module load turbomole/7.7.1
+echo "system name detected:"
+sysname
+
+echo "tmp dir contents at start:"
+ls -al
+
+
+# special environment options will be placed here
+
+echo "Turbomole shared mem qsub call with environment variables:" 
+echo "Job ID:             $JOB_ID" 
+echo "'SGE_TASK_ID':      $INDEX_JOB"
+echo "NSLOTS:             $NSLOTS" 
+echo "Job Name:           $JOB_NAME"
+echo "Host Name:          $HOSTNAME" 
+echo "Submit Dir:         $SUBMIT_DIR"
+echo "Output Dir:         $OUTPUT_DIR" 
+echo "Tmp Dir:            $TMPDIR"
+
+#You are in the working directory, run your commands here
+echo "This is a summary of the DFT calculation" > summary.txt
+#ridft > ridft.out 2>&1
+#jobex -gcart 5 -c 1000 > jobex.out 2>&1
+
+echo "Fe(II) closed shell singlet" >> summary.txt
+ridft_run
+echo "pair HOMO:" >> summary.txt
+grep ' 217  a' mos >> summary.txt
+sed -n '/\ 217a\ \ \ \ \ \ \ \ energy/,/^\ $/p' ridft.out >> summary.txt
+mkdir $OUTPUT_DIR/closed
+cp -r * $OUTPUT_DIR/closed/.
+# generate unrestricted spin files from restricted spin 
+sed '1 d' mos >> alpha
+sed '1 d' mos >> beta
+rm mos
+sed -i '/$basis/ a $uhf' control
+sed -i '/$closed\ shells/d' control
+sed -i '/(\ 2\ )/d' control
+sed -i 's/rpas/urpa/g' control
+sed -i 's/215-217/431-435/g' control
+echo "Fe(II) open shell singlet" >> summary.txt
+ridft_run
+echo "Spin expectation value:" >> summary.txt
+grep '<S\*S>' ridft.out >> summary.txt
+echo "HOMO:" >> summary.txt
+grep ' 217  a' alpha >> summary.txt
+sed -n '/\ 217a\ \ \ \ \ a/,/^\ $/p' ridft.out >> summary.txt
+grep ' 217  a' beta >> summary.txt
+sed -n '/\ 217a\ \ \ \ \ b/,/^\ $/p' ridft.out >> summary.txt
+mkdir $OUTPUT_DIR/reduced
+cp -r * $OUTPUT_DIR/reduced/.
+# set up oxdized oxidation state
+sed -i '/(\ 1\ )/d' control
+sed -i '/$alpha\ shells/ a \ a\ \ \ \ \ \ \ 1-217\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (\ 1\ )' control
+sed -i '/$beta\ shells/ a \ a\ \ \ \ \ \ \ 1-216\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (\ 1\ )' control
+sed -i 's/ironII/ ironIII/g' control
+echo "Fe(III) open shell doublet" >> summary.txt
+ridft_run
+echo "Spin expectation value:" >> summary.txt
+grep '<S\*S>' ridft.out >> summary.txt
+echo "beta HOMO:" >> summary.txt
+grep ' 216  a' beta >> summary.txt
+sed -n '/\ 216a\ \ \ \ \ b/,/^\ $/p' ridft.out >> summary.txt
+echo "beta LUMO:" >> summary.txt
+grep ' 217  a' beta >> summary.txt
+sed -n '/\ 217a\ \ \ \ \ b/,/^\ $/p' ridft.out >> summary.txt
+mkdir $OUTPUT_DIR/oxidized
+cp -r * $OUTPUT_DIR/oxidized/.
+# excited state/ excitation calculations on oxidized state would go here
+
+echo "Job Done" >> summary.txt
+
+echo ""
+echo "Job Done"
+wait
+echo ""
+echo "tmp dir contents at end:"
+ls -al *
+
+$title
+Neutral Closed shell PBE0-D3  def2-SVP RI-J 305C, ironII
+$symmetry c1
+$user-defined bonds    file=coord
+$coord    file=coord
+$optimize
+ internal   off
+ redundant  off
+ cartesian  on
+ global     off
+ basis      off
+$atoms
+h  1,3,5-6,8-9,11,13-14,16-17,19,21-22,24,27,30-32,34,36-37,39,42,45-46,69,71, \
+   73,75,77-79,81-83,85-87,89,91-93,95-97,99,101-103,105-107,109-111           \
+   basis =h def2-SVP                                                           \
+   jbas  =h def2-SVP
+c  2,4,10,12,18,20,25-26,29,33,35,40-41,44,52-68,70,72,74,76,80,84,88,90,94,98 \
+   100,104,108                                                                 \
+   basis =c def2-SVP                                                           \
+   jbas  =c def2-SVP
+s  7,15                                                                        \
+   basis =s def2-SVP                                                           \
+   jbas  =s def2-SVP
+n  23,28,38,43,48-51                                                           \
+   basis =n def2-SVP                                                           \
+   jbas  =n def2-SVP
+fe 47                                                                          \
+   basis =fe def2-SVP                                                          \
+   jbas  =fe def2-SVP
+$basis    file=basis
+$scfmo   file=mos
+$closed shells
+ a       1-217                                  ( 2 )
+$thize     0.10000000E-04
+$thime        5
+$scfdamp   start=1.000  step=0.050  min=0.100
+$scfdump
+$scfintunit
+ unit=30       size=0        file=twoint
+$scfdiis
+$scforbitalshift  automatic=.01
+$drvopt
+   cartesian  on
+   basis      off
+   global     off
+   hessian    on
+   dipole     on
+   nuclear polarizability
+$interconversion  off
+   qconv=1.d-7
+   maxiter=25
+$coordinateupdate
+   dqmax=0.3
+   interpolate  on
+   statistics    5
+$forceupdate
+   ahlrichs numgeo=0  mingeo=3 maxgeo=4 modus=<g|dq> dynamic fail=0.3
+   threig=0.005  reseig=0.005  thrbig=3.0  scale=1.00  damping=0.0
+$forceinit on
+   diag=default
+$energy    file=energy
+$grad    file=gradient
+$forceapprox    file=forceapprox
+$dft
+    functional   pbe0
+    gridsize   4
+   weight derivatives   on
+$scfconv   7
+$denconv   1.d-7
+$pop mulliken mo 215-217
+$scfiterlimit       700
+$ricore      10000
+$maxcor   10000 MiB  per_core
+$rij
+$jbas    file=auxbasis
+$disp3
+$uhfmo_alpha   file=alpha
+$uhfmo_beta    file=beta
+$alpha shells
+ a       1-217                                  ( 1 )
+$beta shells
+ a       1-217                                  ( 1 )
+$scfinstab rpas
+$soes
+ a           7
+$exopt 3
+$nacme pseudo
+$do_etf
+$coupled states all
+$rundimensions
+   natoms=111
+   nbf(CAO)=1134
+   nbf(AO)=1075
+$last step     ridft
+$last SCF energy change = 0.25584086E-08
+$charge from ridft
+         -0.000 (not to be modified here)
+$dipole from ridft
+  x    -0.76473452840582    y    -1.09216790684150    z    -1.08572328746959    a.u.
+   | dipole | =    4.3703919828  debye
+$optinfo       file=optinfo
+$hessapprox   file=hessapprox
+$orbital_max_rnorm 0.62897905558149E-04
+$subenergy  Etot         E1                  Ej                Ex                 Ec                 En                 Disp
+-4203.878819716    -25544.79247994     11735.62862130    -302.6453531155    -15.12611692806     9923.162067819    -.1055588613042
+$end

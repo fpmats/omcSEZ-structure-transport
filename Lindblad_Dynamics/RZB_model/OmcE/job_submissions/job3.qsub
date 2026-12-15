@@ -1,0 +1,19 @@
+#!/bin/bash
+
+#$ -N OmcE
+#$ -pe omp 1
+#$ -l mem_per_core=8G
+#$ -l h_rt=12:00:00
+#$ -P <sge_project>
+#$ -j y
+#$ -cwd
+#$ -t 1-9:1
+
+source $HOME/.bashrc
+conda activate agdna
+
+x=$(echo "$SGE_TASK_ID 10" | awk '{printf "%2.1f", $1 / $2}')
+
+python single_run.py $x 0.0 0.1 0
+
+

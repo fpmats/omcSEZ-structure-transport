@@ -1,0 +1,2943 @@
+
+   OpenMP run-time library returned nthreads = 16
+
+ ridft (scc-sb5) : TURBOMOLE rev. V7-7-1 compiled 3 Feb 2023 at 10:13:59
+ Copyright (C) 2023 TURBOMOLE GmbH, Karlsruhe
+
+
+    2024-02-14 21:22:22.314 
+
+
+
+                                  r i d f t
+
+                        DFT program with RI approximation 
+                                for coulomb part 
+
+
+
+
+                                                 
+                                 References:     
+                                                 
+          TURBOMOLE:                             
+              R. Ahlrichs, M. Baer, M. Haeser, H. Horn, and
+              C. Koelmel
+              Electronic structure calculations on workstation
+              computers: the program system TURBOMOLE
+              Chem. Phys. Lett. 162: 165 (1989)
+          Density Functional:                              
+              O. Treutler and R. Ahlrichs                      
+              Efficient Molecular Numerical Integration Schemes
+              J. Chem. Phys. 102: 346 (1995)                   
+          Parallel Version:                                
+              Performance of parallel TURBOMOLE for Density    
+              Functional Calculations                          
+              M. v. Arnim and R. Ahlrichs                      
+              J. Comp. Chem. 19: 1746 (1998)                   
+          RI-J Method:                                     
+              Auxiliary Basis Sets to approximate Coulomb      
+              Potentials                                       
+              Chem. Phys. Lett. 240: 283 (1995)                
+              K. Eichkorn, O. Treutler, H. Oehm, M. Haeser     
+              and R. Ahlrichs                                  
+              Chem. Phys. Lett. 242: 652 (1995)                
+                                                           
+              Auxiliary Basis Sets for Main Row Atoms and their
+              Use to approximate Coulomb Potentials            
+              K. Eichkorn, F. Weigend, O. Treutler and         
+              R. Ahlrichs                                      
+              Theo. Chem. Acc. 97: 119 (1997)                   
+                                                           
+              Accurate Coulomb-fitting basis sets for H to Rn 
+              F. Weigend                                        
+              Phys. Chem. Chem. Phys. 8: 1057 (2006)            
+                                                           
+          Multipole accelerated RI-J (MARI-J):             
+              Fast evaluation of the Coulomb potential for     
+              electron densities using multipole accelerated   
+              resolution of identity approximation             
+              M. Sierka, A. Hogekamp and R. Ahlrichs           
+              J. Chem. Phys. 118: 9136 (2003)                  
+          RI-JK Method:                                     
+              A fully direct RI-HF algorithm: Implementation,
+              optimised auxiliary basis sets, demonstration of
+              accuracy and efficiency                         
+              F. Weigend                                      
+              Phys. Chem. Chem. Phys. 4: 4285 (2002)           
+          Two-component HF and DFT with spin-orbit coupling:  
+              Self-consistent treatment of spin-orbit         
+              interactions with efficient Hartree-Fock and    
+              density functional methods                      
+              M. K. Armbruster, F. Weigend, C. van Wüllen and 
+              W. Klopper                                      
+              Phys. Chem. Chem. Phys. 10: 1748 (2008)         
+          Two-component difference density and DIIS algorithm 
+              Efficient two-component self-consistent field   
+              procedures and gradients: implementation in     
+              TURBOMOLE and application to Au20-              
+              A. Baldes, F. Weigend                           
+              Mol. Phys. 111: 2617 (2013)                     
+          Relativistic all-electron 2c calculations           
+              An efficient implementation of two-component    
+              relativistic exact-decoupling methods for large 
+              molecules                                       
+              D. Peng, N. Middendorf, F. Weigend, M. Reiher   
+              J. Chem. Phys. 138: 184105 (2013)               
+          Finite nucleus model and SNSO approximation         
+              Efficient implementation of one- and two-       
+              component analytical energy gradients in exact  
+              two-component theory                            
+              Y. J. Franzke, N. Middendorf, F. Weigend        
+              J. Chem. Phys. 148: 104110 (2018)               
+          Grids for all-electron relativistic methods         
+              Error-consistent segmented contracted all-      
+              electron relativistic basis sets of double-     
+              and triple-zeta quality for NMR shielding       
+              constants                                       
+              Y. J. Franzke, R. Tress, T. M. Pazdera,         
+              F. Weigend                                      
+              Phys. Chem. Chem. Phys. 21: 166658 (2019)       
+          Seminumerical exchange algorithms                   
+              Seminumerical calculation of the Hartree-Fock   
+              exchange matirx: Application to two-component   
+              procedures and efficient evaluation of local    
+              hybrid functionsl                               
+               P. Plessow, F. Weigend,                        
+              J. Comput. Chem. 33: 810 (2012)                 
+          Improved seminumerical algorithms                   
+              C. Holzer,                                      
+              J. Chem. Phys. 153 (2020), 184115               
+                                         
+
+
+
+
+
+          OpenMP Shared-Memory Parallelization: 16 CPUs.
+
+            By: Christof Holzer and Yannick J. Franzke
+
+
+              +--------------------------------------------------+
+              |      general information about current run       |
+              +--------------------------------------------------+
+
+ 
+
+ DENSITY CONVERGENCE CHECK SWITCHED ON !
+ SCF CONVERGENCE IF RMS(delta[D]) <     0.1000000000E-06
+
+ PBE0 hybrid functional
+ exchange:    3/4 (LDA+PBE) + 1/4 HF
+ correlation: LDA (PW) + PBE
+ A Hybrid-DFT calculation using the RI-J approximation will be carried out.
+ Allocatable memory for RI due to $ricore (MB):                  8000
+
+   *************************************************************************
+   302D,  ironIII                                                           
+   *************************************************************************
+
+
+
+
+              +--------------------------------------------------+
+              | Atomic coordinate, charge and isotop information |
+              +--------------------------------------------------+
+
+                    atomic coordinates            atom    charge  isotop
+        -17.93160000   14.87590000   84.62380000    c      6.000     0
+        -16.03919354   15.74880733   84.65406455    h      1.000     0
+        -17.94367620   13.51432179   86.20359886    h      1.000     0
+        -16.31939824   13.29992386   80.41924228    n      7.000     0
+        -14.59653682   14.11055120   80.57144820    h      1.000     0
+        -18.23143857   13.46441064   82.18170418    c      6.000     0
+        -17.12388414   11.87301901   78.45629801    c      6.000     0
+        -16.00349936   11.43918095   76.78691345    h      1.000     0
+        -19.45298078   11.11031169   78.85338449    n      7.000     0
+        -20.17462785   12.07052519   81.15175106    c      6.000     0
+        -22.04743249   11.69370998   81.91076465    h      1.000     0
+        -16.53700000   -2.67020000   72.90560000    c      6.000     0
+        -15.95265412   -4.29332476   71.74065475    h      1.000     0
+        -17.45251360   -1.30036841   71.62818059    h      1.000     0
+        -13.53798404   -1.37508078   73.95976145    s     16.000     0
+        -28.00390000    1.47210000   79.82390000    c      6.000     0
+        -26.08848907    1.95929437   79.17698682    h      1.000     0
+        -29.12470456    3.22404525   79.68201328    h      1.000     0
+        -27.82056360    0.66832921   83.13755500    s     16.000     0
+        -25.28830000    1.61000000   70.19200000    c      6.000     0
+        -23.87786786    0.21796628   70.82133603    h      1.000     0
+        -25.14464475    1.69502288   68.11248348    h      1.000     0
+        -25.69669178    6.33331590   70.52917790    n      7.000     0
+        -26.81001306    6.57488210   68.99664390    h      1.000     0
+        -24.66546606    4.08273766   71.33101936    c      6.000     0
+        -24.93275191    8.17984128   72.12532356    c      6.000     0
+        -25.40146487   10.17227804   71.92925244    h      1.000     0
+        -23.48692199    7.21269278   73.89569702    n      7.000     0
+        -23.31195022    4.67465187   73.45216790    c      6.000     0
+        -22.21349746    3.43793524   74.67024259    h      1.000     0
+        -21.52780000    9.08580000   76.37330000    fe    26.000     0
+        -20.55873883   11.52003645   73.66220524    n      7.000     0
+        -18.51250510    6.87798924   75.44174829    n      7.000     0
+        -22.39478743    6.64590169   79.18789342    n      7.000     0
+        -24.52662700   11.16721032   77.26264056    n      7.000     0
+        -21.68333720   13.77764080   73.15859664    c      6.000     0
+        -20.44045581   15.04282126   71.05859908    c      6.000     0
+        -18.55979934   13.45174930   70.27401414    c      6.000     0
+        -18.67148660   11.25832413   71.92829409    c      6.000     0
+        -17.01004316    7.12652852   73.36634261    c      6.000     0
+        -15.25502909    5.02060285   73.14853273    c      6.000     0
+        -15.71512857    3.48706409   75.18882536    c      6.000     0
+        -17.75356044    4.70340909   76.59054805    c      6.000     0
+        -20.98519881    4.63571430   79.96913575    c      6.000     0
+        -22.17055229    3.34297707   82.07230656    c      6.000     0
+        -24.40106395    4.59171471   82.50837093    c      6.000     0
+        -24.47090322    6.67714592   80.70714736    c      6.000     0
+        -26.34816957   10.60881069   78.99765197    c      6.000     0
+        -28.24708923   12.59593670   79.08627691    c      6.000     0
+        -27.49645940   14.38705534   77.38049989    c      6.000     0
+        -25.17005607   13.44570253   76.25955631    c      6.000     0
+        -23.82262953   14.69935739   74.37968356    c      6.000     0
+        -24.54478753   16.53053999   73.76378348    h      1.000     0
+        -17.06257319    9.18859016   71.73098087    c      6.000     0
+        -15.69391396    9.20247531   70.18822962    h      1.000     0
+        -18.82624582    3.73352193   78.77882078    c      6.000     0
+        -17.97167344    2.04469421   79.58934213    h      1.000     0
+        -26.35928313    8.50852583   80.57683085    c      6.000     0
+        -27.94289980    8.33739247   81.88639231    h      1.000     0
+        -16.71256349   13.78834500   68.17418634    c      6.000     0
+        -16.88002113   12.27150429   66.75542395    h      1.000     0
+        -14.74750867   13.75066355   68.86553549    h      1.000     0
+        -16.99443441   15.59580532   67.19079551    h      1.000     0
+        -21.17652903   17.56266621   70.03773406    c      6.000     0
+        -19.94686039   18.14064919   68.46695817    h      1.000     0
+        -23.13634532   17.56324630   69.32926980    h      1.000     0
+        -21.06493687   19.04283911   71.49961835    h      1.000     0
+        -13.33103863    4.72663161   71.10942208    c      6.000     0
+        -12.52766687    2.81255010   71.12877204    h      1.000     0
+        -11.76991067    6.09152607   71.33044002    h      1.000     0
+        -14.16084143    5.05632856   69.22872172    h      1.000     0
+        -14.31299587    1.21308696   76.16113340    c      6.000     0
+        -15.45076899    0.32276506   77.65392247    h      1.000     0
+        -11.78337444    1.98707700   77.33203242    c      6.000     0
+        -10.81855261    0.35767682   78.19353533    h      1.000     0
+        -12.11105258    3.42590560   78.79712055    h      1.000     0
+        -10.52616960    2.81515354   75.89620197    h      1.000     0
+        -21.18855425    1.02406943   83.34056293    c      6.000     0
+        -22.76160295   -0.18122145   83.96471441    h      1.000     0
+        -20.02264702    1.48965269   85.00517215    h      1.000     0
+        -20.00402534   -0.11167555   82.06506018    h      1.000     0
+        -26.52791312    3.77270496   84.18714856    c      6.000     0
+        -28.11062519    5.10886909   83.97736805    h      1.000     0
+        -25.87403789    3.58799836   86.98369493    c      6.000     0
+        -24.32507855    2.24725198   87.32304005    h      1.000     0
+        -27.52249792    2.97032729   88.09302656    h      1.000     0
+        -25.27111197    5.45112443   87.68454996    h      1.000     0
+        -30.50716552   12.58338319   80.76713410    c      6.000     0
+        -31.68752680   14.26693268   80.47432375    h      1.000     0
+        -29.96815715   12.54127348   82.77959285    h      1.000     0
+        -31.70432246   10.91222519   80.42887475    h      1.000     0
+        -28.72409514   16.83431109   76.71915487    c      6.000     0
+        -30.46478135   17.13540652   77.81124666    h      1.000     0
+        -27.46218727   18.44924482   77.09466769    h      1.000     0
+        -29.22955031   16.92097481   74.69952864    h      1.000     0
+        -27.95649405    0.76588043   70.99033579    c      6.000     0
+        -29.38737720    2.17346722   70.44258612    h      1.000     0
+        -28.03705721    0.54597521   73.04591652    h      1.000     0
+        -28.48083975   -1.05006687   70.12008124    h      1.000     0
+        -29.11979330   -0.49449902   77.99184984    c      6.000     0
+        -29.40354198    0.41347148   76.15250152    h      1.000     0
+        -30.96884700   -1.19645895   78.63978661    h      1.000     0
+        -27.85784301   -2.12958617   77.74960174    h      1.000     0
+        -18.41156216   -3.50545791   74.96897061    c      6.000     0
+        -19.09985653   -1.87163280   76.05860312    h      1.000     0
+        -17.52493486   -4.84686042   76.28795791    h      1.000     0
+        -20.06416950   -4.42501115   74.09950496    h      1.000     0
+        -19.94345028   16.92015241   85.11637276    c      6.000     0
+        -19.91434270   18.37080998   83.62704846    h      1.000     0
+        -19.61474889   17.84660576   86.94841784    h      1.000     0
+        -21.84978528   16.09005298   85.14580612    h      1.000     0
+ 
+       center of nuclear mass  :  -21.53769330    7.35326349   76.79853420
+       center of nuclear charge:  -21.56022906    7.31996955   76.80668267
+
+              +--------------------------------------------------+
+              |               basis set information              |
+              +--------------------------------------------------+
+
+              we will work with the 1s 3p 5d 7f 9g ... basis set
+              ...i.e. with spherical basis functions...
+
+   type   atoms  prim   cont   basis
+   ---------------------------------------------------------------------------
+    c       44     24     14   def2-SVP   [3s2p1d|7s4p1d]
+    h       56      7      5   def2-SVP   [2s1p|4s1p]
+    n        8     24     14   def2-SVP   [3s2p1d|7s4p1d]
+    s        2     36     18   def2-SVP   [4s3p1d|10s7p1d]
+    fe       1     73     31   def2-SVP   [5s3p2d1f|14s9p5d1f]
+   ---------------------------------------------------------------------------
+   total:  111   1785   1075
+   ---------------------------------------------------------------------------
+
+   total number of primitive shells          :   76
+   total number of contracted shells         :  507
+   total number of cartesian basis functions : 1134
+   total number of SCF-basis functions       : 1075
+
+
+ integral neglect threshold       :  0.29E-11
+ integral storage threshold THIZE :  0.10E-04
+ integral storage threshold THIME :         5
+
+ RI-J AUXILIARY BASIS SET information:
+
+              we will work with the 1s 3p 5d 7f 9g ... basis set
+              ...i.e. with spherical basis functions...
+
+   type   atoms  prim   cont   basis
+   ---------------------------------------------------------------------------
+    c       44     70     49   def2-SVP   [6s4p3d1f1g|12s5p4d2f1g]
+    h       56     16     11   def2-SVP   [3s1p1d|5s2p1d]
+    n        8     70     49   def2-SVP   [6s4p3d1f1g|12s5p4d2f1g]
+    s        2     77     51   def2-SVP   [8s4p3d1f1g|14s5p5d2f1g]
+    fe       1    107     89   def2-SVP   [8s5p5d2f3g|19s5p5d3f3g]
+   ---------------------------------------------------------------------------
+   total:  111   4797   3355
+   ---------------------------------------------------------------------------
+
+   total number of primitive shells          :  118
+   total number of contracted shells         : 1117
+   total number of cartesian basis functions : 4088
+   total number of SCF-basis functions       : 3355
+
+
+ symmetry group of the molecule :   c1 
+
+ the group has the following generators :
+   c1(z)
+
+    1 symmetry operations found
+
+ there are 1 real representations :   a   
+
+ maximum number of shells which are related by symmetry :  1
+
+  
+           ------------------
+           density functional
+           ------------------
+ PBE0 hybrid functional
+ exchange:    3/4 (LDA+PBE) + 1/4 HF
+ correlation: LDA (PW) + PBE
+ spherical integration : Lebedev's spherical grid
+ spherical gridsize    :                     4
+    i.e. gridpoints    :                   434
+  maximum batchsize    :                   100
+ value for diffuse not defined
+ radial integration    : Chebyshev 2nd kind (scaling 3)
+ radial gridsize       :                     6
+ integration cells     :                   111
+ partition function    : becke
+ partition sharpness   :                     3
+  
+ 
+ Derivatives of quadrature weights will be included
+ 
+
+ biggest AO integral is expected to be    16.005642089
+
+          ------------------------
+          nuclear repulsion energy  :   9909.38747106    
+          ------------------------
+
+  _________________________________
+ |                                 |
+ |         DFTD3 V3.1 Rev 0        |
+ | S.Grimme, University Bonn       |
+ |            June  2014           |
+ |   see standalone version        |
+ |       dftd3 -h for options      |
+ |_________________________________|
+ 
+ Please cite DFT-D3 work done with this code as:
+ S. Grimme, J. Antony, S. Ehrlich and H. Krieg,
+ J. Chem. Phys, 132 (2010), 154104.
+ If used with BJ-damping cite also
+ S. Grimme, S. Ehrlich and L. Goerigk,
+ J. Comput. Chem. 32 (2011), 1456-1465
+ For DFT-D2 the reference is
+ S. Grimme, J. Comput. Chem., 27 (2006), 1787-1799
+ 
+C6 coefficients used:
+                     2  C6 for element                      1
+Z=  1 CN= 0.912     C6(AA)=    3.03
+Z=  1 CN= 0.000     C6(AA)=    7.59
+                     5  C6 for element                      6
+Z=  6 CN= 0.000     C6(AA)=   49.11
+Z=  6 CN= 0.987     C6(AA)=   43.25
+Z=  6 CN= 1.998     C6(AA)=   29.36
+Z=  6 CN= 2.999     C6(AA)=   25.78
+Z=  6 CN= 3.984     C6(AA)=   18.21
+                     4  C6 for element                      7
+Z=  7 CN= 0.000     C6(AA)=   25.27
+Z=  7 CN= 0.994     C6(AA)=   22.12
+Z=  7 CN= 2.014     C6(AA)=   19.68
+Z=  7 CN= 2.990     C6(AA)=   15.58
+                     3  C6 for element                     16
+Z= 16 CN= 0.000     C6(AA)=  134.01
+Z= 16 CN= 0.995     C6(AA)=  131.00
+Z= 16 CN= 1.990     C6(AA)=  125.81
+                     3  C6 for element                     26
+Z= 26 CN= 0.000     C6(AA)=  491.33
+Z= 26 CN= 1.648     C6(AA)=  204.99
+Z= 26 CN= 9.138     C6(AA)=  109.50
+
+#           XYZ [au]              R0(AA) [Ang.]  CN          C6(AA)     C8(AA)   C10(AA) [au]
+  1 -17.93160  14.87590  84.62380   c   1.455  4.027        18.3       529.4     18754.5
+  2 -16.03919  15.74881  84.65406   h   1.091  1.001         3.1        37.4       553.1
+  3 -17.94368  13.51432  86.20360   h   1.091  1.001         3.1        37.4       553.2
+  4 -16.31940  13.29992  80.41924   n   1.311  3.287        15.6       343.9      9294.5
+  5 -14.59654  14.11055  80.57145   h   1.091  1.008         3.1        37.3       552.6
+  6 -18.23144  13.46441  82.18170   c   1.455  3.314        24.1       698.4     24743.2
+  7 -17.12388  11.87302  78.45630   c   1.455  3.456        22.3       645.1     22854.7
+  8 -16.00350  11.43918  76.78691   h   1.091  1.002         3.1        37.3       553.0
+  9 -19.45298  11.11031  78.85338   n   1.311  3.163        15.6       344.2      9302.5
+ 10 -20.17463  12.07053  81.15175   c   1.455  3.445        22.5       649.5     23010.6
+ 11 -22.04743  11.69371  81.91076   h   1.091  1.003         3.1        37.3       553.0
+ 12 -16.53700  -2.67020  72.90560   c   1.455  3.986        18.3       530.4     18791.7
+ 13 -15.95265  -4.29332  71.74065   h   1.091  1.020         3.1        37.3       551.7
+ 14 -17.45251  -1.30037  71.62818   h   1.091  1.011         3.1        37.3       552.3
+ 15 -13.53798  -1.37508  73.95976   s   1.655  2.294       125.8      6164.0    369930.7
+ 16 -28.00390   1.47210  79.82390   c   1.455  4.005        18.3       529.9     18773.0
+ 17 -26.08849   1.95929  79.17699   h   1.091  1.017         3.1        37.3       551.9
+ 18 -29.12470   3.22405  79.68201   h   1.091  1.015         3.1        37.3       552.0
+ 19 -27.82056   0.66833  83.13755   s   1.655  2.289       125.8      6164.1    369931.7
+ 20 -25.28830   1.61000  70.19200   c   1.455  4.037        18.3       529.2     18747.6
+ 21 -23.87787   0.21797  70.82134   h   1.091  1.002         3.1        37.3       553.0
+ 22 -25.14464   1.69502  68.11248   h   1.091  1.001         3.1        37.4       553.2
+ 23 -25.69669   6.33332  70.52918   n   1.311  3.289        15.6       343.9      9294.4
+ 24 -26.81001   6.57488  68.99664   h   1.091  1.008         3.1        37.3       552.6
+ 25 -24.66547   4.08274  71.33102   c   1.455  3.354        23.7       685.6     24289.6
+ 26 -24.93275   8.17984  72.12532   c   1.455  3.471        22.1       638.3     22614.6
+ 27 -25.40146  10.17228  71.92925   h   1.091  1.003         3.1        37.3       553.0
+ 28 -23.48692   7.21269  73.89570   n   1.311  3.222        15.6       344.1      9297.8
+ 29 -23.31195   4.67465  73.45217   c   1.455  3.462        22.2       642.5     22764.3
+ 30 -22.21350   3.43794  74.67024   h   1.091  1.004         3.1        37.3       552.9
+ 31 -21.52780   9.08580  76.37330   fe  1.721  6.067       109.5     10243.9   1173921.8
+ 32 -20.55874  11.52004  73.66221   n   1.311  3.191        15.6       344.1      9300.0
+ 33 -18.51251   6.87799  75.44175   n   1.311  3.159        15.6       344.2      9302.9
+ 34 -22.39479   6.64590  79.18789   n   1.311  3.168        15.6       344.2      9302.1
+ 35 -24.52663  11.16721  77.26264   n   1.311  3.192        15.6       344.1      9299.9
+ 36 -21.68334  13.77764  73.15860   c   1.455  3.468        22.1       639.7     22662.7
+ 37 -20.44046  15.04282  71.05860   c   1.455  3.284        24.4       706.7     25036.8
+ 38 -18.55980  13.45175  70.27401   c   1.455  3.285        24.4       706.3     25023.9
+ 39 -18.67149  11.25832  71.92829   c   1.455  3.465        22.2       641.0     22710.3
+ 40 -17.01004   7.12653  73.36634   c   1.455  3.468        22.1       639.8     22668.0
+ 41 -15.25503   5.02060  73.14853   c   1.455  3.284        24.4       706.5     25032.3
+ 42 -15.71513   3.48706  75.18883   c   1.455  3.359        23.6       683.6     24218.7
+ 43 -17.75356   4.70341  76.59055   c   1.455  3.473        22.0       637.5     22585.6
+ 44 -20.98520   4.63571  79.96914   c   1.455  3.473        22.0       637.6     22587.9
+ 45 -22.17055   3.34298  82.07231   c   1.455  3.297        24.3       703.2     24913.8
+ 46 -24.40106   4.59171  82.50837   c   1.455  3.399        23.1       668.7     23690.1
+ 47 -24.47090   6.67715  80.70715   c   1.455  3.465        22.2       641.3     22719.0
+ 48 -26.34817  10.60881  78.99765   c   1.455  3.466        22.1       640.5     22692.5
+ 49 -28.24709  12.59594  79.08628   c   1.455  3.286        24.4       706.1     25017.2
+ 50 -27.49646  14.38706  77.38050   c   1.455  3.283        24.4       706.7     25037.3
+ 51 -25.17006  13.44570  76.25956   c   1.455  3.469        22.1       639.5     22656.6
+ 52 -23.82263  14.69936  74.37968   c   1.455  3.163        25.2       729.2     25835.9
+ 53 -24.54479  16.53054  73.76378   h   1.091  1.006         3.1        37.3       552.8
+ 54 -17.06257   9.18859  71.73098   c   1.455  3.161        25.2       729.4     25841.6
+ 55 -15.69391   9.20248  70.18823   h   1.091  1.006         3.1        37.3       552.8
+ 56 -18.82625   3.73352  78.77882   c   1.455  3.169        25.2       728.4     25807.1
+ 57 -17.97167   2.04469  79.58934   h   1.091  1.007         3.1        37.3       552.7
+ 58 -26.35928   8.50853  80.57683   c   1.455  3.161        25.2       729.4     25842.3
+ 59 -27.94290   8.33739  81.88639   h   1.091  1.006         3.1        37.3       552.8
+ 60 -16.71256  13.78835  68.17419   c   1.455  4.028        18.3       529.3     18754.1
+ 61 -16.88002  12.27150  66.75542   h   1.091  0.997         3.1        37.4       553.5
+ 62 -14.74751  13.75066  68.86554   h   1.091  0.997         3.1        37.4       553.5
+ 63 -16.99443  15.59581  67.19080   h   1.091  0.998         3.1        37.4       553.4
+ 64 -21.17653  17.56267  70.03773   c   1.455  4.028        18.3       529.3     18754.2
+ 65 -19.94686  18.14065  68.46696   h   1.091  0.998         3.1        37.4       553.4
+ 66 -23.13635  17.56325  69.32927   h   1.091  0.997         3.1        37.4       553.5
+ 67 -21.06494  19.04284  71.49962   h   1.091  0.997         3.1        37.4       553.5
+ 68 -13.33104   4.72663  71.10942   c   1.455  4.032        18.3       529.3     18751.2
+ 69 -12.52767   2.81255  71.12877   h   1.091  1.002         3.1        37.3       553.1
+ 70 -11.76991   6.09153  71.33044   h   1.091  0.997         3.1        37.4       553.5
+ 71 -14.16084   5.05633  69.22872   h   1.091  0.997         3.1        37.4       553.5
+ 72 -14.31300   1.21309  76.16113   c   1.455  4.043        18.3       529.0     18743.2
+ 73 -15.45077   0.32277  77.65392   h   1.091  1.022         3.1        37.2       551.5
+ 74 -11.78337   1.98708  77.33203   c   1.455  4.142        18.2       527.7     18696.1
+ 75 -10.81855   0.35768  78.19354   h   1.091  0.999         3.1        37.4       553.3
+ 76 -12.11105   3.42591  78.79712   h   1.091  0.998         3.1        37.4       553.4
+ 77 -10.52617   2.81515  75.89620   h   1.091  0.999         3.1        37.4       553.3
+ 78 -21.18855   1.02407  83.34056   c   1.455  4.035        18.3       529.2     18748.6
+ 79 -22.76160  -0.18122  83.96471   h   1.091  1.002         3.1        37.3       553.1
+ 80 -20.02265   1.48965  85.00517   h   1.091  0.997         3.1        37.4       553.5
+ 81 -20.00403  -0.11168  82.06506   h   1.091  0.998         3.1        37.4       553.4
+ 82 -26.52791   3.77270  84.18715   c   1.455  4.050        18.3       528.9     18738.7
+ 83 -28.11063   5.10887  83.97737   h   1.091  1.020         3.1        37.3       551.7
+ 84 -25.87404   3.58800  86.98369   c   1.455  4.100        18.3       528.1     18711.7
+ 85 -24.32508   2.24725  87.32304   h   1.091  0.999         3.1        37.4       553.3
+ 86 -27.52250   2.97033  88.09303   h   1.091  0.998         3.1        37.4       553.4
+ 87 -25.27111   5.45112  87.68455   h   1.091  0.997         3.1        37.4       553.5
+ 88 -30.50717  12.58338  80.76713   c   1.455  4.028        18.3       529.3     18754.0
+ 89 -31.68753  14.26693  80.47432   h   1.091  0.998         3.1        37.4       553.4
+ 90 -29.96816  12.54127  82.77959   h   1.091  0.997         3.1        37.4       553.5
+ 91 -31.70432  10.91223  80.42887   h   1.091  0.997         3.1        37.4       553.5
+ 92 -28.72410  16.83431  76.71915   c   1.455  4.028        18.3       529.3     18754.2
+ 93 -30.46478  17.13541  77.81125   h   1.091  0.998         3.1        37.4       553.4
+ 94 -27.46219  18.44924  77.09467   h   1.091  0.997         3.1        37.4       553.5
+ 95 -29.22955  16.92097  74.69953   h   1.091  0.997         3.1        37.4       553.5
+ 96 -27.95649   0.76588  70.99034   c   1.455  4.023        18.3       529.5     18758.0
+ 97 -29.38738   2.17347  70.44259   h   1.091  0.996         3.1        37.4       553.5
+ 98 -28.03706   0.54598  73.04592   h   1.091  0.999         3.1        37.4       553.4
+ 99 -28.48084  -1.05007  70.12008   h   1.091  0.996         3.1        37.4       553.6
+100 -29.11979  -0.49450  77.99185   c   1.455  4.032        18.3       529.3     18751.3
+101 -29.40354   0.41347  76.15250   h   1.091  0.998         3.1        37.4       553.4
+102 -30.96885  -1.19646  78.63979   h   1.091  0.997         3.1        37.4       553.5
+103 -27.85784  -2.12959  77.74960   h   1.091  0.997         3.1        37.4       553.5
+104 -18.41156  -3.50546  74.96897   c   1.455  4.033        18.3       529.2     18750.1
+105 -19.09986  -1.87163  76.05860   h   1.091  0.997         3.1        37.4       553.4
+106 -17.52493  -4.84686  76.28796   h   1.091  0.997         3.1        37.4       553.5
+107 -20.06417  -4.42501  74.09950   h   1.091  0.996         3.1        37.4       553.6
+108 -19.94345  16.92015  85.11637   c   1.455  4.006        18.3       529.9     18772.3
+109 -19.91434  18.37081  83.62705   h   1.091  0.996         3.1        37.4       553.5
+110 -19.61475  17.84661  86.94842   h   1.091  0.996         3.1        37.4       553.6
+111 -21.84979  16.09005  85.14581   h   1.091  0.996         3.1        37.4       553.5
+
+molecular C6(AA) [au] =    133101.41
+
+           DFT-D V3
+ DF pbe0                                              
+ parameters
+ s6       :    1.0000
+ s8       :    0.9280
+ rs6      :    1.2870
+ rs18     :    1.0000
+ alpha6   :   14.0000
+ alpha8   :   16.0000
+ k1-k3    :   16.0000    1.3333   -4.0000
+ 
+ Edisp /kcal,au:   -66.0315 -0.10522792
+
+ E6    /kcal :   -25.5572
+ E8    /kcal :   -40.4744
+ % E8        : 61.30
+ nuclear repulsion energy                  =    9909.387471064
+  DFT-D3 Energy contribution               =      -0.105227924
+ nuclear repulsion + dispersion correction =    9909.282243140
+
+
+         -----------------
+         -S,T+V- integrals
+         -----------------
+
+ 1e-integrals will be neglected if expon. factor < 0.294706E-12
+ 
+ Difference densities algorithm switched on.
+ The maximal number of linear combinations of
+ difference densities is  20.
+
+ DIIS switched on: error vector is FDS-SDF
+ Max. Iterations for DIIS is     :   4
+ DIIS matrix (see manual) 
+    Scaling factor of diagonals  :  1.200
+    threshold for scaling factor :  0.000
+
+ scf convergence criterion : increment of total energy < .1000000D-06
+                  and increment of one-electron energy < .1000000D-03
+
+ MOs are in ASCII format !
+
+
+    mo occupation :
+   irrep   mo's   occupied
+    a     1075      217
+ 
+ number of basis functions   :  1075
+ number of occupied orbitals :   217
+ 
+
+ reading orbital data $uhfmo_alpha  from file alpha
+ orbital characterization : scfconv=7
+
+ reading orbital data $uhfmo_beta  from file beta
+ orbital characterization : scfconv=7
+ mo-orthogonalization by Cholesky decomposition
+ mo-orthogonalization by Cholesky decomposition
+
+ UHF mode switched on !
+
+ automatic virtual orbital shift switched on 
+      shift if e(lumo)-e(homo) < 0.10000000E-01
+
+  
+           ------------------------
+               RI-J - INFORMATION
+           ------------------------
+ Contributions to RI integral batches: 
+  neglected integral batches:                 66710
+  direct contribution:                         5195
+  memory contribution:                 56873
+ Memory core needed for (P|Q) and Cholesky     86 MByte
+ Memory core minimum needed except of (P|Q)     4 MByte
+ Total minimum memory core needed (sum)        90 MByte
+  
+ ****************************************
+ Memory allocated for RI-J  7391 MByte
+ ****************************************
+                                            
+
+ DSCF restart information will be dumped onto file alpha
+
+
+ Starting SCF iterations
+
+          Overall gridpoints after grid construction =       1026563
+ Ordering of quadrature gridpoints disabled.
+ Caution, gridordering can improve performance!
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+   1  -4203.5163513428    -25445.588960     11332.790365    0.000D+00 0.294D-11
+                            Exc = -316.994974168     Coul =  11750.7426113    
+                            exK = -100.957271944    
+                         Ntotal = 433.00005652      Nspin = 1.0000002131    
+                             Na = 217.00002836         Nb = 216.00002815    
+                            current damping = 1.000
+ 
+          max. resid. norm for Fia-block=  2.085D-01 for orbital    217a    alpha
+          max. resid. fock norm         =  2.917D-01 for orbital    234a    alpha
+          irrep a   : virtual orbitals shifted by    0.21789
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+   2  -4202.8690420871    -25509.722427     11397.571142    0.209D-02 0.187D-11
+                            Exc = -318.165694190      Eck =  11715.7368357    
+                         Ntotal = 433.00006666      Nspin = 1.0000005050    
+                             Na = 217.00003358         Nb = 216.00003308    
+                            current damping = 1.000
+ 
+          Norm of current diis error:  1.7712    
+          max. resid. norm for Fia-block=  4.138D-02 for orbital    141a    alpha
+          max. resid. fock norm         =  6.819D-02 for orbital    219a    alpha
+          irrep a   : virtual orbitals shifted by    0.00030
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+   3  -4203.1917396020    -25507.371455     11394.897472    0.569D-03 0.165D-11
+                            Exc = -318.037980502      Eck =  11712.9354529    
+                         Ntotal = 433.00006589      Nspin =0.99999900793    
+                             Na = 217.00003245         Nb = 216.00003344    
+                            current damping = 0.950
+ 
+          Norm of current diis error:  1.3231    
+          max. resid. norm for Fia-block=  3.316D-02 for orbital    213a    beta 
+          max. resid. fock norm         =  4.731D-02 for orbital    180a    alpha
+          irrep a   : virtual orbitals shifted by    0.00708
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+   4  -4203.4716346201    -25496.251239     11383.497361    0.544D-03 0.160D-11
+                            Exc = -317.858175997      Eck =  11701.3555368    
+                         Ntotal = 433.00006464      Nspin =0.99999848964    
+                             Na = 217.00003156         Nb = 216.00003307    
+                            current damping = 0.850
+ 
+          Norm of current diis error: 0.86425    
+          max. resid. norm for Fia-block=  2.504D-02 for orbital    216a    beta 
+          max. resid. fock norm         =  3.541D-02 for orbital    199a    alpha
+          irrep a   : virtual orbitals shifted by    0.02608
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+   5  -4203.6767221730    -25478.071473     11365.112507    0.691D-03 0.157D-11
+                            Exc = -317.551947318      Eck =  11682.6644547    
+                         Ntotal = 433.00006204      Nspin =0.99999957349    
+                             Na = 217.00003081         Nb = 216.00003123    
+                            current damping = 0.750
+ 
+          Norm of current diis error: 0.18169    
+          max. resid. norm for Fia-block=  2.953D-02 for orbital    216a    beta 
+          max. resid. fock norm         =  4.293D-02 for orbital    217a    beta 
+          mo-orthogonalization: Cholesky decomposition
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+   6  -4203.6914322841    -25467.440470     11354.466794    0.433D-03 0.156D-11
+                            Exc = -317.393988358      Eck =  11671.8607828    
+                         Ntotal = 433.00006067      Nspin = 1.0000004533    
+                             Na = 217.00003056         Nb = 216.00003011    
+                            current damping = 0.650
+ 
+          Norm of current diis error: 0.14214    
+          max. resid. norm for Fia-block=  8.668D-03 for orbital    216a    beta 
+          max. resid. fock norm         =  1.419D-02 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+   7  -4203.6954606113    -25468.344602     11355.366899    0.149D-03 0.145D-11
+                            Exc = -317.394418402      Eck =  11672.7613171    
+                         Ntotal = 433.00006159      Nspin = 1.0000006642    
+                             Na = 217.00003113         Nb = 216.00003047    
+                            current damping = 0.700
+ 
+          Norm of current diis error: 0.10378    
+          max. resid. norm for Fia-block=  4.369D-03 for orbital    216a    beta 
+          max. resid. fock norm         =  8.925D-03 for orbital    190a    alpha
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+   8  -4203.6982141995    -25469.182610     11356.202153    0.874D-04 0.136D-11
+                            Exc = -317.413312617      Eck =  11673.6154656    
+                         Ntotal = 433.00006170      Nspin = 1.0000007653    
+                             Na = 217.00003123         Nb = 216.00003047    
+                            current damping = 0.600
+ 
+          Norm of current diis error: 0.61406E-01
+          max. resid. norm for Fia-block=  4.664D-03 for orbital    216a    beta 
+          max. resid. fock norm         =  8.200D-03 for orbital    220a    alpha
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+   9  -4203.6998290759    -25470.276938     11357.294866    0.804D-04 0.124D-11
+                            Exc = -317.435102702      Eck =  11674.7299688    
+                         Ntotal = 433.00006232      Nspin = 1.0000009004    
+                             Na = 217.00003161         Nb = 216.00003071    
+                            current damping = 0.500
+ 
+          Norm of current diis error: 0.25341E-01
+          max. resid. norm for Fia-block=  4.835D-03 for orbital    216a    beta 
+          max. resid. fock norm         =  1.114D-02 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  10  -4203.7003685802    -25470.809650     11357.827038    0.611D-04 0.109D-11
+                            Exc = -317.439757895      Eck =  11675.2667958    
+                         Ntotal = 433.00006257      Nspin = 1.0000010048    
+                             Na = 217.00003179         Nb = 216.00003078    
+                            current damping = 0.400
+ 
+          Norm of current diis error: 0.20372E-01
+          max. resid. norm for Fia-block=  2.132D-03 for orbital    206a    beta 
+          max. resid. fock norm         =  4.267D-03 for orbital    217a    beta 
+          mo-orthogonalization: Cholesky decomposition
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  11  -4203.7006224205    -25470.756794     11357.773928    0.326D-04 0.104D-11
+                            Exc = -317.441142729      Eck =  11675.2150712    
+                         Ntotal = 433.00006275      Nspin = 1.0000010492    
+                             Na = 217.00003190         Nb = 216.00003085    
+                            current damping = 0.450
+ 
+          Norm of current diis error: 0.78908E-02
+          max. resid. norm for Fia-block=  2.326D-03 for orbital    206a    beta 
+          max. resid. fock norm         =  3.192D-03 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  12  -4203.7007175451    -25470.721400     11357.738440    0.208D-04 0.990D-12
+                            Exc = -317.441950379      Eck =  11675.1803901    
+                         Ntotal = 433.00006278      Nspin = 1.0000010703    
+                             Na = 217.00003193         Nb = 216.00003086    
+                            current damping = 0.300
+ 
+          Norm of current diis error: 0.74348E-02
+          max. resid. norm for Fia-block=  2.009D-03 for orbital    206a    beta 
+          max. resid. fock norm         =  2.104D-03 for orbital    206a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  13  -4203.7007853324    -25470.741950     11357.758922    0.156D-04 0.941D-12
+                            Exc = -317.441528440      Eck =  11675.2004505    
+                         Ntotal = 433.00006287      Nspin = 1.0000010816    
+                             Na = 217.00003198         Nb = 216.00003090    
+                            current damping = 0.350
+ 
+          Norm of current diis error: 0.48303E-02
+          max. resid. norm for Fia-block=  1.729D-03 for orbital    206a    beta 
+          max. resid. fock norm         =  1.856D-03 for orbital    206a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  14  -4203.7008245254    -25470.843900     11357.860833    0.108D-04 0.890D-12
+                            Exc = -317.443545871      Eck =  11675.3043786    
+                         Ntotal = 433.00006290      Nspin = 1.0000010851    
+                             Na = 217.00003199         Nb = 216.00003091    
+                            current damping = 0.200
+ 
+          Norm of current diis error: 0.51691E-02
+          max. resid. norm for Fia-block=  1.221D-03 for orbital    206a    beta 
+          max. resid. fock norm         =  1.294D-03 for orbital    206a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  15  -4203.7008558713    -25470.724516     11357.741417    0.821D-05 0.853D-12
+                            Exc = -317.441838403      Eck =  11675.1832557    
+                         Ntotal = 433.00006291      Nspin = 1.0000010810    
+                             Na = 217.00003200         Nb = 216.00003092    
+                            current damping = 0.250
+ 
+          Norm of current diis error: 0.38280E-02
+          max. resid. norm for Fia-block=  1.392D-03 for orbital    206a    beta 
+          max. resid. fock norm         =  1.482D-03 for orbital    206a    beta 
+          mo-orthogonalization: Cholesky decomposition
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  16  -4203.7008882995    -25470.792965     11357.809834    0.784D-05 0.805D-12
+                            Exc = -317.442882537      Eck =  11675.2527166    
+                         Ntotal = 433.00006294      Nspin = 1.0000010773    
+                             Na = 217.00003201         Nb = 216.00003093    
+                            current damping = 0.300
+ 
+          Norm of current diis error: 0.33359E-02
+          max. resid. norm for Fia-block=  1.434D-03 for orbital    206a    beta 
+          max. resid. fock norm         =  1.518D-03 for orbital    206a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  17  -4203.7009191681    -25470.758708     11357.775546    0.751D-05 0.758D-12
+                            Exc = -317.442436738      Eck =  11675.2179828    
+                         Ntotal = 433.00006295      Nspin = 1.0000010710    
+                             Na = 217.00003201         Nb = 216.00003094    
+                            current damping = 0.350
+ 
+          Norm of current diis error: 0.30927E-02
+          max. resid. norm for Fia-block=  1.238D-03 for orbital    206a    beta 
+          max. resid. fock norm         =  1.316D-03 for orbital    206a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  18  -4203.7009448036    -25470.767478     11357.784290    0.684D-05 0.720D-12
+                            Exc = -317.442741393      Eck =  11675.2270315    
+                         Ntotal = 433.00006296      Nspin = 1.0000010644    
+                             Na = 217.00003201         Nb = 216.00003095    
+                            current damping = 0.400
+ 
+          Norm of current diis error: 0.29988E-02
+          max. resid. norm for Fia-block=  1.351D-03 for orbital    206a    beta 
+          max. resid. fock norm         =  1.433D-03 for orbital    206a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  19  -4203.7009714609    -25470.767895     11357.784680    0.737D-05 0.683D-12
+                            Exc = -317.442704888      Eck =  11675.2273850    
+                         Ntotal = 433.00006297      Nspin = 1.0000010569    
+                             Na = 217.00003202         Nb = 216.00003096    
+                            current damping = 0.250
+ 
+          Norm of current diis error: 0.29063E-02
+          max. resid. norm for Fia-block=  1.242D-03 for orbital    206a    beta 
+          max. resid. fock norm         =  1.323D-03 for orbital    206a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  20  -4203.7009990346    -25470.773539     11357.790297    0.805D-05 0.646D-12
+                            Exc = -317.442999663      Eck =  11675.2332962    
+                         Ntotal = 433.00006297      Nspin = 1.0000010491    
+                             Na = 217.00003201         Nb = 216.00003096    
+                            current damping = 0.100
+ 
+          Norm of current diis error: 0.28823E-02
+          max. resid. norm for Fia-block=  9.163D-04 for orbital    206a    beta 
+          max. resid. fock norm         =  9.673D-04 for orbital    206a    beta 
+          mo-orthogonalization: Cholesky decomposition
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  21  -4203.7010219703    -25470.752838     11357.769572    0.714D-05 0.616D-12
+                            Exc = -317.442584829      Eck =  11675.2121573    
+                         Ntotal = 433.00006299      Nspin = 1.0000010412    
+                             Na = 217.00003202         Nb = 216.00003097    
+                            current damping = 0.150
+ 
+          Norm of current diis error: 0.29052E-02
+          max. resid. norm for Fia-block=  7.716D-04 for orbital    206a    beta 
+          max. resid. fock norm         =  8.325D-04 for orbital    206a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  22  -4203.7010411843    -25470.785921     11357.802636    0.625D-05 0.294D-11
+                            Exc = -317.443299073     Coul =  11776.3510017    
+                            exK = -101.105066490    
+                         Ntotal = 433.00006300      Nspin = 1.0000010361    
+                             Na = 217.00003202         Nb = 216.00003098    
+                            current damping = 0.200
+ 
+          Norm of current diis error: 0.27740E-02
+          max. resid. norm for Fia-block=  8.634D-04 for orbital    206a    beta 
+          max. resid. fock norm         =  9.070D-04 for orbital    206a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  23  -4203.7010608377    -25470.742792     11357.759488    0.646D-05 0.186D-11
+                            Exc = -317.442578113      Eck =  11675.2020658    
+                         Ntotal = 433.00006300      Nspin = 1.0000010293    
+                             Na = 217.00003201         Nb = 216.00003098    
+                            current damping = 0.250
+ 
+          Norm of current diis error: 0.28076E-02
+          max. resid. norm for Fia-block=  6.255D-04 for orbital    206a    beta 
+          max. resid. fock norm         =  6.781D-04 for orbital    206a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  24  -4203.7010754152    -25470.779313     11357.795994    0.506D-05 0.135D-11
+                            Exc = -317.443234703      Eck =  11675.2392288    
+                         Ntotal = 433.00006301      Nspin = 1.0000010254    
+                             Na = 217.00003202         Nb = 216.00003099    
+                            current damping = 0.300
+ 
+          Norm of current diis error: 0.26096E-02
+          max. resid. norm for Fia-block=  1.012D-03 for orbital    206a    beta 
+          max. resid. fock norm         =  1.077D-03 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  25  -4203.7010973764    -25470.753720     11357.770379    0.732D-05 0.103D-11
+                            Exc = -317.442896798      Eck =  11675.2132758    
+                         Ntotal = 433.00006301      Nspin = 1.0000010186    
+                             Na = 217.00003201         Nb = 216.00003100    
+                            current damping = 0.350
+ 
+          Norm of current diis error: 0.25648E-02
+          max. resid. norm for Fia-block=  8.700D-04 for orbital    206a    beta 
+          max. resid. fock norm         =  9.712D-04 for orbital    217a    beta 
+          mo-orthogonalization: Cholesky decomposition
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  26  -4203.7011160943    -25470.770651     11357.787292    0.646D-05 0.879D-12
+                            Exc = -317.443182569      Eck =  11675.2304743    
+                         Ntotal = 433.00006303      Nspin = 1.0000010132    
+                             Na = 217.00003202         Nb = 216.00003101    
+                            current damping = 0.400
+ 
+          Norm of current diis error: 0.24900E-02
+          max. resid. norm for Fia-block=  9.188D-04 for orbital    206a    beta 
+          max. resid. fock norm         =  1.050D-03 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  27  -4203.7011350110    -25470.761578     11357.778200    0.668D-05 0.785D-12
+                            Exc = -317.443156454      Eck =  11675.2213567    
+                         Ntotal = 433.00006303      Nspin = 1.0000010079    
+                             Na = 217.00003202         Nb = 216.00003101    
+                            current damping = 0.450
+ 
+          Norm of current diis error: 0.24646E-02
+          max. resid. norm for Fia-block=  7.723D-04 for orbital    206a    beta 
+          max. resid. fock norm         =  9.113D-04 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  28  -4203.7011505244    -25470.761358     11357.777965    0.564D-05 0.730D-12
+                            Exc = -317.443111235      Eck =  11675.2210758    
+                         Ntotal = 433.00006304      Nspin = 1.0000010035    
+                             Na = 217.00003202         Nb = 216.00003102    
+                            current damping = 0.300
+ 
+          Norm of current diis error: 0.24324E-02
+          max. resid. norm for Fia-block=  7.903D-04 for orbital    206a    beta 
+          max. resid. fock norm         =  9.594D-04 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  29  -4203.7011683121    -25470.770909     11357.787498    0.662D-05 0.677D-12
+                            Exc = -317.443412561      Eck =  11675.2309104    
+                         Ntotal = 433.00006305      Nspin = 1.0000009990    
+                             Na = 217.00003202         Nb = 216.00003102    
+                            current damping = 0.350
+ 
+          Norm of current diis error: 0.24288E-02
+          max. resid. norm for Fia-block=  6.139D-04 for orbital    206a    beta 
+          max. resid. fock norm         =  7.589D-04 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  30  -4203.7011813833    -25470.750547     11357.767123    0.504D-05 0.647D-12
+                            Exc = -317.443019991      Eck =  11675.2101427    
+                         Ntotal = 433.00006305      Nspin = 1.0000009953    
+                             Na = 217.00003202         Nb = 216.00003103    
+                            current damping = 0.400
+ 
+          Norm of current diis error: 0.24303E-02
+          max. resid. norm for Fia-block=  5.857D-04 for orbital    206a    beta 
+          max. resid. fock norm         =  7.519D-04 for orbital    217a    beta 
+          mo-orthogonalization: Cholesky decomposition
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  31  -4203.7011938543    -25470.774651     11357.791214    0.486D-05 0.619D-12
+                            Exc = -317.443508858      Eck =  11675.2347228    
+                         Ntotal = 433.00006306      Nspin = 1.0000009926    
+                             Na = 217.00003203         Nb = 216.00003103    
+                            current damping = 0.450
+ 
+          Norm of current diis error: 0.23481E-02
+          max. resid. norm for Fia-block=  7.116D-04 for orbital    206a    beta 
+          max. resid. fock norm         =  9.085D-04 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  32  -4203.7012080119    -25470.749486     11357.766034    0.548D-05 0.593D-12
+                            Exc = -317.443113359      Eck =  11675.2091477    
+                         Ntotal = 433.00006306      Nspin = 1.0000009888    
+                             Na = 217.00003203         Nb = 216.00003104    
+                            current damping = 0.500
+ 
+          Norm of current diis error: 0.23444E-02
+          max. resid. norm for Fia-block=  6.103D-04 for orbital    205a    beta 
+          max. resid. fock norm         =  7.890D-04 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  33  -4203.7012198834    -25470.770392     11357.786929    0.472D-05 0.570D-12
+                            Exc = -317.443485816      Eck =  11675.2304147    
+                         Ntotal = 433.00006307      Nspin = 1.0000009863    
+                             Na = 217.00003203         Nb = 216.00003104    
+                            current damping = 0.550
+ 
+          Norm of current diis error: 0.22708E-02
+          max. resid. norm for Fia-block=  7.564D-04 for orbital    205a    beta 
+          max. resid. fock norm         =  9.841D-04 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  34  -4203.7012339175    -25470.754339     11357.770862    0.556D-05 0.547D-12
+                            Exc = -317.443280785      Eck =  11675.2141427    
+                         Ntotal = 433.00006308      Nspin = 1.0000009829    
+                             Na = 217.00003203         Nb = 216.00003105    
+                            current damping = 0.600
+ 
+          Norm of current diis error: 0.22449E-02
+          max. resid. norm for Fia-block=  7.211D-04 for orbital    205a    beta 
+          max. resid. fock norm         =  9.308D-04 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  35  -4203.7012466557    -25470.765595     11357.782105    0.514D-05 0.526D-12
+                            Exc = -317.443473135      Eck =  11675.2255783    
+                         Ntotal = 433.00006309      Nspin = 1.0000009802    
+                             Na = 217.00003203         Nb = 216.00003105    
+                            current damping = 0.650
+ 
+          Norm of current diis error: 0.21956E-02
+          max. resid. norm for Fia-block=  8.017D-04 for orbital    205a    beta 
+          max. resid. fock norm         =  1.040D-03 for orbital    217a    beta 
+          mo-orthogonalization: Cholesky decomposition
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  36  -4203.7012601733    -25470.757033     11357.773530    0.550D-05 0.506D-12
+                            Exc = -317.443400281      Eck =  11675.2169300    
+                         Ntotal = 433.00006309      Nspin = 1.0000009773    
+                             Na = 217.00003203         Nb = 216.00003106    
+                            current damping = 0.700
+ 
+          Norm of current diis error: 0.21683E-02
+          max. resid. norm for Fia-block=  7.885D-04 for orbital    205a    beta 
+          max. resid. fock norm         =  1.019D-03 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  37  -4203.7012728543    -25470.763556     11357.780040    0.525D-05 0.487D-12
+                            Exc = -317.443509707      Eck =  11675.2235496    
+                         Ntotal = 433.00006310      Nspin = 1.0000009748    
+                             Na = 217.00003204         Nb = 216.00003106    
+                            current damping = 0.750
+ 
+          Norm of current diis error: 0.21329E-02
+          max. resid. norm for Fia-block=  8.122D-04 for orbital    205a    beta 
+          max. resid. fock norm         =  1.053D-03 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  38  -4203.7012853452    -25470.756778     11357.773249    0.525D-05 0.470D-12
+                            Exc = -317.443463497      Eck =  11675.2167126    
+                         Ntotal = 433.00006310      Nspin = 1.0000009723    
+                             Na = 217.00003204         Nb = 216.00003107    
+                            current damping = 0.800
+ 
+          Norm of current diis error: 0.21069E-02
+          max. resid. norm for Fia-block=  8.015D-04 for orbital    205a    beta 
+          max. resid. fock norm         =  1.037D-03 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  39  -4203.7012971318    -25470.763569     11357.780029    0.504D-05 0.453D-12
+                            Exc = -317.443578378      Eck =  11675.2236074    
+                         Ntotal = 433.00006311      Nspin = 1.0000009702    
+                             Na = 217.00003204         Nb = 216.00003107    
+                            current damping = 0.850
+ 
+          Norm of current diis error: 0.20750E-02
+          max. resid. norm for Fia-block=  8.051D-04 for orbital    205a    beta 
+          max. resid. fock norm         =  1.046D-03 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  40  -4203.7013084766    -25470.754845     11357.771294    0.491D-05 0.438D-12
+                            Exc = -317.443489049      Eck =  11675.2147826    
+                         Ntotal = 433.00006312      Nspin = 1.0000009681    
+                             Na = 217.00003204         Nb = 216.00003107    
+                            current damping = 0.900
+ 
+          Norm of current diis error: 0.20525E-02
+          max. resid. norm for Fia-block=  7.753D-04 for orbital    205a    beta 
+          max. resid. fock norm         =  1.004D-03 for orbital    217a    beta 
+          mo-orthogonalization: Cholesky decomposition
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  41  -4203.7013189490    -25470.764527     11357.780965    0.462D-05 0.425D-12
+                            Exc = -317.443660616      Eck =  11675.2246259    
+                         Ntotal = 433.00006313      Nspin = 1.0000009664    
+                             Na = 217.00003205         Nb = 216.00003108    
+                            current damping = 0.950
+ 
+          Norm of current diis error: 0.20215E-02
+          max. resid. norm for Fia-block=  7.771D-04 for orbital    205a    beta 
+          max. resid. fock norm         =  1.012D-03 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  42  -4203.7013290275    -25470.752765     11357.769193    0.450D-05 0.412D-12
+                            Exc = -317.443500784      Eck =  11675.2126938    
+                         Ntotal = 433.00006313      Nspin = 1.0000009646    
+                             Na = 217.00003205         Nb = 216.00003108    
+                            current damping = 1.000
+ 
+          Norm of current diis error: 0.20047E-02
+          max. resid. norm for Fia-block=  7.245D-04 for orbital    205a    beta 
+          max. resid. fock norm         =  9.398D-04 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  43  -4203.7013381182    -25470.764547     11357.780965    0.411D-05 0.294D-11
+                            Exc = -317.443721642     Coul =  11776.3302386    
+                            exK = -101.105551560    
+                         Ntotal = 433.00006314      Nspin = 1.0000009631    
+                             Na = 217.00003205         Nb = 216.00003109    
+                            current damping = 1.050
+ 
+          Norm of current diis error: 0.19715E-02
+          max. resid. norm for Fia-block=  7.491D-04 for orbital    205a    beta 
+          max. resid. fock norm         =  9.779D-04 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  44  -4203.7013471033    -25470.752557     11357.768967    0.412D-05 0.186D-11
+                            Exc = -317.443538260      Eck =  11675.2125053    
+                         Ntotal = 433.00006314      Nspin = 1.0000009615    
+                             Na = 217.00003205         Nb = 216.00003109    
+                            current damping = 1.100
+ 
+          Norm of current diis error: 0.19540E-02
+          max. resid. norm for Fia-block=  7.109D-04 for orbital    205a    beta 
+          max. resid. fock norm         =  9.234D-04 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  45  -4203.7013553310    -25470.763016     11357.779418    0.383D-05 0.127D-11
+                            Exc = -317.443746558      Eck =  11675.2231642    
+                         Ntotal = 433.00006315      Nspin = 1.0000009604    
+                             Na = 217.00003205         Nb = 216.00003109    
+                            current damping = 1.150
+ 
+          Norm of current diis error: 0.19193E-02
+          max. resid. norm for Fia-block=  7.494D-04 for orbital    205a    beta 
+          max. resid. fock norm         =  9.784D-04 for orbital    217a    beta 
+          mo-orthogonalization: Cholesky decomposition
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  46  -4203.7013636845    -25470.753228     11357.769621    0.392D-05 0.102D-11
+                            Exc = -317.443592456      Eck =  11675.2132135    
+                         Ntotal = 433.00006315      Nspin = 1.0000009590    
+                             Na = 217.00003206         Nb = 216.00003110    
+                            current damping = 1.200
+ 
+          Norm of current diis error: 0.19008E-02
+          max. resid. norm for Fia-block=  7.210D-04 for orbital    205a    beta 
+          max. resid. fock norm         =  9.375D-04 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  47  -4203.7013714492    -25470.761788     11357.778173    0.370D-05 0.880D-12
+                            Exc = -317.443769231      Eck =  11675.2219423    
+                         Ntotal = 433.00006316      Nspin = 1.0000009580    
+                             Na = 217.00003206         Nb = 216.00003110    
+                            current damping = 1.250
+ 
+          Norm of current diis error: 0.18699E-02
+          max. resid. norm for Fia-block=  7.474D-04 for orbital    205a    beta 
+          max. resid. fock norm         =  9.763D-04 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  48  -4203.7013791994    -25470.753294     11357.769671    0.373D-05 0.791D-12
+                            Exc = -317.443636202      Eck =  11675.2133075    
+                         Ntotal = 433.00006316      Nspin = 1.0000009569    
+                             Na = 217.00003206         Nb = 216.00003110    
+                            current damping = 1.300
+ 
+          Norm of current diis error: 0.18525E-02
+          max. resid. norm for Fia-block=  7.198D-04 for orbital    205a    beta 
+          max. resid. fock norm         =  9.370D-04 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  49  -4203.7013864198    -25470.761124     11357.777494    0.353D-05 0.724D-12
+                            Exc = -317.443797702      Eck =  11675.2212918    
+                         Ntotal = 433.00006317      Nspin = 1.0000009560    
+                             Na = 217.00003206         Nb = 216.00003111    
+                            current damping = 1.350
+ 
+          Norm of current diis error: 0.18243E-02
+          max. resid. norm for Fia-block=  7.369D-04 for orbital    205a    beta 
+          max. resid. fock norm         =  9.637D-04 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  50  -4203.7013935476    -25470.753167     11357.769530    0.353D-05 0.671D-12
+                            Exc = -317.443673724      Eck =  11675.2132036    
+                         Ntotal = 433.00006317      Nspin = 1.0000009550    
+                             Na = 217.00003206         Nb = 216.00003111    
+                            current damping = 1.400
+ 
+          Norm of current diis error: 0.18070E-02
+          max. resid. norm for Fia-block=  7.120D-04 for orbital    205a    beta 
+          max. resid. fock norm         =  9.282D-04 for orbital    217a    beta 
+          mo-orthogonalization: Cholesky decomposition
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  51  -4203.7014002168    -25470.760382     11357.776738    0.335D-05 0.625D-12
+                            Exc = -317.443822002      Eck =  11675.2205605    
+                         Ntotal = 433.00006318      Nspin = 1.0000009543    
+                             Na = 217.00003207         Nb = 216.00003111    
+                            current damping = 1.450
+ 
+          Norm of current diis error: 0.17798E-02
+          max. resid. norm for Fia-block=  7.282D-04 for orbital    205a    beta 
+          max. resid. fock norm         =  9.533D-04 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  52  -4203.7014068033    -25470.753222     11357.769572    0.334D-05 0.585D-12
+                            Exc = -317.443711324      Eck =  11675.2132835    
+                         Ntotal = 433.00006318      Nspin = 1.0000009535    
+                             Na = 217.00003207         Nb = 216.00003111    
+                            current damping = 1.500
+ 
+          Norm of current diis error: 0.17623E-02
+          max. resid. norm for Fia-block=  7.065D-04 for orbital    205a    beta 
+          max. resid. fock norm         =  9.223D-04 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  53  -4203.7014129983    -25470.759585     11357.775929    0.319D-05 0.548D-12
+                            Exc = -317.443842882      Eck =  11675.2197719    
+                         Ntotal = 433.00006319      Nspin = 1.0000009529    
+                             Na = 217.00003207         Nb = 216.00003112    
+                            current damping = 1.550
+ 
+          Norm of current diis error: 0.17366E-02
+          max. resid. norm for Fia-block=  7.201D-04 for orbital    205a    beta 
+          max. resid. fock norm         =  9.436D-04 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  54  -4203.7014191024    -25470.753278     11357.769615    0.318D-05 0.512D-12
+                            Exc = -317.443746333      Eck =  11675.2133618    
+                         Ntotal = 433.00006319      Nspin = 1.0000009523    
+                             Na = 217.00003207         Nb = 216.00003112    
+                            current damping = 1.600
+ 
+          Norm of current diis error: 0.17192E-02
+          max. resid. norm for Fia-block=  7.002D-04 for orbital    205a    beta 
+          max. resid. fock norm         =  9.154D-04 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  55  -4203.7014248645    -25470.758879     11357.775211    0.304D-05 0.474D-12
+                            Exc = -317.443863019      Eck =  11675.2190739    
+                         Ntotal = 433.00006320      Nspin = 1.0000009519    
+                             Na = 217.00003207         Nb = 216.00003112    
+                            current damping = 1.650
+ 
+          Norm of current diis error: 0.16950E-02
+          max. resid. norm for Fia-block=  7.105D-04 for orbital    205a    beta 
+          max. resid. fock norm         =  9.321D-04 for orbital    217a    beta 
+          mo-orthogonalization: Cholesky decomposition
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  56  -4203.7014305251    -25470.753295     11357.769622    0.302D-05 0.434D-12
+                            Exc = -317.443778353      Eck =  11675.2133999    
+                         Ntotal = 433.00006320      Nspin = 1.0000009514    
+                             Na = 217.00003208         Nb = 216.00003112    
+                            current damping = 1.700
+ 
+          Norm of current diis error: 0.16779E-02
+          max. resid. norm for Fia-block=  6.923D-04 for orbital    205a    beta 
+          max. resid. fock norm         =  9.064D-04 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  57  -4203.7014358913    -25470.758218     11357.774539    0.290D-05 0.391D-12
+                            Exc = -317.443881755      Eck =  11675.2184206    
+                         Ntotal = 433.00006320      Nspin = 1.0000009512    
+                             Na = 217.00003208         Nb = 216.00003113    
+                            current damping = 1.750
+ 
+          Norm of current diis error: 0.16550E-02
+          max. resid. norm for Fia-block=  6.999D-04 for orbital    205a    beta 
+          max. resid. fock norm         =  9.192D-04 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  58  -4203.7014411457    -25470.753321     11357.769637    0.287D-05 0.371D-12
+                            Exc = -317.443808393      Eck =  11675.2134455    
+                         Ntotal = 433.00006321      Nspin = 1.0000009508    
+                             Na = 217.00003208         Nb = 216.00003113    
+                            current damping = 1.800
+ 
+          Norm of current diis error: 0.16381E-02
+          max. resid. norm for Fia-block=  6.831D-04 for orbital    205a    beta 
+          max. resid. fock norm         =  8.958D-04 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  59  -4203.7014461116    -25470.757579     11357.773890    0.276D-05 0.384D-12
+                            Exc = -317.443898856      Eck =  11675.2177890    
+                         Ntotal = 433.00006321      Nspin = 1.0000009503    
+                             Na = 217.00003208         Nb = 216.00003113    
+                            current damping = 1.850
+ 
+          Norm of current diis error: 0.16164E-02
+          max. resid. norm for Fia-block=  6.883D-04 for orbital    205a    beta 
+          max. resid. fock norm         =  9.052D-04 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  60  -4203.7014509180    -25470.753355     11357.769661    0.272D-05 0.383D-12
+                            Exc = -317.443836580      Eck =  11675.2134974    
+                         Ntotal = 433.00006321      Nspin = 1.0000009496    
+                             Na = 217.00003208         Nb = 216.00003113    
+                            current damping = 1.900
+ 
+          Norm of current diis error: 0.15998E-02
+          max. resid. norm for Fia-block=  6.729D-04 for orbital    205a    beta 
+          max. resid. fock norm         =  8.837D-04 for orbital    217a    beta 
+          mo-orthogonalization: Cholesky decomposition
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  61  -4203.7014555181    -25470.756973     11357.773275    0.263D-05 0.371D-12
+                            Exc = -317.443914602      Eck =  11675.2171892    
+                         Ntotal = 433.00006322      Nspin = 1.0000009498    
+                             Na = 217.00003208         Nb = 216.00003113    
+                            current damping = 1.950
+ 
+          Norm of current diis error: 0.15794E-02
+          max. resid. norm for Fia-block=  6.758D-04 for orbital    205a    beta 
+          max. resid. fock norm         =  8.898D-04 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  62  -4203.7014600366    -25470.753389     11357.769686    0.258D-05 0.371D-12
+                            Exc = -317.443862909      Eck =  11675.2135487    
+                         Ntotal = 433.00006322      Nspin = 1.0000009495    
+                             Na = 217.00003209         Nb = 216.00003114    
+                            current damping = 2.000
+ 
+          Norm of current diis error: 0.15631E-02
+          max. resid. norm for Fia-block=  6.615D-04 for orbital    205a    beta 
+          max. resid. fock norm         =  8.702D-04 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  63  -4203.7014643728    -25470.756396     11357.772689    0.249D-05 0.371D-12
+                            Exc = -317.443929111      Eck =  11675.2166179    
+                         Ntotal = 433.00006323      Nspin = 1.0000009480    
+                             Na = 217.00003209         Nb = 216.00003114    
+                            current damping = 2.050
+ 
+          Norm of current diis error: 0.15438E-02
+          max. resid. norm for Fia-block=  6.623D-04 for orbital    205a    beta 
+          max. resid. fock norm         =  8.732D-04 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  64  -4203.7014689375    -25470.753422     11357.769710    0.245D-05 0.294D-11
+                            Exc = -317.443887547     Coul =  11776.3193583    
+                            exK = -101.105760429    
+                         Ntotal = 433.00006323      Nspin = 1.0000009482    
+                             Na = 217.00003209         Nb = 216.00003114    
+                            current damping = 2.100
+ 
+          Norm of current diis error: 0.15280E-02
+          max. resid. norm for Fia-block=  6.489D-04 for orbital    205a    beta 
+          max. resid. fock norm         =  8.550D-04 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  65  -4203.7014729517    -25470.755850     11357.772134    0.237D-05 0.186D-11
+                            Exc = -317.443942526      Eck =  11675.2160763    
+                         Ntotal = 433.00006324      Nspin = 1.0000009480    
+                             Na = 217.00003209         Nb = 216.00003114    
+                            current damping = 2.150
+ 
+          Norm of current diis error: 0.15098E-02
+          max. resid. norm for Fia-block=  6.475D-04 for orbital    205a    beta 
+          max. resid. fock norm         =  8.549D-04 for orbital    217a    beta 
+          mo-orthogonalization: Cholesky decomposition
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  66  -4203.7014768500    -25470.753455     11357.769735    0.232D-05 0.124D-11
+                            Exc = -317.443910546      Eck =  11675.2136459    
+                         Ntotal = 433.00006324      Nspin = 1.0000009478    
+                             Na = 217.00003209         Nb = 216.00003115    
+                            current damping = 2.200
+ 
+          Norm of current diis error: 0.14943E-02
+          max. resid. norm for Fia-block=  6.348D-04 for orbital    205a    beta 
+          max. resid. fock norm         =  8.379D-04 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  67  -4203.7014805856    -25470.755337     11357.771613    0.225D-05 0.101D-11
+                            Exc = -317.443954954      Eck =  11675.2155684    
+                         Ntotal = 433.00006324      Nspin = 1.0000009476    
+                             Na = 217.00003210         Nb = 216.00003115    
+                            current damping = 2.250
+ 
+          Norm of current diis error: 0.14772E-02
+          max. resid. norm for Fia-block=  6.315D-04 for orbital    205a    beta 
+          max. resid. fock norm         =  8.350D-04 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  68  -4203.7014842039    -25470.753478     11357.769751    0.220D-05 0.862D-12
+                            Exc = -317.443931856      Eck =  11675.2136829    
+                         Ntotal = 433.00006325      Nspin = 1.0000009474    
+                             Na = 217.00003210         Nb = 216.00003115    
+                            current damping = 2.300
+ 
+          Norm of current diis error: 0.14623E-02
+          max. resid. norm for Fia-block=  6.194D-04 for orbital    205a    beta 
+          max. resid. fock norm         =  8.190D-04 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  69  -4203.7014876677    -25470.754863     11357.771132    0.213D-05 0.774D-12
+                            Exc = -317.443966616      Eck =  11675.2150984    
+                         Ntotal = 433.00006325      Nspin = 1.0000009473    
+                             Na = 217.00003210         Nb = 216.00003115    
+                            current damping = 2.350
+ 
+          Norm of current diis error: 0.14462E-02
+          max. resid. norm for Fia-block=  6.143D-04 for orbital    205a    beta 
+          max. resid. fock norm         =  8.134D-04 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  70  -4203.7014910137    -25470.753485     11357.769751    0.208D-05 0.704D-12
+                            Exc = -317.443951456      Eck =  11675.2137023    
+                         Ntotal = 433.00006325      Nspin = 1.0000009472    
+                             Na = 217.00003210         Nb = 216.00003115    
+                            current damping = 2.400
+ 
+          Norm of current diis error: 0.14318E-02
+          max. resid. norm for Fia-block=  6.027D-04 for orbital    205a    beta 
+          max. resid. fock norm         =  7.982D-04 for orbital    217a    beta 
+          mo-orthogonalization: Cholesky decomposition
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  71  -4203.7014942224    -25470.754435     11357.770698    0.201D-05 0.649D-12
+                            Exc = -317.443977738      Eck =  11675.2146753    
+                         Ntotal = 433.00006326      Nspin = 1.0000009471    
+                             Na = 217.00003210         Nb = 216.00003115    
+                            current damping = 2.450
+ 
+          Norm of current diis error: 0.14166E-02
+          max. resid. norm for Fia-block=  5.961D-04 for orbital    205a    beta 
+          max. resid. fock norm         =  7.905D-04 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  72  -4203.7014973136    -25470.753466     11357.769726    0.196D-05 0.598D-12
+                            Exc = -317.443969259      Eck =  11675.2136952    
+                         Ntotal = 433.00006326      Nspin = 1.0000009470    
+                             Na = 217.00003210         Nb = 216.00003116    
+                            current damping = 2.500
+ 
+          Norm of current diis error: 0.14028E-02
+          max. resid. norm for Fia-block=  5.851D-04 for orbital    205a    beta 
+          max. resid. fock norm         =  7.761D-04 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  73  -4203.7015002780    -25470.754061     11357.770318    0.190D-05 0.552D-12
+                            Exc = -317.443988524      Eck =  11675.2143062    
+                         Ntotal = 433.00006326      Nspin = 1.0000009469    
+                             Na = 217.00003210         Nb = 216.00003116    
+                            current damping = 2.550
+ 
+          Norm of current diis error: 0.13886E-02
+          max. resid. norm for Fia-block=  5.774D-04 for orbital    205a    beta 
+          max. resid. fock norm         =  7.669D-04 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  74  -4203.7015031290    -25470.753416     11357.769670    0.185D-05 0.508D-12
+                            Exc = -317.443985232      Eck =  11675.2136549    
+                         Ntotal = 433.00006326      Nspin = 1.0000009468    
+                             Na = 217.00003211         Nb = 216.00003116    
+                            current damping = 2.600
+ 
+          Norm of current diis error: 0.13754E-02
+          max. resid. norm for Fia-block=  5.670D-04 for orbital    205a    beta 
+          max. resid. fock norm         =  7.534D-04 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  75  -4203.7015058619    -25470.753744     11357.769995    0.179D-05 0.465D-12
+                            Exc = -317.443999114      Eck =  11675.2139941    
+                         Ntotal = 433.00006327      Nspin = 1.0000009467    
+                             Na = 217.00003211         Nb = 216.00003116    
+                            current damping = 2.650
+ 
+          Norm of current diis error: 0.13620E-02
+          max. resid. norm for Fia-block=  5.588D-04 for orbital    205a    beta 
+          max. resid. fock norm         =  7.434D-04 for orbital    217a    beta 
+          mo-orthogonalization: Cholesky decomposition
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  76  -4203.7015084834    -25470.753333     11357.769581    0.174D-05 0.422D-12
+                            Exc = -317.443999446      Eck =  11675.2135806    
+                         Ntotal = 433.00006327      Nspin = 1.0000009466    
+                             Na = 217.00003211         Nb = 216.00003116    
+                            current damping = 2.700
+ 
+          Norm of current diis error: 0.13493E-02
+          max. resid. norm for Fia-block=  5.492D-04 for orbital    205a    beta 
+          max. resid. fock norm         =  7.310D-04 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  77  -4203.7015109898    -25470.753480     11357.769726    0.169D-05 0.381D-12
+                            Exc = -317.444009531      Eck =  11675.2137355    
+                         Ntotal = 433.00006327      Nspin = 1.0000009466    
+                             Na = 217.00003211         Nb = 216.00003116    
+                            current damping = 2.750
+ 
+          Norm of current diis error: 0.13368E-02
+          max. resid. norm for Fia-block=  5.410D-04 for orbital    205a    beta 
+          max. resid. fock norm         =  7.207D-04 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  78  -4203.7015134345    -25470.753222     11357.769466    0.165D-05 0.371D-12
+                            Exc = -317.444012085      Eck =  11675.2134780    
+                         Ntotal = 433.00006328      Nspin = 1.0000009466    
+                             Na = 217.00003211         Nb = 216.00003116    
+                            current damping = 2.800
+ 
+          Norm of current diis error: 0.13247E-02
+          max. resid. norm for Fia-block=  5.321D-04 for orbital    205a    beta 
+          max. resid. fock norm         =  7.095D-04 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  79  -4203.7015158794    -25470.753260     11357.769501    0.160D-05 0.402D-12
+                            Exc = -317.444019703      Eck =  11675.2135208    
+                         Ntotal = 433.00006328      Nspin = 1.0000009466    
+                             Na = 217.00003211         Nb = 216.00003117    
+                            current damping = 2.850
+ 
+          Norm of current diis error: 0.13128E-02
+          max. resid. norm for Fia-block=  5.243D-04 for orbital    205a    beta 
+          max. resid. fock norm         =  6.995D-04 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  80  -4203.7015181885    -25470.753094     11357.769333    0.155D-05 0.371D-12
+                            Exc = -317.444023467      Eck =  11675.2133561    
+                         Ntotal = 433.00006328      Nspin = 1.0000009463    
+                             Na = 217.00003211         Nb = 216.00003117    
+                            current damping = 2.900
+ 
+          Norm of current diis error: 0.13012E-02
+          max. resid. norm for Fia-block=  5.162D-04 for orbital    205a    beta 
+          max. resid. fock norm         =  6.893D-04 for orbital    217a    beta 
+          mo-orthogonalization: Cholesky decomposition
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  81  -4203.7015203235    -25470.753072     11357.769309    0.151D-05 0.371D-12
+                            Exc = -317.444029620      Eck =  11675.2133383    
+                         Ntotal = 433.00006328      Nspin = 1.0000009463    
+                             Na = 217.00003211         Nb = 216.00003117    
+                            current damping = 2.750
+ 
+          Norm of current diis error: 0.12899E-02
+          max. resid. norm for Fia-block=  5.088D-04 for orbital    205a    beta 
+          max. resid. fock norm         =  6.799D-04 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  82  -4203.7015226201    -25470.752950     11357.769185    0.155D-05 0.377D-12
+                            Exc = -317.444034080      Eck =  11675.2132187    
+                         Ntotal = 433.00006328      Nspin = 1.0000009473    
+                             Na = 217.00003212         Nb = 216.00003117    
+                            current damping = 2.600
+ 
+          Norm of current diis error: 0.12783E-02
+          max. resid. norm for Fia-block=  5.045D-04 for orbital    205a    beta 
+          max. resid. fock norm         =  6.748D-04 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  83  -4203.7015248274    -25470.752899     11357.769131    0.160D-05 0.372D-12
+                            Exc = -317.444039975      Eck =  11675.2131705    
+                         Ntotal = 433.00006329      Nspin = 1.0000009474    
+                             Na = 217.00003212         Nb = 216.00003117    
+                            current damping = 2.450
+ 
+          Norm of current diis error: 0.12663E-02
+          max. resid. norm for Fia-block=  5.038D-04 for orbital    205a    beta 
+          max. resid. fock norm         =  6.744D-04 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  84  -4203.7015270868    -25470.752785     11357.769015    0.167D-05 0.371D-12
+                            Exc = -317.444044997      Eck =  11675.2130601    
+                         Ntotal = 433.00006329      Nspin = 1.0000009476    
+                             Na = 217.00003212         Nb = 216.00003117    
+                            current damping = 2.300
+ 
+          Norm of current diis error: 0.12537E-02
+          max. resid. norm for Fia-block=  5.060D-04 for orbital    205a    beta 
+          max. resid. fock norm         =  6.779D-04 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  85  -4203.7015295884    -25470.752717     11357.768944    0.176D-05 0.294D-11
+                            Exc = -317.444051148     Coul =  11776.3188788    
+                            exK = -101.105883174    
+                         Ntotal = 433.00006329      Nspin = 1.0000009471    
+                             Na = 217.00003212         Nb = 216.00003117    
+                            current damping = 2.150
+ 
+          Norm of current diis error: 0.12404E-02
+          max. resid. norm for Fia-block=  5.101D-04 for orbital    205a    beta 
+          max. resid. fock norm         =  6.842D-04 for orbital    217a    beta 
+          mo-orthogonalization: Cholesky decomposition
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  86  -4203.7015321364    -25470.752597     11357.768822    0.186D-05 0.186D-11
+                            Exc = -317.444056625      Eck =  11675.2128786    
+                         Ntotal = 433.00006330      Nspin = 1.0000009471    
+                             Na = 217.00003212         Nb = 216.00003117    
+                            current damping = 2.000
+ 
+          Norm of current diis error: 0.12264E-02
+          max. resid. norm for Fia-block=  5.163D-04 for orbital    205a    beta 
+          max. resid. fock norm         =  6.932D-04 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  87  -4203.7015348250    -25470.752518     11357.768740    0.198D-05 0.122D-11
+                            Exc = -317.444063314      Eck =  11675.2128032    
+                         Ntotal = 433.00006330      Nspin = 1.0000009470    
+                             Na = 217.00003212         Nb = 216.00003118    
+                            current damping = 1.850
+ 
+          Norm of current diis error: 0.12114E-02
+          max. resid. norm for Fia-block=  5.251D-04 for orbital    205a    beta 
+          max. resid. fock norm         =  7.059D-04 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  88  -4203.7015376742    -25470.752381     11357.768600    0.212D-05 0.908D-12
+                            Exc = -317.444069527      Eck =  11675.2126700    
+                         Ntotal = 433.00006330      Nspin = 1.0000009471    
+                             Na = 217.00003212         Nb = 216.00003118    
+                            current damping = 1.700
+ 
+          Norm of current diis error: 0.11952E-02
+          max. resid. norm for Fia-block=  5.372D-04 for orbital    205a    beta 
+          max. resid. fock norm         =  7.231D-04 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  89  -4203.7015407230    -25470.752297     11357.768513    0.229D-05 0.733D-12
+                            Exc = -317.444077340      Eck =  11675.2125908    
+                         Ntotal = 433.00006331      Nspin = 1.0000009471    
+                             Na = 217.00003213         Nb = 216.00003118    
+                            current damping = 1.550
+ 
+          Norm of current diis error: 0.11777E-02
+          max. resid. norm for Fia-block=  5.541D-04 for orbital    205a    beta 
+          max. resid. fock norm         =  7.469D-04 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  90  -4203.7015440023    -25470.752119     11357.768332    0.250D-05 0.629D-12
+                            Exc = -317.444084247      Eck =  11675.2124164    
+                         Ntotal = 433.00006331      Nspin = 1.0000009472    
+                             Na = 217.00003213         Nb = 216.00003118    
+                            current damping = 1.400
+ 
+          Norm of current diis error: 0.11585E-02
+          max. resid. norm for Fia-block=  5.777D-04 for orbital    205a    beta 
+          max. resid. fock norm         =  7.800D-04 for orbital    217a    beta 
+          mo-orthogonalization: Cholesky decomposition
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  91  -4203.7015475821    -25470.752055     11357.768264    0.278D-05 0.558D-12
+                            Exc = -317.444094213      Eck =  11675.2123587    
+                         Ntotal = 433.00006331      Nspin = 1.0000009474    
+                             Na = 217.00003213         Nb = 216.00003118    
+                            current damping = 1.250
+ 
+          Norm of current diis error: 0.11371E-02
+          max. resid. norm for Fia-block=  6.122D-04 for orbital    205a    beta 
+          max. resid. fock norm         =  8.280D-04 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  92  -4203.7015515465    -25470.751748     11357.767954    0.314D-05 0.503D-12
+                            Exc = -317.444101173      Eck =  11675.2120550    
+                         Ntotal = 433.00006332      Nspin = 1.0000009476    
+                             Na = 217.00003213         Nb = 216.00003119    
+                            current damping = 1.100
+ 
+          Norm of current diis error: 0.11128E-02
+          max. resid. norm for Fia-block=  6.633D-04 for orbital    205a    beta 
+          max. resid. fock norm         =  8.989D-04 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  93  -4203.7015560655    -25470.751870     11357.768071    0.366D-05 0.458D-12
+                            Exc = -317.444117725      Eck =  11675.2121885    
+                         Ntotal = 433.00006332      Nspin = 1.0000009478    
+                             Na = 217.00003214         Nb = 216.00003119    
+                            current damping = 1.150
+ 
+          Norm of current diis error: 0.10842E-02
+          max. resid. norm for Fia-block=  7.446D-04 for orbital    205a    beta 
+          max. resid. fock norm         =  1.011D-03 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  94  -4203.7015608631    -25470.750962     11357.767158    0.402D-05 0.423D-12
+                            Exc = -317.444117018      Eck =  11675.2112751    
+                         Ntotal = 433.00006333      Nspin = 1.0000009482    
+                             Na = 217.00003214         Nb = 216.00003119    
+                            current damping = 1.200
+ 
+          Norm of current diis error: 0.10534E-02
+          max. resid. norm for Fia-block=  8.298D-04 for orbital    205a    beta 
+          max. resid. fock norm         =  1.130D-03 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  95  -4203.7015660206    -25470.752360     11357.768551    0.439D-05 0.391D-12
+                            Exc = -317.444158974      Eck =  11675.2127095    
+                         Ntotal = 433.00006334      Nspin = 1.0000009485    
+                             Na = 217.00003214         Nb = 216.00003119    
+                            current damping = 1.250
+ 
+          Norm of current diis error: 0.10194E-02
+          max. resid. norm for Fia-block=  8.941D-04 for orbital    205a    beta 
+          max. resid. fock norm         =  1.222D-03 for orbital    217a    beta 
+          mo-orthogonalization: Cholesky decomposition
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  96  -4203.7015710934    -25470.748421     11357.764606    0.464D-05 0.371D-12
+                            Exc = -317.444105745      Eck =  11675.2087121    
+                         Ntotal = 433.00006334      Nspin = 1.0000009490    
+                             Na = 217.00003215         Nb = 216.00003120    
+                            current damping = 1.300
+ 
+          Norm of current diis error: 0.99117E-03
+          max. resid. norm for Fia-block=  7.856D-04 for orbital    205a    beta 
+          max. resid. fock norm         =  1.077D-03 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  97  -4203.7015754280    -25470.755323     11357.771505    0.402D-05 0.371D-12
+                            Exc = -317.444244455      Eck =  11675.2157492    
+                         Ntotal = 433.00006335      Nspin = 1.0000009500    
+                             Na = 217.00003215         Nb = 216.00003120    
+                            current damping = 1.350
+ 
+          Norm of current diis error: 0.97474E-03
+          max. resid. norm for Fia-block=  5.340D-04 for orbital    205a    beta 
+          max. resid. fock norm         =  7.385D-04 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  98  -4203.7015778711    -25470.746544     11357.762723    0.270D-05 0.371D-12
+                            Exc = -317.444096084      Eck =  11675.2068187    
+                         Ntotal = 433.00006335      Nspin = 1.0000009502    
+                             Na = 217.00003215         Nb = 216.00003120    
+                            current damping = 1.400
+ 
+          Norm of current diis error: 0.95277E-03
+          max. resid. norm for Fia-block=  5.164D-04 for orbital    205a    beta 
+          max. resid. fock norm         =  7.133D-04 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  99  -4203.7015806191    -25470.752813     11357.768989    0.256D-05 0.371D-12
+                            Exc = -317.444217506      Eck =  11675.2132065    
+                         Ntotal = 433.00006336      Nspin = 1.0000009501    
+                             Na = 217.00003215         Nb = 216.00003120    
+                            current damping = 1.450
+ 
+          Norm of current diis error: 0.91455E-03
+          max. resid. norm for Fia-block=  5.371D-04 for orbital    205a    beta 
+          max. resid. fock norm         =  7.448D-04 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+ 100  -4203.7015831166    -25470.748500     11357.764674    0.260D-05 0.371D-12
+                            Exc = -317.444148954      Eck =  11675.2088232    
+                         Ntotal = 433.00006336      Nspin = 1.0000009503    
+                             Na = 217.00003216         Nb = 216.00003121    
+                            current damping = 1.500
+ 
+          Norm of current diis error: 0.89337E-03
+          max. resid. norm for Fia-block=  4.591D-04 for orbital    205a    beta 
+          max. resid. fock norm         =  6.383D-04 for orbital    217a    beta 
+          mo-orthogonalization: Cholesky decomposition
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+ 101  -4203.7015854236    -25470.751978     11357.768150    0.219D-05 0.371D-12
+                            Exc = -317.444218727      Eck =  11675.2123683    
+                         Ntotal = 433.00006337      Nspin = 1.0000009509    
+                             Na = 217.00003216         Nb = 216.00003121    
+                            current damping = 1.550
+ 
+          Norm of current diis error: 0.87338E-03
+          max. resid. norm for Fia-block=  4.267D-04 for orbital    205a    beta 
+          max. resid. fock norm         =  5.957D-04 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+ 102  -4203.7015873137    -25470.748133     11357.764303    0.200D-05 0.371D-12
+                            Exc = -317.444156294      Eck =  11675.2084593    
+                         Ntotal = 433.00006337      Nspin = 1.0000009511    
+                             Na = 217.00003216         Nb = 216.00003121    
+                            current damping = 1.600
+ 
+          Norm of current diis error: 0.86098E-03
+          max. resid. norm for Fia-block=  3.825D-04 for orbital    205a    beta 
+          max. resid. fock norm         =  5.354D-04 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+ 103  -4203.7015892270    -25470.752118     11357.768286    0.177D-05 0.372D-12
+                            Exc = -317.444233660      Eck =  11675.2125195    
+                         Ntotal = 433.00006337      Nspin = 1.0000009509    
+                             Na = 217.00003216         Nb = 216.00003121    
+                            current damping = 1.650
+ 
+          Norm of current diis error: 0.84500E-03
+          max. resid. norm for Fia-block=  3.615D-04 for orbital    205a    beta 
+          max. resid. fock norm         =  5.078D-04 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+ 104  -4203.7015908623    -25470.748172     11357.764338    0.164D-05 0.371D-12
+                            Exc = -317.444168126      Eck =  11675.2085057    
+                         Ntotal = 433.00006337      Nspin = 1.0000009503    
+                             Na = 217.00003216         Nb = 216.00003121    
+                            current damping = 1.700
+ 
+          Norm of current diis error: 0.83258E-03
+          max. resid. norm for Fia-block=  3.455D-04 for orbital    205a    beta 
+          max. resid. fock norm         =  4.858D-04 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+ 105  -4203.7015924438    -25470.751423     11357.767588    0.155D-05 0.371D-12
+                            Exc = -317.444231551      Eck =  11675.2118194    
+                         Ntotal = 433.00006338      Nspin = 1.0000009510    
+                             Na = 217.00003216         Nb = 216.00003121    
+                            current damping = 1.750
+ 
+          Norm of current diis error: 0.81700E-03
+          max. resid. norm for Fia-block=  3.437D-04 for orbital    205a    beta 
+          max. resid. fock norm         =  4.846D-04 for orbital    217a    beta 
+          mo-orthogonalization: Cholesky decomposition
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+ 106  -4203.7015932249    -25470.748509     11357.764673    0.151D-05 0.294D-11
+                            Exc = -317.444184068     Coul =  11776.3148660    
+                            exK = -101.106008938    
+                         Ntotal = 433.00006338      Nspin = 1.0000009532    
+                             Na = 217.00003217         Nb = 216.00003121    
+                            current damping = 1.800
+ 
+          Norm of current diis error: 0.80558E-03
+          max. resid. norm for Fia-block=  3.297D-04 for orbital    205a    beta 
+          max. resid. fock norm         =  4.655D-04 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+ 107  -4203.7015944712    -25470.750998     11357.767161    0.143D-05 0.186D-11
+                            Exc = -317.444233301      Eck =  11675.2113940    
+                         Ntotal = 433.00006339      Nspin = 1.0000009535    
+                             Na = 217.00003217         Nb = 216.00003122    
+                            current damping = 1.850
+ 
+          Norm of current diis error: 0.79244E-03
+          max. resid. norm for Fia-block=  3.288D-04 for orbital    205a    beta 
+          max. resid. fock norm         =  4.654D-04 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+ 108  -4203.7015956744    -25470.748537     11357.764698    0.140D-05 0.125D-11
+                            Exc = -317.444193531      Eck =  11675.2088913    
+                         Ntotal = 433.00006339      Nspin = 1.0000009538    
+                             Na = 217.00003217         Nb = 216.00003122    
+                            current damping = 1.900
+ 
+          Norm of current diis error: 0.78218E-03
+          max. resid. norm for Fia-block=  3.181D-04 for orbital    205a    beta 
+          max. resid. fock norm         =  4.510D-04 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+ 109  -4203.7015968179    -25470.750736     11357.766896    0.134D-05 0.101D-11
+                            Exc = -317.444237276      Eck =  11675.2111336    
+                         Ntotal = 433.00006339      Nspin = 1.0000009541    
+                             Na = 217.00003217         Nb = 216.00003122    
+                            current damping = 1.950
+ 
+          Norm of current diis error: 0.77009E-03
+          max. resid. norm for Fia-block=  3.173D-04 for orbital    205a    beta 
+          max. resid. fock norm         =  4.510D-04 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+ 110  -4203.7015979148    -25470.748570     11357.764729    0.131D-05 0.865D-12
+                            Exc = -317.444202507      Eck =  11675.2089312    
+                         Ntotal = 433.00006339      Nspin = 1.0000009544    
+                             Na = 217.00003217         Nb = 216.00003122    
+                            current damping = 2.000
+ 
+          Norm of current diis error: 0.76027E-03
+          max. resid. norm for Fia-block=  3.086D-04 for orbital    205a    beta 
+          max. resid. fock norm         =  4.393D-04 for orbital    217a    beta 
+          mo-orthogonalization: Cholesky decomposition
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+ 111  -4203.7015989645    -25470.750434     11357.766592    0.126D-05 0.780D-12
+                            Exc = -317.444239952      Eck =  11675.2108323    
+                         Ntotal = 433.00006339      Nspin = 1.0000009547    
+                             Na = 217.00003217         Nb = 216.00003122    
+                            current damping = 2.050
+ 
+          Norm of current diis error: 0.74896E-03
+          max. resid. norm for Fia-block=  3.076D-04 for orbital    205a    beta 
+          max. resid. fock norm         =  4.389D-04 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+ 112  -4203.7015999720    -25470.748625     11357.764782    0.123D-05 0.713D-12
+                            Exc = -317.444211320      Eck =  11675.2089935    
+                         Ntotal = 433.00006340      Nspin = 1.0000009550    
+                             Na = 217.00003218         Nb = 216.00003122    
+                            current damping = 2.100
+ 
+          Norm of current diis error: 0.73960E-03
+          max. resid. norm for Fia-block=  2.996D-04 for orbital    205a    beta 
+          max. resid. fock norm         =  4.281D-04 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+ 113  -4203.7016009411    -25470.750154     11357.766310    0.118D-05 0.662D-12
+                            Exc = -317.444242471      Eck =  11675.2105524    
+                         Ntotal = 433.00006340      Nspin = 1.0000009553    
+                             Na = 217.00003218         Nb = 216.00003122    
+                            current damping = 2.150
+ 
+          Norm of current diis error: 0.72910E-03
+          max. resid. norm for Fia-block=  2.980D-04 for orbital    205a    beta 
+          max. resid. fock norm         =  4.268D-04 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+ 114  -4203.7016018706    -25470.748664     11357.764819    0.116D-05 0.615D-12
+                            Exc = -317.444219325      Eck =  11675.2090388    
+                         Ntotal = 433.00006340      Nspin = 1.0000009556    
+                             Na = 217.00003218         Nb = 216.00003122    
+                            current damping = 2.200
+ 
+          Norm of current diis error: 0.72020E-03
+          max. resid. norm for Fia-block=  2.919D-04 for orbital    206a    beta 
+          max. resid. fock norm         =  4.170D-04 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+ 115  -4203.7016027638    -25470.749896     11357.766050    0.112D-05 0.573D-12
+                            Exc = -317.444244892      Eck =  11675.2102945    
+                         Ntotal = 433.00006340      Nspin = 1.0000009559    
+                             Na = 217.00003218         Nb = 216.00003122    
+                            current damping = 2.250
+ 
+          Norm of current diis error: 0.71044E-03
+          max. resid. norm for Fia-block=  2.914D-04 for orbital    206a    beta 
+          max. resid. fock norm         =  4.148D-04 for orbital    217a    beta 
+          mo-orthogonalization: Cholesky decomposition
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+ 116  -4203.7016036191    -25470.748700     11357.764853    0.109D-05 0.529D-12
+                            Exc = -317.444226782      Eck =  11675.2090797    
+                         Ntotal = 433.00006340      Nspin = 1.0000009561    
+                             Na = 217.00003218         Nb = 216.00003122    
+                            current damping = 2.300
+ 
+          Norm of current diis error: 0.70197E-03
+          max. resid. norm for Fia-block=  2.861D-04 for orbital    206a    beta 
+          max. resid. fock norm         =  4.056D-04 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+ 117  -4203.7016044364    -25470.749652     11357.765805    0.105D-05 0.484D-12
+                            Exc = -317.444247122      Eck =  11675.2100517    
+                         Ntotal = 433.00006341      Nspin = 1.0000009564    
+                             Na = 217.00003218         Nb = 216.00003122    
+                            current damping = 2.350
+ 
+          Norm of current diis error: 0.69288E-03
+          max. resid. norm for Fia-block=  2.848D-04 for orbital    206a    beta 
+          max. resid. fock norm         =  4.024D-04 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+ 118  -4203.7016052090    -25470.748729     11357.764880    0.103D-05 0.434D-12
+                            Exc = -317.444233682      Eck =  11675.2091141    
+                         Ntotal = 433.00006341      Nspin = 1.0000009565    
+                             Na = 217.00003218         Nb = 216.00003123    
+                            current damping = 2.400
+ 
+          Norm of current diis error: 0.68484E-03
+          max. resid. norm for Fia-block=  2.798D-04 for orbital    206a    beta 
+          max. resid. fock norm         =  3.937D-04 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+ 119  -4203.7016059964    -25470.749429     11357.765580    0.993D-06 0.440D-12
+                            Exc = -317.444249274      Eck =  11675.2098290    
+                         Ntotal = 433.00006341      Nspin = 1.0000009568    
+                             Na = 217.00003218         Nb = 216.00003123    
+                            current damping = 2.450
+ 
+          Norm of current diis error: 0.67640E-03
+          max. resid. norm for Fia-block=  2.777D-04 for orbital    206a    beta 
+          max. resid. fock norm         =  3.896D-04 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+ 120  -4203.7016068033    -25470.748747     11357.764897    0.966D-06 0.455D-12
+                            Exc = -317.444239968      Eck =  11675.2091372    
+                         Ntotal = 433.00006341      Nspin = 1.0000009574    
+                             Na = 217.00003218         Nb = 216.00003123    
+                            current damping = 2.500
+ 
+          Norm of current diis error: 0.66878E-03
+          max. resid. norm for Fia-block=  2.730D-04 for orbital    206a    beta 
+          max. resid. fock norm         =  3.814D-04 for orbital    217a    beta 
+          mo-orthogonalization: Cholesky decomposition
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+ 121  -4203.7016074392    -25470.749226     11357.765376    0.934D-06 0.455D-12
+                            Exc = -317.444251415      Eck =  11675.2096273    
+                         Ntotal = 433.00006341      Nspin = 1.0000009576    
+                             Na = 217.00003218         Nb = 216.00003123    
+                            current damping = 2.550
+ 
+          Norm of current diis error: 0.66094E-03
+          max. resid. norm for Fia-block=  2.703D-04 for orbital    206a    beta 
+          max. resid. fock norm         =  3.764D-04 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+ 122  -4203.7016080549    -25470.748751     11357.764900    0.907D-06 0.485D-12
+                            Exc = -317.444245598      Eck =  11675.2091453    
+                         Ntotal = 433.00006341      Nspin = 1.0000009578    
+                             Na = 217.00003219         Nb = 216.00003123    
+                            current damping = 2.600
+ 
+          Norm of current diis error: 0.65373E-03
+          max. resid. norm for Fia-block=  2.657D-04 for orbital    206a    beta 
+          max. resid. fock norm         =  3.687D-04 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+ 123  -4203.7016086989    -25470.749052     11357.765200    0.877D-06 0.491D-12
+                            Exc = -317.444253599      Eck =  11675.2094538    
+                         Ntotal = 433.00006341      Nspin = 1.0000009580    
+                             Na = 217.00003219         Nb = 216.00003123    
+                            current damping = 2.650
+ 
+          Norm of current diis error: 0.64645E-03
+          max. resid. norm for Fia-block=  2.626D-04 for orbital    206a    beta 
+          max. resid. fock norm         =  3.632D-04 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+ 124  -4203.7016092640    -25470.748738     11357.764886    0.852D-06 0.502D-12
+                            Exc = -317.444250468      Eck =  11675.2091363    
+                         Ntotal = 433.00006342      Nspin = 1.0000009585    
+                             Na = 217.00003219         Nb = 216.00003123    
+                            current damping = 2.700
+ 
+          Norm of current diis error: 0.63964E-03
+          max. resid. norm for Fia-block=  2.583D-04 for orbital    206a    beta 
+          max. resid. fock norm         =  3.560D-04 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+ 125  -4203.7016097842    -25470.748904     11357.765052    0.824D-06 0.515D-12
+                            Exc = -317.444255874      Eck =  11675.2093074    
+                         Ntotal = 433.00006342      Nspin = 1.0000009586    
+                             Na = 217.00003219         Nb = 216.00003123    
+                            current damping = 2.750
+ 
+          Norm of current diis error: 0.63287E-03
+          max. resid. norm for Fia-block=  2.550D-04 for orbital    206a    beta 
+          max. resid. fock norm         =  3.503D-04 for orbital    217a    beta 
+          mo-orthogonalization: Cholesky decomposition
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+ 126  -4203.7016104078    -25470.748707     11357.764853    0.799D-06 0.838D-12
+                            Exc = -317.444254673      Eck =  11675.2091081    
+                         Ntotal = 433.00006342      Nspin = 1.0000009587    
+                             Na = 217.00003219         Nb = 216.00003123    
+                            current damping = 2.800
+ 
+          Norm of current diis error: 0.62644E-03
+          max. resid. norm for Fia-block=  2.510D-04 for orbital    206a    beta 
+          max. resid. fock norm         =  3.437D-04 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+ 127  -4203.7016110093    -25470.748783     11357.764929    0.775D-06 0.294D-11
+                            Exc = -317.444258295     Coul =  11776.3152441    
+                            exK = -101.106056975    
+                         Ntotal = 433.00006342      Nspin = 1.0000009590    
+                             Na = 217.00003219         Nb = 216.00003123    
+                            current damping = 2.850
+ 
+          Norm of current diis error: 0.62011E-03
+          max. resid. norm for Fia-block=  2.477D-04 for orbital    206a    beta 
+          max. resid. fock norm         =  3.382D-04 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+ 128  -4203.7016115150    -25470.748661     11357.764807    0.752D-06 0.186D-11
+                            Exc = -317.444258305      Eck =  11675.2090650    
+                         Ntotal = 433.00006342      Nspin = 1.0000009592    
+                             Na = 217.00003219         Nb = 216.00003123    
+                            current damping = 2.900
+ 
+          Norm of current diis error: 0.61405E-03
+          max. resid. norm for Fia-block=  2.441D-04 for orbital    206a    beta 
+          max. resid. fock norm         =  3.322D-04 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+ 129  -4203.7016120133    -25470.748683     11357.764828    0.730D-06 0.125D-11
+                            Exc = -317.444260814      Eck =  11675.2090884    
+                         Ntotal = 433.00006342      Nspin = 1.0000009594    
+                             Na = 217.00003219         Nb = 216.00003123    
+                            current damping = 2.950
+ 
+          Norm of current diis error: 0.60812E-03
+          max. resid. norm for Fia-block=  2.410D-04 for orbital    206a    beta 
+          max. resid. fock norm         =  3.270D-04 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+ 130  -4203.7016124925    -25470.748606     11357.764750    0.709D-06 0.970D-12
+                            Exc = -317.444261492      Eck =  11675.2090116    
+                         Ntotal = 433.00006342      Nspin = 1.0000009596    
+                             Na = 217.00003219         Nb = 216.00003123    
+                            current damping = 3.000
+ 
+          Norm of current diis error: 0.60239E-03
+          max. resid. norm for Fia-block=  2.378D-04 for orbital    206a    beta 
+          max. resid. fock norm         =  3.217D-04 for orbital    217a    beta 
+          mo-orthogonalization: Cholesky decomposition
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+ 131  -4203.7016129578    -25470.748598     11357.764742    0.688D-06 0.841D-12
+                            Exc = -317.444263346      Eck =  11675.2090051    
+                         Ntotal = 433.00006342      Nspin = 1.0000009598    
+                             Na = 217.00003219         Nb = 216.00003123    
+                            current damping = 2.850
+ 
+          Norm of current diis error: 0.59680E-03
+          max. resid. norm for Fia-block=  2.348D-04 for orbital    206a    beta 
+          max. resid. fock norm         =  3.168D-04 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+ 132  -4203.7016133838    -25470.748542     11357.764686    0.704D-06 0.839D-12
+                            Exc = -317.444264387      Eck =  11675.2089502    
+                         Ntotal = 433.00006343      Nspin = 1.0000009601    
+                             Na = 217.00003219         Nb = 216.00003123    
+                            current damping = 2.700
+ 
+          Norm of current diis error: 0.59111E-03
+          max. resid. norm for Fia-block=  2.335D-04 for orbital    206a    beta 
+          max. resid. fock norm         =  3.140D-04 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+ 133  -4203.7016138777    -25470.748519     11357.764662    0.727D-06 0.837D-12
+                            Exc = -317.444266070      Eck =  11675.2089285    
+                         Ntotal = 433.00006343      Nspin = 1.0000009603    
+                             Na = 217.00003219         Nb = 216.00003123    
+                            current damping = 2.550
+ 
+          Norm of current diis error: 0.58522E-03
+          max. resid. norm for Fia-block=  2.338D-04 for orbital    206a    beta 
+          max. resid. fock norm         =  3.134D-04 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+ 134  -4203.7016143714    -25470.748468     11357.764611    0.756D-06 0.839D-12
+                            Exc = -317.444267324      Eck =  11675.2088781    
+                         Ntotal = 433.00006343      Nspin = 1.0000009605    
+                             Na = 217.00003219         Nb = 216.00003123    
+                            current damping = 2.400
+ 
+          Norm of current diis error: 0.57910E-03
+          max. resid. norm for Fia-block=  2.355D-04 for orbital    206a    beta 
+          max. resid. fock norm         =  3.147D-04 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+ 135  -4203.7016148644    -25470.748438     11357.764580    0.792D-06 0.841D-12
+                            Exc = -317.444269046      Eck =  11675.2088488    
+                         Ntotal = 433.00006343      Nspin = 1.0000009608    
+                             Na = 217.00003220         Nb = 216.00003123    
+                            current damping = 2.250
+ 
+          Norm of current diis error: 0.57268E-03
+          max. resid. norm for Fia-block=  2.382D-04 for orbital    206a    beta 
+          max. resid. fock norm         =  3.171D-04 for orbital    217a    beta 
+          mo-orthogonalization: Cholesky decomposition
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+ 136  -4203.7016153823    -25470.748385     11357.764526    0.836D-06 0.839D-12
+                            Exc = -317.444270476      Eck =  11675.2087966    
+                         Ntotal = 433.00006343      Nspin = 1.0000009611    
+                             Na = 217.00003220         Nb = 216.00003124    
+                            current damping = 2.100
+ 
+          Norm of current diis error: 0.56593E-03
+          max. resid. norm for Fia-block=  2.419D-04 for orbital    206a    beta 
+          max. resid. fock norm         =  3.208D-04 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+ 137  -4203.7016159359    -25470.748349     11357.764489    0.886D-06 0.837D-12
+                            Exc = -317.444272345      Eck =  11675.2087618    
+                         Ntotal = 433.00006343      Nspin = 1.0000009613    
+                             Na = 217.00003220         Nb = 216.00003124    
+                            current damping = 1.950
+ 
+          Norm of current diis error: 0.55876E-03
+          max. resid. norm for Fia-block=  2.468D-04 for orbital    206a    beta 
+          max. resid. fock norm         =  3.261D-04 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+ 138  -4203.7016165392    -25470.748288     11357.764429    0.947D-06 0.839D-12
+                            Exc = -317.444273945      Eck =  11675.2087026    
+                         Ntotal = 433.00006343      Nspin = 1.0000009617    
+                             Na = 217.00003220         Nb = 216.00003124    
+                            current damping = 1.800
+ 
+          Norm of current diis error: 0.55111E-03
+          max. resid. norm for Fia-block=  2.533D-04 for orbital    206a    beta 
+          max. resid. fock norm         =  3.332D-04 for orbital    217a    beta 
+ density matrices became linear dependent...
+Subroutine ddmat can not establish optimal linear combination of delta densities !
+ Next fock matrix will be calculated from scratch !
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+ 139  -4203.7016171850    -25470.748249     11357.764388    0.102D-05 0.294D-11
+                            Exc = -317.444276106     Coul =  11776.3147369    
+                            exK = -101.106072461    
+                         Ntotal = 433.00006344      Nspin = 1.0000009620    
+                             Na = 217.00003220         Nb = 216.00003124    
+                            current damping = 1.650
+ 
+          Norm of current diis error: 0.54287E-03
+          max. resid. norm for Fia-block=  2.621D-04 for orbital    206a    beta 
+          max. resid. fock norm         =  3.430D-04 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+ 140  -4203.7016178446    -25470.748173     11357.764312    0.111D-05 0.186D-11
+                            Exc = -317.444277852      Eck =  11675.2085897    
+                         Ntotal = 433.00006344      Nspin = 1.0000009624    
+                             Na = 217.00003220         Nb = 216.00003124    
+                            current damping = 1.500
+ 
+          Norm of current diis error: 0.53393E-03
+          max. resid. norm for Fia-block=  2.738D-04 for orbital    206a    beta 
+          max. resid. fock norm         =  3.565D-04 for orbital    217a    beta 
+          mo-orthogonalization: Cholesky decomposition
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+ 141  -4203.7016185666    -25470.748137     11357.764275    0.122D-05 0.121D-11
+                            Exc = -317.444280612      Eck =  11675.2085554    
+                         Ntotal = 433.00006344      Nspin = 1.0000009628    
+                             Na = 217.00003220         Nb = 216.00003124    
+                            current damping = 1.350
+ 
+          Norm of current diis error: 0.52407E-03
+          max. resid. norm for Fia-block=  2.902D-04 for orbital    206a    beta 
+          max. resid. fock norm         =  3.758D-04 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+ 142  -4203.7016193613    -25470.748016     11357.764154    0.137D-05 0.897D-12
+                            Exc = -317.444282263      Eck =  11675.2084361    
+                         Ntotal = 433.00006344      Nspin = 1.0000009633    
+                             Na = 217.00003220         Nb = 216.00003124    
+                            current damping = 1.200
+ 
+          Norm of current diis error: 0.51305E-03
+          max. resid. norm for Fia-block=  3.138D-04 for orbital    206a    beta 
+          max. resid. fock norm         =  4.038D-04 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+ 143  -4203.7016202648    -25470.748029     11357.764166    0.157D-05 0.743D-12
+                            Exc = -317.444286849      Eck =  11675.2084525    
+                         Ntotal = 433.00006345      Nspin = 1.0000009639    
+                             Na = 217.00003220         Nb = 216.00003124    
+                            current damping = 1.250
+ 
+          Norm of current diis error: 0.50036E-03
+          max. resid. norm for Fia-block=  3.499D-04 for orbital    206a    beta 
+          max. resid. fock norm         =  4.471D-04 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+ 144  -4203.7016211657    -25470.747736     11357.763872    0.170D-05 0.725D-12
+                            Exc = -317.444286278      Eck =  11675.2081581    
+                         Ntotal = 433.00006345      Nspin = 1.0000009645    
+                             Na = 217.00003221         Nb = 216.00003124    
+                            current damping = 1.300
+ 
+          Norm of current diis error: 0.48680E-03
+          max. resid. norm for Fia-block=  3.880D-04 for orbital    206a    beta 
+          max. resid. fock norm         =  4.919D-04 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+ 145  -4203.7016221371    -25470.748073     11357.764207    0.183D-05 0.710D-12
+                            Exc = -317.444297334      Eck =  11675.2085046    
+                         Ntotal = 433.00006345      Nspin = 1.0000009651    
+                             Na = 217.00003221         Nb = 216.00003124    
+                            current damping = 1.350
+ 
+          Norm of current diis error: 0.47209E-03
+          max. resid. norm for Fia-block=  4.243D-04 for orbital    206a    beta 
+          max. resid. fock norm         =  5.339D-04 for orbital    217a    beta 
+          mo-orthogonalization: Cholesky decomposition
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+ 146  -4203.7016230709    -25470.747033     11357.763166    0.195D-05 0.695D-12
+                            Exc = -317.444283946      Eck =  11675.2074504    
+                         Ntotal = 433.00006345      Nspin = 1.0000009658    
+                             Na = 217.00003221         Nb = 216.00003124    
+                            current damping = 1.400
+ 
+          Norm of current diis error: 0.45778E-03
+          max. resid. norm for Fia-block=  4.314D-04 for orbital    206a    beta 
+          max. resid. fock norm         =  5.375D-04 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+ 147  -4203.7016241521    -25470.748841     11357.764973    0.193D-05 0.681D-12
+                            Exc = -317.444321592      Eck =  11675.2092951    
+                         Ntotal = 433.00006346      Nspin = 1.0000009667    
+                             Na = 217.00003221         Nb = 216.00003125    
+                            current damping = 1.450
+ 
+          Norm of current diis error: 0.44508E-03
+          max. resid. norm for Fia-block=  3.677D-04 for orbital    206a    beta 
+          max. resid. fock norm         =  4.549D-04 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+ 148  -4203.7016247441    -25470.745589     11357.761721    0.159D-05 0.667D-12
+                            Exc = -317.444267408      Eck =  11675.2059884    
+                         Ntotal = 433.00006346      Nspin = 1.0000009671    
+                             Na = 217.00003221         Nb = 216.00003125    
+                            current damping = 1.500
+ 
+          Norm of current diis error: 0.43951E-03
+          max. resid. norm for Fia-block=  2.638D-04 for orbital    206a    beta 
+          max. resid. fock norm         =  3.220D-04 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+ 149  -4203.7016254809    -25470.748841     11357.764972    0.112D-05 0.654D-12
+                            Exc = -317.444328672      Eck =  11675.2093010    
+                         Ntotal = 433.00006346      Nspin = 1.0000009678    
+                             Na = 217.00003221         Nb = 216.00003125    
+                            current damping = 1.550
+ 
+          Norm of current diis error: 0.42498E-03
+          max. resid. norm for Fia-block=  2.780D-04 for orbital    206a    beta 
+          max. resid. fock norm         =  3.379D-04 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+ 150  -4203.7016258722    -25470.746362     11357.762492    0.114D-05 0.691D-12
+                            Exc = -317.444287082      Eck =  11675.2067796    
+                         Ntotal = 433.00006346      Nspin = 1.0000009681    
+                             Na = 217.00003222         Nb = 216.00003125    
+                            current damping = 1.600
+ 
+          Norm of current diis error: 0.41410E-03
+          max. resid. norm for Fia-block=  2.540D-04 for orbital    206a    beta 
+          max. resid. fock norm         =  3.047D-04 for orbital    217a    beta 
+          mo-orthogonalization: Cholesky decomposition
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+ 151  -4203.7016264181    -25470.748048     11357.764178    0.101D-05 0.629D-12
+                            Exc = -317.444319937      Eck =  11675.2084981    
+                         Ntotal = 433.00006347      Nspin = 1.0000009686    
+                             Na = 217.00003222         Nb = 216.00003125    
+                            current damping = 1.650
+ 
+          Norm of current diis error: 0.40408E-03
+          max. resid. norm for Fia-block=  2.329D-04 for orbital    206a    beta 
+          max. resid. fock norm         =  2.779D-04 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+ 152  -4203.7016267173    -25470.746495     11357.762626    0.901D-06 0.617D-12
+                            Exc = -317.444294342      Eck =  11675.2069199    
+                         Ntotal = 433.00006347      Nspin = 1.0000009688    
+                             Na = 217.00003222         Nb = 216.00003125    
+                            current damping = 1.700
+ 
+          Norm of current diis error: 0.39776E-03
+          max. resid. norm for Fia-block=  2.137D-04 for orbital    206a    beta 
+          max. resid. fock norm         =  2.525D-04 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+ 153  -4203.7016271629    -25470.747971     11357.764101    0.809D-06 0.606D-12
+                            Exc = -317.444322875      Eck =  11675.2084237    
+                         Ntotal = 433.00006347      Nspin = 1.0000009692    
+                             Na = 217.00003222         Nb = 216.00003125    
+                            current damping = 1.750
+ 
+          Norm of current diis error: 0.39080E-03
+          max. resid. norm for Fia-block=  2.044D-04 for orbital    206a    beta 
+          max. resid. fock norm         =  2.410D-04 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+ 154  -4203.7016274098    -25470.746407     11357.762537    0.754D-06 0.594D-12
+                            Exc = -317.444296699      Eck =  11675.2068335    
+                         Ntotal = 433.00006347      Nspin = 1.0000009695    
+                             Na = 217.00003222         Nb = 216.00003125    
+                            current damping = 1.800
+ 
+          Norm of current diis error: 0.38562E-03
+          max. resid. norm for Fia-block=  1.931D-04 for orbital    206a    beta 
+          max. resid. fock norm         =  2.255D-04 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+ 155  -4203.7016277280    -25470.747778     11357.763907    0.697D-06 0.585D-12
+                            Exc = -317.444323068      Eck =  11675.2082304    
+                         Ntotal = 433.00006347      Nspin = 1.0000009698    
+                             Na = 217.00003222         Nb = 216.00003125    
+                            current damping = 1.850
+ 
+          Norm of current diis error: 0.37907E-03
+          max. resid. norm for Fia-block=  1.923D-04 for orbital    206a    beta 
+          max. resid. fock norm         =  2.242D-04 for orbital    217a    beta 
+          mo-orthogonalization: Cholesky decomposition
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+ 156  -4203.7016279377    -25470.746511     11357.762640    0.677D-06 0.573D-12
+                            Exc = -317.444301995      Eck =  11675.2069417    
+                         Ntotal = 433.00006347      Nspin = 1.0000009700    
+                             Na = 217.00003222         Nb = 216.00003125    
+                            current damping = 1.900
+ 
+          Norm of current diis error: 0.37409E-03
+          max. resid. norm for Fia-block=  1.865D-04 for orbital    206a    beta 
+          max. resid. fock norm         =  2.156D-04 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+ 157  -4203.7016283210    -25470.747555     11357.763683    0.643D-06 0.565D-12
+                            Exc = -317.444322338      Eck =  11675.2080054    
+                         Ntotal = 433.00006347      Nspin = 1.0000009704    
+                             Na = 217.00003222         Nb = 216.00003125    
+                            current damping = 1.950
+ 
+          Norm of current diis error: 0.36833E-03
+          max. resid. norm for Fia-block=  1.863D-04 for orbital    206a    beta 
+          max. resid. fock norm         =  2.152D-04 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+ 158  -4203.7016284848    -25470.746552     11357.762681    0.627D-06 0.554D-12
+                            Exc = -317.444305921      Eck =  11675.2069864    
+                         Ntotal = 433.00006347      Nspin = 1.0000009706    
+                             Na = 217.00003222         Nb = 216.00003125    
+                            current damping = 2.000
+ 
+          Norm of current diis error: 0.36380E-03
+          max. resid. norm for Fia-block=  1.822D-04 for orbital    206a    beta 
+          max. resid. fock norm         =  2.089D-04 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+ 159  -4203.7016287368    -25470.747407     11357.763535    0.601D-06 0.546D-12
+                            Exc = -317.444322772      Eck =  11675.2078580    
+                         Ntotal = 433.00006348      Nspin = 1.0000009709    
+                             Na = 217.00003222         Nb = 216.00003125    
+                            current damping = 2.050
+ 
+          Norm of current diis error: 0.35859E-03
+          max. resid. norm for Fia-block=  1.824D-04 for orbital    206a    beta 
+          max. resid. fock norm         =  2.087D-04 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+ 160  -4203.7016290244    -25470.746564     11357.762692    0.589D-06 0.294D-11
+                            Exc = -317.444309098     Coul =  11776.3131055    
+                            exK = -101.106104612    
+                         Ntotal = 433.00006348      Nspin = 1.0000009713    
+                             Na = 217.00003222         Nb = 216.00003125    
+                            current damping = 2.100
+ 
+          Norm of current diis error: 0.35432E-03
+          max. resid. norm for Fia-block=  1.791D-04 for orbital    206a    beta 
+          max. resid. fock norm         =  2.036D-04 for orbital    217a    beta 
+          mo-orthogonalization: Cholesky decomposition
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+ 161  -4203.7016292418    -25470.747266     11357.763393    0.567D-06 0.186D-11
+                            Exc = -317.444323106      Eck =  11675.2077163    
+                         Ntotal = 433.00006348      Nspin = 1.0000009716    
+                             Na = 217.00003222         Nb = 216.00003125    
+                            current damping = 2.150
+ 
+          Norm of current diis error: 0.34949E-03
+          max. resid. norm for Fia-block=  1.790D-04 for orbital    206a    beta 
+          max. resid. fock norm         =  2.031D-04 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+ 162  -4203.7016294462    -25470.746579     11357.762707    0.555D-06 0.124D-11
+                            Exc = -317.444312165      Eck =  11675.2070188    
+                         Ntotal = 433.00006348      Nspin = 1.0000009719    
+                             Na = 217.00003223         Nb = 216.00003125    
+                            current damping = 2.200
+ 
+          Norm of current diis error: 0.34543E-03
+          max. resid. norm for Fia-block=  1.760D-04 for orbital    206a    beta 
+          max. resid. fock norm         =  1.984D-04 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+ 163  -4203.7016296564    -25470.747131     11357.763258    0.535D-06 0.101D-11
+                            Exc = -317.444323402      Eck =  11675.2075816    
+                         Ntotal = 433.00006348      Nspin = 1.0000009721    
+                             Na = 217.00003223         Nb = 216.00003125    
+                            current damping = 2.250
+ 
+          Norm of current diis error: 0.34095E-03
+          max. resid. norm for Fia-block=  1.755D-04 for orbital    206a    beta 
+          max. resid. fock norm         =  1.974D-04 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+ 164  -4203.7016298449    -25470.746590     11357.762717    0.523D-06 0.862D-12
+                            Exc = -317.444314984      Eck =  11675.2070318    
+                         Ntotal = 433.00006348      Nspin = 1.0000009723    
+                             Na = 217.00003223         Nb = 216.00003125    
+                            current damping = 2.300
+ 
+          Norm of current diis error: 0.33710E-03
+          max. resid. norm for Fia-block=  1.726D-04 for orbital    206a    beta 
+          max. resid. fock norm         =  1.931D-04 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+ 165  -4203.7016300334    -25470.747007     11357.763134    0.505D-06 0.839D-12
+                            Exc = -317.444323731      Eck =  11675.2074579    
+                         Ntotal = 433.00006348      Nspin = 1.0000009726    
+                             Na = 217.00003223         Nb = 216.00003125    
+                            current damping = 2.350
+ 
+          Norm of current diis error: 0.33296E-03
+          max. resid. norm for Fia-block=  1.716D-04 for orbital    206a    beta 
+          max. resid. fock norm         =  1.916D-04 for orbital    217a    beta 
+          mo-orthogonalization: Cholesky decomposition
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+ 166  -4203.7016302206    -25470.746596     11357.762723    0.492D-06 0.839D-12
+                            Exc = -317.444317562      Eck =  11675.2070402    
+                         Ntotal = 433.00006348      Nspin = 1.0000009728    
+                             Na = 217.00003223         Nb = 216.00003125    
+                            current damping = 2.400
+ 
+          Norm of current diis error: 0.32931E-03
+          max. resid. norm for Fia-block=  1.688D-04 for orbital    206a    beta 
+          max. resid. fock norm         =  1.875D-04 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+ 167  -4203.7016304059    -25470.746894     11357.763020    0.476D-06 0.839D-12
+                            Exc = -317.444324081      Eck =  11675.2073442    
+                         Ntotal = 433.00006348      Nspin = 1.0000009731    
+                             Na = 217.00003223         Nb = 216.00003125    
+                            current damping = 2.450
+ 
+          Norm of current diis error: 0.32548E-03
+          max. resid. norm for Fia-block=  1.674D-04 for orbital    206a    beta 
+          max. resid. fock norm         =  1.855D-04 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+ 168  -4203.7016305702    -25470.746597     11357.762723    0.463D-06 0.838D-12
+                            Exc = -317.444319888      Eck =  11675.2070427    
+                         Ntotal = 433.00006348      Nspin = 1.0000009733    
+                             Na = 217.00003223         Nb = 216.00003126    
+                            current damping = 2.500
+ 
+          Norm of current diis error: 0.32203E-03
+          max. resid. norm for Fia-block=  1.647D-04 for orbital    206a    beta 
+          max. resid. fock norm         =  1.816D-04 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+ 169  -4203.7016307298    -25470.746792     11357.762919    0.448D-06 0.839D-12
+                            Exc = -317.444324505      Eck =  11675.2072430    
+                         Ntotal = 433.00006348      Nspin = 1.0000009735    
+                             Na = 217.00003223         Nb = 216.00003126    
+                            current damping = 2.550
+ 
+          Norm of current diis error: 0.31849E-03
+          max. resid. norm for Fia-block=  1.630D-04 for orbital    206a    beta 
+          max. resid. fock norm         =  1.793D-04 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+ 170  -4203.7016308877    -25470.746590     11357.762715    0.435D-06 0.838D-12
+                            Exc = -317.444321930      Eck =  11675.2070374    
+                         Ntotal = 433.00006348      Nspin = 1.0000009738    
+                             Na = 217.00003223         Nb = 216.00003126    
+                            current damping = 2.600
+ 
+          Norm of current diis error: 0.31524E-03
+          max. resid. norm for Fia-block=  1.604D-04 for orbital    206a    beta 
+          max. resid. fock norm         =  1.757D-04 for orbital    217a    beta 
+          mo-orthogonalization: Cholesky decomposition
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+ 171  -4203.7016310238    -25470.746705     11357.762831    0.421D-06 0.839D-12
+                            Exc = -317.444325033      Eck =  11675.2071558    
+                         Ntotal = 433.00006349      Nspin = 1.0000009740    
+                             Na = 217.00003223         Nb = 216.00003126    
+                            current damping = 2.650
+ 
+          Norm of current diis error: 0.31195E-03
+          max. resid. norm for Fia-block=  1.585D-04 for orbital    206a    beta 
+          max. resid. fock norm         =  1.731D-04 for orbital    217a    beta 
+ density matrices became linear dependent...
+Subroutine ddmat can not establish optimal linear combination of delta densities !
+ Next fock matrix will be calculated from scratch !
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+ 172  -4203.7016311674    -25470.746574     11357.762699    0.409D-06 0.294D-11
+                            Exc = -317.444323673     Coul =  11776.3131364    
+                            exK = -101.106113396    
+                         Ntotal = 433.00006349      Nspin = 1.0000009742    
+                             Na = 217.00003223         Nb = 216.00003126    
+                            current damping = 2.700
+ 
+          Norm of current diis error: 0.30888E-03
+          max. resid. norm for Fia-block=  1.560D-04 for orbital    206a    beta 
+          max. resid. fock norm         =  1.698D-04 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+ 173  -4203.7016312954    -25470.746631     11357.762757    0.396D-06 0.186D-11
+                            Exc = -317.444325671      Eck =  11675.2070826    
+                         Ntotal = 433.00006349      Nspin = 1.0000009744    
+                             Na = 217.00003223         Nb = 216.00003126    
+                            current damping = 2.750
+ 
+          Norm of current diis error: 0.30584E-03
+          max. resid. norm for Fia-block=  1.541D-04 for orbital    206a    beta 
+          max. resid. fock norm         =  1.672D-04 for orbital    217a    beta 
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+ 174  -4203.7016314135    -25470.746549     11357.762675    0.385D-06 0.125D-11
+                            Exc = -317.444325129      Eck =  11675.2069997    
+                         Ntotal = 433.00006349      Nspin = 1.0000009746    
+                             Na = 217.00003223         Nb = 216.00003126    
+                            current damping = 2.800
+ 
+          Norm of current diis error: 0.30294E-03
+          max. resid. norm for Fia-block=  1.518D-04 for orbital    206a    beta 
+          max. resid. fock norm         =  1.642D-04 for orbital    217a    beta 
+
+ ENERGY & DENSITY CONVERGED !
+
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+ 175  -4203.7016315370    -25470.746570     11357.762695    0.373D-06 0.995D-12
+                            Exc = -317.444326410      Eck =  11675.2070217    
+                         Ntotal = 433.00006349      Nspin = 1.0000009748    
+                             Na = 217.00003223         Nb = 216.00003126    
+                            current damping = 2.850
+ 
+          Norm of current diis error: 0.30010E-03
+          max. resid. norm for Fia-block=  1.499D-04 for orbital    206a    beta 
+          max. resid. fock norm         =  1.617D-04 for orbital    217a    beta 
+
+ End of SCF iterations
+
+   convergence criteria satisfied after   175 iterations
+
+
+   *************************************************************************
+   302D,  ironIII                                                           
+   *************************************************************************
+
+
+                  ------------------------------------------ 
+                 |  total energy      =  -4203.70163153704  |
+                  ------------------------------------------ 
+                 :  kinetic energy    =   4175.97386745878  :
+                 :  potential energy  =  -8379.67549899581  :
+                 :  virial theorem    =      1.99340396477  :
+                 :  wavefunction norm =      1.00000000000  :
+                  .......................................... 
+
+
+ orbitals $uhfmo_beta  will be written to file beta
+
+ orbitals $uhfmo_alpha  will be written to file alpha
+ 
+ alpha: 
+
+    irrep                213a        214a        215a        216a        217a   
+ eigenvalues H         -0.32550    -0.29841    -0.29624    -0.28992    -0.28536
+            eV          -8.8573     -8.1201     -8.0613     -7.8891     -7.7651
+ occupation              1.0000      1.0000      1.0000      1.0000      1.0000
+
+    irrep                218a        219a        220a        221a        222a   
+ eigenvalues H         -0.16863    -0.16692    -0.14243    -0.13239    -0.10597
+            eV          -4.5887     -4.5420     -3.8759     -3.6024     -2.8837
+ 
+ beta:  
+
+    irrep                212a        213a        214a        215a        216a   
+ eigenvalues H         -0.32186    -0.29838    -0.29624    -0.29051    -0.28466
+            eV          -8.7582     -8.1194     -8.0611     -7.9053     -7.7462
+ occupation              1.0000      1.0000      1.0000      1.0000      1.0000
+
+    irrep                217a        218a        219a        220a        221a   
+ eigenvalues H         -0.18723    -0.16712    -0.15124    -0.11899    -0.10579
+            eV          -5.0949     -4.5477     -4.1154     -3.2380     -2.8788
+ 
+
+                                             _ _ _ 
+  IRREP     alpha occ.     beta occ.      tr(D*D-D)
+
+
+ a        217.00000000   216.00000000    -0.27150110
+
+   -------------------------------------------------
+
+   sum    217.00000000   216.00000000    -0.27150110
+
+ <S*S>     0.79300220
+
+ 
+ 
+ 
+ ==============================================================================
+                           electrostatic moments
+ ==============================================================================
+
+ reference point for electrostatic moments:    0.00000   0.00000   0.00000
+
+ 
+              nuc           elec       ->  total
+ ------------------------------------------------------------------------------
+                          charge      
+ ------------------------------------------------------------------------------
+         434.000000    -433.000000       1.000000
+ a-b                                     1.000000
+ 
+ ------------------------------------------------------------------------------
+                       dipole moment  
+ ------------------------------------------------------------------------------
+   x   -9357.139413    9335.331484     -21.807929
+   y    3176.866786   -3166.961480       9.905306
+   z   33334.100279  -33258.529839      75.570440
+ 
+   | dipole moment | =    79.2754 a.u. =   201.4980 debye 
+ 
+ ------------------------------------------------------------------------------
+                     quadrupole moment
+ ------------------------------------------------------------------------------
+  xx  211884.281744 -211628.363957     255.917786
+  yy   37500.056689  -37617.854221    -117.797531
+  zz 2569712.241727-2564210.915663    5501.326064
+  xy  -69580.412067   69373.143859    -207.268208
+  xz -721310.634961  719675.243790   -1635.391171
+  yz  243764.095220 -243001.589163     762.506057
+ 
+     1/3  trace=    1879.815440
+     anisotropy=    6285.769658
+
+
+
+ ==============================================================================
+                  MULLIKEN POPULATION ANALYSIS (CAO-BASIS)
+ ==============================================================================
+
+         BRUTTO POPULATIONS  
+ 
+       values displayed are larger than   0.010000
+ 
+ 
+ atomic populations from total density:
+ 
+ atom      charge    n(s)      n(p)      n(d)      n(f)      n(g)
+     1c f    0.00973   2.99506   2.95972   0.03549
+     2h      0.03863   0.93833   0.02304
+     3h      0.07773   0.89901   0.02326
+     4n     -0.14259   3.39789   3.71909   0.02561
+     5h      0.16183   0.79363   0.04454
+     6c     -0.04738   3.06928   2.92003   0.05807
+     7c      0.21622   3.06418   2.64912   0.07048
+     8h      0.08640   0.88903   0.02458
+     9n     -0.27527   3.48919   3.75675   0.02933
+    10c      0.05890   3.17698   2.71508   0.04905
+    11h      0.05498   0.92034   0.02468
+    12c f   -0.16797   3.12874   3.00211   0.03711
+    13h      0.09706   0.88026   0.02268
+    14h      0.07538   0.90247   0.02216
+    15s     -0.04705   5.88038  10.08180   0.08488
+    16c f   -0.20436   3.12801   3.03868   0.03768
+    17h      0.09808   0.87899   0.02293
+    18h      0.07162   0.90639   0.02199
+    19s     -0.04343   5.89926  10.06156   0.08261
+    20c f    0.02284   2.99043   2.95060   0.03613
+    21h      0.05567   0.92114   0.02319
+    22h      0.05881   0.91814   0.02305
+    23n     -0.14059   3.39730   3.71786   0.02543
+    24h      0.16440   0.79097   0.04463
+    25c     -0.05933   3.06954   2.93001   0.05978
+    26c      0.23144   3.06918   2.62889   0.07050
+    27h      0.09221   0.88303   0.02475
+    28n     -0.27577   3.47294   3.77299   0.02983
+    29c      0.07693   3.17396   2.69943   0.04969
+    30h      0.05911   0.91580   0.02509
+    31fe f   0.65596   6.44405  12.68120   6.21675   0.00204
+    32n     -0.33488   3.48294   3.82519   0.02675
+    33n     -0.33484   3.49551   3.81264   0.02670
+    34n     -0.33444   3.49081   3.81707   0.02656
+    35n     -0.33321   3.48143   3.82496   0.02682
+    36c      0.13839   3.05702   2.74068   0.06391
+    37c     -0.17213   3.11822   3.00985   0.04406
+    38c     -0.17171   3.12040   3.00712   0.04418
+    39c      0.13446   3.05386   2.74810   0.06358
+    40c      0.13887   3.05492   2.74255   0.06366
+    41c     -0.16431   3.12247   2.99749   0.04435
+    42c     -0.00900   3.11925   2.84777   0.04198
+    43c      0.12534   3.05899   2.75141   0.06426
+    44c      0.15402   3.04957   2.73219   0.06421
+    45c     -0.14913   3.11711   2.98784   0.04419
+    46c     -0.07291   3.13039   2.90038   0.04213
+    47c      0.15836   3.05163   2.72629   0.06372
+    48c      0.12670   3.05479   2.75500   0.06352
+    49c     -0.16889   3.11816   3.00652   0.04420
+    50c     -0.17288   3.11739   3.01146   0.04403
+    51c      0.14176   3.05181   2.74249   0.06394
+    52c     -0.14566   3.25092   2.86208   0.03266
+    53h      0.00847   0.96740   0.02413
+    54c     -0.14028   3.25003   2.85753   0.03272
+    55h      0.00891   0.96687   0.02421
+    56c     -0.13936   3.23485   2.87136   0.03315
+    57h      0.00267   0.97170   0.02563
+    58c     -0.12867   3.23655   2.85934   0.03277
+    59h      0.00314   0.97213   0.02473
+    60c      0.04920   2.92545   2.99821   0.02714
+    61h      0.06329   0.91229   0.02442
+    62h      0.06177   0.91380   0.02443
+    63h      0.04955   0.92615   0.02430
+    64c      0.04996   2.92465   2.99820   0.02719
+    65h      0.04947   0.92622   0.02431
+    66h      0.05938   0.91621   0.02441
+    67h      0.06351   0.91208   0.02441
+    68c      0.05936   2.91449   2.99946   0.02669
+    69h      0.06070   0.91347   0.02583
+    70h      0.05885   0.91662   0.02453
+    71h      0.05301   0.92264   0.02435
+    72c     -0.26520   3.17845   3.04115   0.04560
+    73h      0.08342   0.89485   0.02173
+    74c      0.00876   3.01906   2.94488   0.02731
+    75h      0.07126   0.90511   0.02363
+    76h      0.04987   0.92629   0.02384
+    77h      0.05604   0.92029   0.02367
+    78c      0.05287   2.92397   2.99636   0.02681
+    79h      0.06459   0.90951   0.02590
+    80h      0.07041   0.90513   0.02446
+    81h      0.04300   0.93240   0.02460
+    82c     -0.23012   3.17192   3.01273   0.04548
+    83h      0.07943   0.89942   0.02115
+    84c      0.01163   3.01069   2.95055   0.02713
+    85h      0.05404   0.92202   0.02394
+    86h      0.06656   0.90971   0.02373
+    87h      0.05353   0.92262   0.02386
+    88c      0.04955   2.92521   2.99811   0.02713
+    89h      0.04932   0.92637   0.02431
+    90h      0.06300   0.91256   0.02444
+    91h      0.06365   0.91192   0.02442
+    92c      0.04975   2.92439   2.99865   0.02721
+    93h      0.04939   0.92631   0.02431
+    94h      0.06357   0.91202   0.02441
+    95h      0.05864   0.91696   0.02439
+    96c f   -0.08521   3.05428   3.00355   0.02738
+    97h      0.04132   0.93496   0.02373
+    98h      0.04928   0.92576   0.02496
+    99h      0.07091   0.90545   0.02363
+   100c f   -0.05525   3.03289   2.99509   0.02727
+   101h      0.06392   0.91138   0.02470
+   102h      0.06086   0.91548   0.02367
+   103h      0.05707   0.91942   0.02351
+   104c f   -0.08661   3.05572   3.00390   0.02699
+   105h      0.04610   0.93021   0.02369
+   106h      0.06635   0.91029   0.02336
+   107h      0.05617   0.92013   0.02370
+   108c f   -0.09214   3.06786   2.99722   0.02705
+   109h      0.05710   0.91929   0.02360
+   110h      0.06760   0.90868   0.02373
+   111h      0.05853   0.91770   0.02377
+ 
+ moments (from total density versus population analysis)
+ <charge> =             1.000000            1.000000
+ <x   >   =           -21.807929          -21.820846
+ <y   >   =             9.905306            9.253411
+ <z   >   =            75.570440           75.773999
+ 
+ Unpaired electrons from D(alpha)-D(beta)
+ 
+ atom      total     n(s)      n(p)      n(d)      n(f)      n(g)
+     9n     -0.02941  -0.00841  -0.02133   0.00033
+    26c      0.02111   0.00221   0.01898  -0.00007
+    28n     -0.03957  -0.00938  -0.03074   0.00055
+    31fe f   1.11406   0.02745   0.03573   1.05083   0.00005
+    32n     -0.03288  -0.00729  -0.02590   0.00031
+    33n     -0.02844  -0.00629  -0.02236   0.00021
+    34n     -0.03049  -0.00661  -0.02418   0.00030
+    35n     -0.03236  -0.00724  -0.02537   0.00026
+    38c      0.01306   0.00183   0.01124  -0.00001
+    41c      0.01170   0.00174   0.00998  -0.00002
+    43c      0.01028   0.00157   0.00881  -0.00010
+    44c      0.01028   0.00147   0.00889  -0.00009
+    46c      0.01514   0.00200   0.01317  -0.00003
+    49c      0.01190   0.00170   0.01022  -0.00002
+ 
+ 
+ MULLIKEN BRUTTO POPULATIONS FOR SELECTED MOS:
+
+   216a     a  energy/a.u.:     -0.2899181
+ atom      total       s         p         d
+    32n      0.06798  -0.00003   0.06800   0.00001
+    33n      0.05922   0.00003   0.05917   0.00001
+    34n      0.05798  -0.00001   0.05797   0.00001
+    35n      0.06772   0.00002   0.06769   0.00001
+    52c      0.15131  -0.00024   0.15154   0.00001
+    54c      0.15197  -0.00013   0.15209   0.00001
+    56c      0.14407  -0.00040   0.14447   0.00001
+    58c      0.14961  -0.00034   0.14994   0.00001
+ 
+   217a     a  energy/a.u.:     -0.2853593
+ atom      total       s         p         d
+    15s      0.01417  -0.00007   0.01423   0.00001
+    19s      0.02356  -0.00010   0.02366  -0.00000
+    36c      0.08936  -0.00011   0.08938   0.00009
+    37c      0.02300   0.00000   0.02232   0.00068
+    38c      0.02189   0.00000   0.02119   0.00070
+    39c      0.09023   0.00001   0.09014   0.00008
+    40c      0.09144  -0.00006   0.09142   0.00009
+    41c      0.02423  -0.00006   0.02361   0.00068
+    42c      0.02148   0.00002   0.02069   0.00077
+    43c      0.09311  -0.00003   0.09305   0.00009
+    44c      0.09234  -0.00016   0.09242   0.00008
+    45c      0.02350   0.00005   0.02274   0.00072
+    46c      0.02428  -0.00040   0.02390   0.00078
+    47c      0.09292   0.00001   0.09280   0.00010
+    48c      0.09064  -0.00005   0.09062   0.00008
+    49c      0.02187   0.00000   0.02117   0.00069
+    50c      0.02265   0.00000   0.02196   0.00069
+    51c      0.09043  -0.00003   0.09036   0.00009
+ 
+   218a     a  energy/a.u.:     -0.1686306
+ atom      total       s         p         d
+    32n      0.01169   0.00000   0.01116   0.00054
+    33n      0.04318   0.00003   0.04306   0.00009
+    34n      0.01117   0.00001   0.01070   0.00045
+    35n      0.04619   0.00005   0.04601   0.00012
+    36c      0.07880  -0.00008   0.07842   0.00046
+    37c      0.02881   0.00001   0.02753   0.00128
+    38c      0.05849   0.00000   0.05814   0.00035
+    39c      0.02571   0.00003   0.02391   0.00177
+    41c      0.03158  -0.00005   0.03162   0.00002
+    43c      0.04910   0.00002   0.04801   0.00108
+    44c      0.07038   0.00000   0.06988   0.00049
+    45c      0.03267   0.00004   0.03143   0.00120
+    46c      0.06034  -0.00040   0.06031   0.00043
+    47c      0.02268   0.00010   0.02083   0.00176
+    49c      0.03085   0.00000   0.03084   0.00001
+    51c      0.05426  -0.00001   0.05316   0.00111
+    52c      0.01710  -0.00002   0.01524   0.00188
+    54c      0.12463  -0.00011   0.12449   0.00025
+    56c      0.01641   0.00008   0.01458   0.00174
+    58c      0.12379  -0.00024   0.12381   0.00021
+ 
+   216a     b  energy/a.u.:     -0.2846637
+ atom      total       s         p         d
+    15s      0.01252  -0.00007   0.01257   0.00001
+    19s      0.02236  -0.00010   0.02246  -0.00000
+    36c      0.09028  -0.00010   0.09030   0.00008
+    37c      0.02170   0.00000   0.02100   0.00070
+    38c      0.02367   0.00000   0.02298   0.00069
+    39c      0.09049   0.00001   0.09039   0.00009
+    40c      0.09208  -0.00007   0.09204   0.00010
+    41c      0.02517  -0.00006   0.02454   0.00068
+    42c      0.02076   0.00001   0.01998   0.00077
+    43c      0.09210  -0.00003   0.09205   0.00008
+    44c      0.09162  -0.00015   0.09169   0.00008
+    45c      0.02261   0.00005   0.02183   0.00072
+    46c      0.02543  -0.00040   0.02505   0.00078
+    47c      0.09330   0.00001   0.09318   0.00011
+    48c      0.09125  -0.00005   0.09121   0.00009
+    49c      0.02360   0.00000   0.02292   0.00069
+    50c      0.02147   0.00000   0.02076   0.00071
+    51c      0.09117  -0.00003   0.09112   0.00008
+ 
+   217a     b  energy/a.u.:     -0.1872313
+ atom      total       s         p         d         f
+    26c      0.02627   0.00002   0.02623   0.00002
+    31fe f   0.42119   0.00009  -0.00004   0.42114   0.00000
+    36c      0.05846  -0.00004   0.05844   0.00006
+    38c      0.03539   0.00002   0.03536   0.00000
+    41c      0.03520  -0.00002   0.03522   0.00001
+    43c      0.05323  -0.00000   0.05318   0.00005
+    44c      0.05217  -0.00005   0.05215   0.00006
+    46c      0.03755  -0.00053   0.03808   0.00000
+    49c      0.03532   0.00000   0.03531   0.00000
+    51c      0.05880   0.00008   0.05866   0.00006
+    54c      0.04657   0.00006   0.04650   0.00001
+    58c      0.04972   0.00013   0.04959   0.00000
+ 
+ 
+ ==============================================================================
+ 
+HOMO-LUMO Separation
+ HOMO         :   -0.28466366 H =     -7.74610 eV
+ LUMO         :   -0.18723131 H =     -5.09483 eV
+ HOMO-LUMO gap:    0.09743235 H =     +2.65127 eV
+ 
+ ==============================================================================
+
+
+    ------------------------------------------------------------------------
+         total  cpu-time :  7 hours 50 minutes and  4 seconds
+         total wall-time : 35 minutes and 31 seconds
+    ------------------------------------------------------------------------
+
+   ****  ridft : all done  ****
+
+
+    2024-02-14 21:57:53.452 
+

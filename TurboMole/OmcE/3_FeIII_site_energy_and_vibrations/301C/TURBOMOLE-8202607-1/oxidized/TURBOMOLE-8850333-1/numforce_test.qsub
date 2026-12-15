@@ -1,0 +1,154 @@
+#!/bin/bash -l
+
+# Run the shared memory Turbomole 7.7.1 
+# using the $TMPDIR to maximize efficiency.
+# The turbomole modules automatically set many parameters. 
+
+# Output directly from this script is in $JOB_ID-qsub.out,
+# Output from Turbomole is in
+# $JOB_ID/
+
+# The job is executed in a scratch directory, only the important
+# files are copied back. Besides avoiding network/backup/mirroring/indexing
+# problems relating to scratch files, there is a smaller memory
+# footprint in the directory containing the job submission and output.
+
+# Many user specific qsub options such as -M user_email have been
+# removed, see link for their description to add them back
+# https://www.bu.edu/tech/support/research/system-usage/running-jobs/submitting-jobs/
+
+# Being paranoid, the time limit is at 8 hours, feel free to adjust.
+
+# Turbomole jobs should be run on CPUs with the AVX instruction
+# set, due to linked libraries.
+# At present, all job nodes have this capability.
+
+# Script collated by:
+# Luke Nambi Mohanam
+
+#$ -N Hessian
+#$ -pe omp 28
+#$ -l h_rt=144:00:00
+#  #$ -l mem_per_core=16G
+#$ -cwd
+#  #$ -j y
+#$ -o $JOB_ID-qsub.out
+#$ -e $JOB_ID-qsub.err
+#$ -q !qonos
+# get code to exit if error encountered
+# set -e
+
+
+# set INDEX_JOB variable for naming
+if [ "$SGE_TASK_ID" == "undefined" ] ; then
+  INDEX_JOB=1
+else
+  INDEX_JOB=$SGE_TASK_ID
+fi
+
+
+# Identify submission directory, matching -cwd option.
+#  this is the simplest way to ensure files are copied from and back from
+#   the correct path. And locks the standard output file path.
+SUBMIT_DIR=$PWD
+
+# create output directory, store submission script inside
+OUTPUT_DIR=$PWD/TURBOMOLE-$JOB_ID-$INDEX_JOB
+mkdir $OUTPUT_DIR
+cat $0 > $OUTPUT_DIR/$JOB_ID.$INDEX_JOB.qsub
+
+# Function to always call upon script termination
+
+function end_job_steps {
+
+#Copy back ALL output files
+     cp -r $TMPDIR/* $OUTPUT_DIR/.
+     wait
+}
+
+trap end_job_steps EXIT
+
+# check scratch directory
+TMP_FREE_SPACE=$(df $TMPDIR | awk '{print $4}' | tail -n 1) #free space on $TMPDIR in KB
+if (( $TMP_FREE_SPACE < 150000000 )); then # make sure there is 150GB of space
+  echo "not enough space on TMPDIR"
+  exit 1
+fi
+echo "qsub output for Turbomole 7.7.1"
+echo ""
+echo "SPACE ON TMPDIR:"
+echo $TMP_FREE_SPACE
+
+# cp is used instead of rsync to avoid extra scanning --
+# failed copying can not be restarted!
+
+#populate scratch directory
+## with only submit directory, subdirectories left out!
+cp $SUBMIT_DIR/* $TMPDIR/.
+wait
+echo "Temp directory created!"
+cd $TMPDIR
+rm $JOB_ID-qsub.out
+rm $JOB_ID-qsub.err
+
+#load turbomole, needed before test can be accessed
+module use ${MODULE_PATH}
+module load turbomole/7.7.1
+echo "system name detected:"
+sysname
+
+echo "tmp dir contents at start:"
+ls -al
+
+
+# special environment options will be placed here
+
+echo "Turbomole shared mem qsub call with environment variables:" 
+echo "Job ID:             $JOB_ID" 
+echo "'SGE_TASK_ID':      $INDEX_JOB"
+echo "NSLOTS:             $NSLOTS" 
+echo "Job Name:           $JOB_NAME"
+echo "Host Name:          $HOSTNAME" 
+echo "Submit Dir:         $SUBMIT_DIR"
+echo "Output Dir:         $OUTPUT_DIR" 
+echo "Tmp Dir:            $TMPDIR"
+
+#turbomole commands here
+
+#ridft > ridft.out 2>&1
+#jobex -gcart 5 -c 2000 > jobex.out 2>&1
+sed -i 's/urpa/polly/g' control
+sed -i '/$soes/,+5d' control
+NumForce -ri -central -c > NumForce.out 2>&1
+# error checking
+if [ "$?" -ne "0" ]; then
+  echo "jobex exited with error code, stop" > ./job.problem
+  mkdir $OUTPUT_DIR/problem
+  cp * $OUTPUT_DIR/problem/.
+  exit 1
+fi
+
+egrad > egrad.out 2>&1
+# error checking
+if [ "$?" -ne "0" ]; then
+  echo "jobex exited with error code, stop" > ./job.problem
+  mkdir $OUTPUT_DIR/problem
+  cp * $OUTPUT_DIR/problem/.
+  exit 1
+fi
+
+intense > intense.out 2>&1
+# error checking
+if [ "$?" -ne "0" ]; then
+  echo "jobex exited with error code, stop" > ./job.problem
+  mkdir $OUTPUT_DIR/problem
+  cp * $OUTPUT_DIR/problem/.
+  exit 1
+fi
+
+echo "" >> summary.txt
+echo "Job Done" >> summary.txt
+wait
+echo ""
+echo "tmp dir contents at end:"
+ls -al

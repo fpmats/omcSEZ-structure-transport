@@ -1,0 +1,1272 @@
+
+   OpenMP run-time library returned nthreads = 16
+
+ ridft (scc-sa1) : TURBOMOLE rev. V7-7-1 compiled 3 Feb 2023 at 10:13:59
+ Copyright (C) 2023 TURBOMOLE GmbH, Karlsruhe
+
+
+    2024-06-22 12:11:37.534 
+
+
+
+                                  r i d f t
+
+                        DFT program with RI approximation 
+                                for coulomb part 
+
+
+
+
+                                                 
+                                 References:     
+                                                 
+          TURBOMOLE:                             
+              R. Ahlrichs, M. Baer, M. Haeser, H. Horn, and
+              C. Koelmel
+              Electronic structure calculations on workstation
+              computers: the program system TURBOMOLE
+              Chem. Phys. Lett. 162: 165 (1989)
+          Density Functional:                              
+              O. Treutler and R. Ahlrichs                      
+              Efficient Molecular Numerical Integration Schemes
+              J. Chem. Phys. 102: 346 (1995)                   
+          Parallel Version:                                
+              Performance of parallel TURBOMOLE for Density    
+              Functional Calculations                          
+              M. v. Arnim and R. Ahlrichs                      
+              J. Comp. Chem. 19: 1746 (1998)                   
+          RI-J Method:                                     
+              Auxiliary Basis Sets to approximate Coulomb      
+              Potentials                                       
+              Chem. Phys. Lett. 240: 283 (1995)                
+              K. Eichkorn, O. Treutler, H. Oehm, M. Haeser     
+              and R. Ahlrichs                                  
+              Chem. Phys. Lett. 242: 652 (1995)                
+                                                           
+              Auxiliary Basis Sets for Main Row Atoms and their
+              Use to approximate Coulomb Potentials            
+              K. Eichkorn, F. Weigend, O. Treutler and         
+              R. Ahlrichs                                      
+              Theo. Chem. Acc. 97: 119 (1997)                   
+                                                           
+              Accurate Coulomb-fitting basis sets for H to Rn 
+              F. Weigend                                        
+              Phys. Chem. Chem. Phys. 8: 1057 (2006)            
+                                                           
+          Multipole accelerated RI-J (MARI-J):             
+              Fast evaluation of the Coulomb potential for     
+              electron densities using multipole accelerated   
+              resolution of identity approximation             
+              M. Sierka, A. Hogekamp and R. Ahlrichs           
+              J. Chem. Phys. 118: 9136 (2003)                  
+          RI-JK Method:                                     
+              A fully direct RI-HF algorithm: Implementation,
+              optimised auxiliary basis sets, demonstration of
+              accuracy and efficiency                         
+              F. Weigend                                      
+              Phys. Chem. Chem. Phys. 4: 4285 (2002)           
+          Two-component HF and DFT with spin-orbit coupling:  
+              Self-consistent treatment of spin-orbit         
+              interactions with efficient Hartree-Fock and    
+              density functional methods                      
+              M. K. Armbruster, F. Weigend, C. van Wüllen and 
+              W. Klopper                                      
+              Phys. Chem. Chem. Phys. 10: 1748 (2008)         
+          Two-component difference density and DIIS algorithm 
+              Efficient two-component self-consistent field   
+              procedures and gradients: implementation in     
+              TURBOMOLE and application to Au20-              
+              A. Baldes, F. Weigend                           
+              Mol. Phys. 111: 2617 (2013)                     
+          Relativistic all-electron 2c calculations           
+              An efficient implementation of two-component    
+              relativistic exact-decoupling methods for large 
+              molecules                                       
+              D. Peng, N. Middendorf, F. Weigend, M. Reiher   
+              J. Chem. Phys. 138: 184105 (2013)               
+          Finite nucleus model and SNSO approximation         
+              Efficient implementation of one- and two-       
+              component analytical energy gradients in exact  
+              two-component theory                            
+              Y. J. Franzke, N. Middendorf, F. Weigend        
+              J. Chem. Phys. 148: 104110 (2018)               
+          Grids for all-electron relativistic methods         
+              Error-consistent segmented contracted all-      
+              electron relativistic basis sets of double-     
+              and triple-zeta quality for NMR shielding       
+              constants                                       
+              Y. J. Franzke, R. Tress, T. M. Pazdera,         
+              F. Weigend                                      
+              Phys. Chem. Chem. Phys. 21: 166658 (2019)       
+          Seminumerical exchange algorithms                   
+              Seminumerical calculation of the Hartree-Fock   
+              exchange matirx: Application to two-component   
+              procedures and efficient evaluation of local    
+              hybrid functionsl                               
+               P. Plessow, F. Weigend,                        
+              J. Comput. Chem. 33: 810 (2012)                 
+          Improved seminumerical algorithms                   
+              C. Holzer,                                      
+              J. Chem. Phys. 153 (2020), 184115               
+                                         
+
+
+
+
+
+          OpenMP Shared-Memory Parallelization: 16 CPUs.
+
+            By: Christof Holzer and Yannick J. Franzke
+
+
+              +--------------------------------------------------+
+              |      general information about current run       |
+              +--------------------------------------------------+
+
+ 
+
+ DENSITY CONVERGENCE CHECK SWITCHED ON !
+ SCF CONVERGENCE IF RMS(delta[D]) <     0.1000000000E-06
+
+ PBE0 hybrid functional
+ exchange:    3/4 (LDA+PBE) + 1/4 HF
+ correlation: LDA (PW) + PBE
+ A Hybrid-DFT calculation using the RI-J approximation will be carried out.
+ Allocatable memory for RI due to $ricore (MB):                  8000
+
+   *************************************************************************
+   ironII                                                                   
+   *************************************************************************
+
+
+
+
+              +--------------------------------------------------+
+              | Atomic coordinate, charge and isotop information |
+              +--------------------------------------------------+
+
+                    atomic coordinates            atom    charge  isotop
+        302.06738820  294.54810206  195.03259794    h      1.000     0
+        302.10110000  292.81500000  196.18380000    c      6.000     0
+        304.04271655  292.07382541  196.15285914    h      1.000     0
+        301.23940000  293.32710000  198.91070000    c      6.000     0
+        299.26812136  294.00519567  198.93106130    h      1.000     0
+        301.25608065  291.56243378  200.00862816    h      1.000     0
+        302.91733404  297.72321197  199.60989127    n      7.000     0
+        301.77511859  298.56253152  198.32472139    h      1.000     0
+        302.89978474  295.19495876  200.23278018    c      6.000     0
+        304.68976662  298.91357544  200.98825920    c      6.000     0
+        305.10595618  300.91912452  200.85505537    h      1.000     0
+        305.84286281  297.28169401  202.48057658    n      7.000     0
+        304.75240706  294.96083016  202.04011169    c      6.000     0
+        305.36022194  293.27641243  203.04300624    h      1.000     0
+        300.85686597  291.42681174  195.26542203    h      1.000     0
+        318.93199476  288.36683166  203.43529413    h      1.000     0
+        317.79900000  289.85000000  204.34930000    c      6.000     0
+        316.70785271  290.83515158  202.87464788    h      1.000     0
+        316.04910000  288.73310000  206.38830000    c      6.000     0
+        317.19963687  287.87304523  207.89584224    h      1.000     0
+        314.93826468  290.24187432  207.30478772    h      1.000     0
+        313.89959886  286.21753043  205.54391346    s     16.000     0
+        319.09488646  291.23072180  205.21543286    h      1.000     0
+        323.12488774  296.18789940  200.37521756    h      1.000     0
+        322.16810000  297.97010000  199.88580000    c      6.000     0
+        323.49797342  299.10922744  198.76412708    h      1.000     0
+        319.75680000  297.45610000  198.42310000    c      6.000     0
+        320.14797025  296.49572799  196.61954521    h      1.000     0
+        318.42729809  296.29751678  199.52998211    h      1.000     0
+        318.36291773  300.57333477  197.87851089    s     16.000     0
+        321.78683370  298.99595567  201.64446432    h      1.000     0
+        320.18285119  299.75514272  204.67578007    h      1.000     0
+        320.59390000  299.73890000  206.70960000    c      6.000     0
+        320.80939429  301.72176373  207.30585556    h      1.000     0
+        318.50390000  298.39720000  208.14960000    c      6.000     0
+        318.61706590  296.35935858  207.73924349    h      1.000     0
+        318.86951363  298.54313009  210.20083087    h      1.000     0
+        314.69504214  301.29107127  208.46143433    n      7.000     0
+        315.51405799  302.70082915  209.46296707    h      1.000     0
+        315.87124472  299.11808657  207.64198947    c      6.000     0
+        312.26373062  301.22559087  207.73147570    c      6.000     0
+        310.87727196  302.69717643  208.09921303    h      1.000     0
+        311.84624715  299.10691062  206.48495973    n      7.000     0
+        314.05110597  297.77232900  206.41090457    c      6.000     0
+        314.19656325  295.94583984  205.48581597    h      1.000     0
+        322.41690234  298.79265880  207.01495960    h      1.000     0
+        308.88140000  298.15340000  204.64600000    fe    26.000     0
+        306.73204213  298.58067779  207.65722481    n      7.000     0
+        309.36920490  294.48480527  205.44982347    n      7.000     0
+        311.04012235  297.69567772  201.56672699    n      7.000     0
+        308.43064221  301.78649103  203.80517700    n      7.000     0
+        305.33474255  300.65175442  208.30619397    c      6.000     0
+        303.99549860  300.21508201  210.65024475    c      6.000     0
+        304.67379388  297.84305827  211.44175761    c      6.000     0
+        306.36176915  296.84338973  209.53074620    c      6.000     0
+        308.70094929  293.29162717  207.63778037    c      6.000     0
+        309.38597606  290.63928501  207.55042613    c      6.000     0
+        310.38689241  290.22919866  205.18584226    c      6.000     0
+        310.40063704  292.66323082  203.94069488    c      6.000     0
+        311.83678275  295.46967180  200.54773953    c      6.000     0
+        313.41194766  295.88659050  198.35733410    c      6.000     0
+        313.64487282  298.46178369  198.12566420    c      6.000     0
+        312.07827543  299.55320167  200.11358221    c      6.000     0
+        309.77699548  303.11568770  202.04729074    c      6.000     0
+        309.01234190  305.74599691  202.05395499    c      6.000     0
+        307.14501804  305.96410610  203.84205601    c      6.000     0
+        306.85193240  303.47994246  204.94777482    c      6.000     0
+        305.31938585  302.93215176  207.00677938    c      6.000     0
+        304.13131777  304.44498852  207.74532496    h      1.000     0
+        307.35006738  294.41388837  209.58837558    c      6.000     0
+        306.90525683  293.24979760  211.22913206    h      1.000     0
+        311.44613117  293.10083308  201.58137184    c      6.000     0
+        312.18375075  291.48770439  200.54100526    h      1.000     0
+        311.54623785  302.10839107  200.38901783    c      6.000     0
+        312.49793336  303.43004556  199.12883435    h      1.000     0
+        303.86835306  296.45242366  213.75232451    c      6.000     0
+        302.63337256  297.61403516  214.94802819    h      1.000     0
+        305.50327979  295.88240868  214.90782150    h      1.000     0
+        302.82177115  294.71804631  213.27064214    h      1.000     0
+        302.27481492  302.07080770  211.88335506    c      6.000     0
+        301.44981830  301.30060264  213.62411073    h      1.000     0
+        303.27576266  303.82502802  212.39057422    h      1.000     0
+        300.70158608  302.60213561  210.62795214    h      1.000     0
+        309.00485916  288.78225061  209.63261369    c      6.000     0
+        307.04859110  288.06475768  209.67113028    h      1.000     0
+        309.38779882  289.62994240  211.49189425    h      1.000     0
+        310.28061756  287.16111880  209.39009623    h      1.000     0
+        311.25635396  287.83298319  203.95202938    c      6.000     0
+        311.92354443  288.27983031  202.03658389    h      1.000     0
+        309.14545148  285.87965274  203.69711660    c      6.000     0
+        307.58090183  286.67121642  202.57860600    h      1.000     0
+        308.40075343  285.31916654  205.55369818    h      1.000     0
+        309.83438222  284.16936677  202.73481992    h      1.000     0
+        314.51511600  293.77046623  196.85076048    c      6.000     0
+        313.01778045  292.63323171  195.95581239    h      1.000     0
+        315.62164047  292.48091116  198.05294886    h      1.000     0
+        315.76989933  294.43847209  195.35241591    h      1.000     0
+        315.27914777  299.97895425  196.38749686    c      6.000     0
+        314.52099048  301.91677347  196.33463162    h      1.000     0
+        315.51131223  299.09235510  193.65691254    c      6.000     0
+        313.64070895  298.64907929  192.85900885    h      1.000     0
+        316.71050629  297.41123391  193.45920259    h      1.000     0
+        316.38361831  300.59021385  192.51381353    h      1.000     0
+        310.09500368  307.73127257  200.37703842    c      6.000     0
+        312.15197484  307.91283593  200.64178842    h      1.000     0
+        309.25048720  309.58898358  200.75152546    h      1.000     0
+        309.77529184  307.29194874  198.36699463    h      1.000     0
+        305.68819555  308.24558215  204.61808319    c      6.000     0
+        306.18972508  309.89720883  203.46682257    h      1.000     0
+        303.63759761  307.94533896  204.42314982    h      1.000     0
+        306.04451703  308.74122950  206.60909616    h      1.000     0
+ 
+       center of nuclear mass  :  310.44590340  297.12672115  203.82194755
+       center of nuclear charge:  310.49725619  297.09603434  203.79324605
+
+              +--------------------------------------------------+
+              |               basis set information              |
+              +--------------------------------------------------+
+
+              we will work with the 1s 3p 5d 7f 9g ... basis set
+              ...i.e. with spherical basis functions...
+
+   type   atoms  prim   cont   basis
+   ---------------------------------------------------------------------------
+    h       56      7      5   def2-SVP   [2s1p|4s1p]
+    c       44     24     14   def2-SVP   [3s2p1d|7s4p1d]
+    n        8     24     14   def2-SVP   [3s2p1d|7s4p1d]
+    s        2     36     18   def2-SVP   [4s3p1d|10s7p1d]
+    fe       1     73     31   def2-SVP   [5s3p2d1f|14s9p5d1f]
+   ---------------------------------------------------------------------------
+   total:  111   1785   1075
+   ---------------------------------------------------------------------------
+
+   total number of primitive shells          :   76
+   total number of contracted shells         :  507
+   total number of cartesian basis functions : 1134
+   total number of SCF-basis functions       : 1075
+
+
+ integral neglect threshold       :  0.29E-11
+ integral storage threshold THIZE :  0.10E-04
+ integral storage threshold THIME :         5
+
+ RI-J AUXILIARY BASIS SET information:
+
+              we will work with the 1s 3p 5d 7f 9g ... basis set
+              ...i.e. with spherical basis functions...
+
+   type   atoms  prim   cont   basis
+   ---------------------------------------------------------------------------
+    h       56     16     11   def2-SVP   [3s1p1d|5s2p1d]
+    c       44     70     49   def2-SVP   [6s4p3d1f1g|12s5p4d2f1g]
+    n        8     70     49   def2-SVP   [6s4p3d1f1g|12s5p4d2f1g]
+    s        2     77     51   def2-SVP   [8s4p3d1f1g|14s5p5d2f1g]
+    fe       1    107     89   def2-SVP   [8s5p5d2f3g|19s5p5d3f3g]
+   ---------------------------------------------------------------------------
+   total:  111   4797   3355
+   ---------------------------------------------------------------------------
+
+   total number of primitive shells          :  118
+   total number of contracted shells         : 1117
+   total number of cartesian basis functions : 4088
+   total number of SCF-basis functions       : 3355
+
+
+ symmetry group of the molecule :   c1 
+
+ the group has the following generators :
+   c1(z)
+
+    1 symmetry operations found
+
+ there are 1 real representations :   a   
+
+ maximum number of shells which are related by symmetry :  1
+
+  
+           ------------------
+           density functional
+           ------------------
+ PBE0 hybrid functional
+ exchange:    3/4 (LDA+PBE) + 1/4 HF
+ correlation: LDA (PW) + PBE
+ spherical integration : Lebedev's spherical grid
+ spherical gridsize    :                     4
+    i.e. gridpoints    :                   434
+  maximum batchsize    :                   100
+ value for diffuse not defined
+ radial integration    : Chebyshev 2nd kind (scaling 3)
+ radial gridsize       :                     6
+ integration cells     :                   111
+ partition function    : becke
+ partition sharpness   :                     3
+  
+ 
+ Derivatives of quadrature weights will be included
+ 
+
+ biggest AO integral is expected to be    16.005642089
+
+          ------------------------
+          nuclear repulsion energy  :   9964.08898845    
+          ------------------------
+
+  _________________________________
+ |                                 |
+ |         DFTD3 V3.1 Rev 0        |
+ | S.Grimme, University Bonn       |
+ |            June  2014           |
+ |   see standalone version        |
+ |       dftd3 -h for options      |
+ |_________________________________|
+ 
+ Please cite DFT-D3 work done with this code as:
+ S. Grimme, J. Antony, S. Ehrlich and H. Krieg,
+ J. Chem. Phys, 132 (2010), 154104.
+ If used with BJ-damping cite also
+ S. Grimme, S. Ehrlich and L. Goerigk,
+ J. Comput. Chem. 32 (2011), 1456-1465
+ For DFT-D2 the reference is
+ S. Grimme, J. Comput. Chem., 27 (2006), 1787-1799
+ 
+C6 coefficients used:
+                     2  C6 for element                      1
+Z=  1 CN= 0.912     C6(AA)=    3.03
+Z=  1 CN= 0.000     C6(AA)=    7.59
+                     5  C6 for element                      6
+Z=  6 CN= 0.000     C6(AA)=   49.11
+Z=  6 CN= 0.987     C6(AA)=   43.25
+Z=  6 CN= 1.998     C6(AA)=   29.36
+Z=  6 CN= 2.999     C6(AA)=   25.78
+Z=  6 CN= 3.984     C6(AA)=   18.21
+                     4  C6 for element                      7
+Z=  7 CN= 0.000     C6(AA)=   25.27
+Z=  7 CN= 0.994     C6(AA)=   22.12
+Z=  7 CN= 2.014     C6(AA)=   19.68
+Z=  7 CN= 2.990     C6(AA)=   15.58
+                     3  C6 for element                     16
+Z= 16 CN= 0.000     C6(AA)=  134.01
+Z= 16 CN= 0.995     C6(AA)=  131.00
+Z= 16 CN= 1.990     C6(AA)=  125.81
+                     3  C6 for element                     26
+Z= 26 CN= 0.000     C6(AA)=  491.33
+Z= 26 CN= 1.648     C6(AA)=  204.99
+Z= 26 CN= 9.138     C6(AA)=  109.50
+
+#           XYZ [au]              R0(AA) [Ang.]  CN          C6(AA)     C8(AA)   C10(AA) [au]
+  1 302.06739 294.54810 195.03260   h   1.091  0.996         3.1        37.4       553.5
+  2 302.10110 292.81500 196.18380   c   1.455  4.013        18.3       529.7     18766.0
+  3 304.04272 292.07383 196.15286   h   1.091  0.997         3.1        37.4       553.5
+  4 301.23940 293.32710 198.91070   c   1.455  4.030        18.3       529.3     18752.3
+  5 299.26812 294.00520 198.93106   h   1.091  1.001         3.1        37.4       553.2
+  6 301.25608 291.56243 200.00863   h   1.091  1.002         3.1        37.3       553.1
+  7 302.91733 297.72321 199.60989   n   1.311  3.293        15.6       343.9      9294.3
+  8 301.77512 298.56253 198.32472   h   1.091  1.009         3.1        37.3       552.5
+  9 302.89978 295.19496 200.23278   c   1.455  3.325        24.0       695.0     24624.8
+ 10 304.68977 298.91358 200.98826   c   1.455  3.451        22.4       647.1     22925.1
+ 11 305.10596 300.91912 200.85506   h   1.091  1.004         3.1        37.3       552.9
+ 12 305.84286 297.28169 202.48058   n   1.311  3.162        15.6       344.2      9302.7
+ 13 304.75241 294.96083 202.04011   c   1.455  3.434        22.6       654.2     23178.1
+ 14 305.36022 293.27641 203.04301   h   1.091  1.003         3.1        37.3       553.0
+ 15 300.85687 291.42681 195.26542   h   1.091  0.996         3.1        37.4       553.6
+ 16 318.93199 288.36683 203.43529   h   1.091  0.997         3.1        37.4       553.5
+ 17 317.79900 289.85000 204.34930   c   1.455  4.027        18.3       529.4     18754.6
+ 18 316.70785 290.83515 202.87465   h   1.091  0.997         3.1        37.4       553.5
+ 19 316.04910 288.73310 206.38830   c   1.455  3.991        18.3       530.3     18786.8
+ 20 317.19964 287.87305 207.89584   h   1.091  1.021         3.1        37.3       551.6
+ 21 314.93826 290.24187 207.30479   h   1.091  1.014         3.1        37.3       552.1
+ 22 313.89960 286.21753 205.54391   s   1.655  2.295       125.8      6164.0    369930.5
+ 23 319.09489 291.23072 205.21543   h   1.091  0.996         3.1        37.4       553.5
+ 24 323.12489 296.18790 200.37522   h   1.091  0.996         3.1        37.4       553.5
+ 25 322.16810 297.97010 199.88580   c   1.455  4.119        18.3       527.9     18703.9
+ 26 323.49797 299.10923 198.76413   h   1.091  0.999         3.1        37.4       553.3
+ 27 319.75680 297.45610 198.42310   c   1.455  3.993        18.3       530.2     18785.0
+ 28 320.14797 296.49573 196.61955   h   1.091  1.009         3.1        37.3       552.5
+ 29 318.42730 296.29752 199.52998   h   1.091  1.012         3.1        37.3       552.3
+ 30 318.36292 300.57333 197.87851   s   1.655  2.369       125.8      6163.9    369919.3
+ 31 321.78683 298.99596 201.64446   h   1.091  1.000         3.1        37.4       553.2
+ 32 320.18285 299.75514 204.67578   h   1.091  0.998         3.1        37.4       553.4
+ 33 320.59390 299.73890 206.70960   c   1.455  4.010        18.3       529.8     18768.8
+ 34 320.80939 301.72176 207.30586   h   1.091  0.996         3.1        37.4       553.6
+ 35 318.50390 298.39720 208.14960   c   1.455  4.042        18.3       529.0     18743.8
+ 36 318.61707 296.35936 207.73924   h   1.091  1.005         3.1        37.3       552.9
+ 37 318.86951 298.54313 210.20083   h   1.091  1.002         3.1        37.4       553.1
+ 38 314.69504 301.29107 208.46143   n   1.311  3.293        15.6       343.9      9294.3
+ 39 315.51406 302.70083 209.46297   h   1.091  1.009         3.1        37.3       552.6
+ 40 315.87124 299.11809 207.64199   c   1.455  3.352        23.7       686.2     24310.1
+ 41 312.26373 301.22559 207.73148   c   1.455  3.461        22.2       642.9     22776.4
+ 42 310.87727 302.69718 208.09921   h   1.091  1.003         3.1        37.3       553.0
+ 43 311.84625 299.10691 206.48496   n   1.311  3.253        15.6       344.0      9296.0
+ 44 314.05111 297.77233 206.41090   c   1.455  3.464        22.2       641.7     22733.3
+ 45 314.19656 295.94584 205.48582   h   1.091  1.004         3.1        37.3       552.9
+ 46 322.41690 298.79266 207.01496   h   1.091  0.997         3.1        37.4       553.5
+ 47 308.88140 298.15340 204.64600   fe  1.721  6.147       109.5     10243.9   1173921.8
+ 48 306.73204 298.58068 207.65722   n   1.311  3.202        15.6       344.1      9299.1
+ 49 309.36920 294.48481 205.44982   n   1.311  3.189        15.6       344.1      9300.1
+ 50 311.04012 297.69568 201.56673   n   1.311  3.191        15.6       344.1      9300.0
+ 51 308.43064 301.78649 203.80518   n   1.311  3.208        15.6       344.1      9298.7
+ 52 305.33474 300.65175 208.30619   c   1.455  3.466        22.2       640.7     22697.9
+ 53 303.99550 300.21508 210.65024   c   1.455  3.287        24.4       705.8     25004.7
+ 54 304.67379 297.84306 211.44176   c   1.455  3.291        24.4       704.8     24970.2
+ 55 306.36177 296.84339 209.53075   c   1.455  3.463        22.2       641.9     22740.3
+ 56 308.70095 293.29163 207.63778   c   1.455  3.465        22.2       641.0     22710.6
+ 57 309.38598 290.63929 207.55043   c   1.455  3.292        24.4       704.5     24959.3
+ 58 310.38689 290.22920 205.18584   c   1.455  3.383        23.3       675.0     23914.8
+ 59 310.40064 292.66323 203.94069   c   1.455  3.477        22.0       635.9     22529.5
+ 60 311.83678 295.46967 200.54774   c   1.455  3.483        21.9       633.2     22433.0
+ 61 313.41195 295.88659 198.35733   c   1.455  3.291        24.4       704.6     24964.4
+ 62 313.64487 298.46178 198.12566   c   1.455  3.403        23.1       667.2     23639.2
+ 63 312.07828 299.55320 200.11358   c   1.455  3.468        22.1       639.9     22670.0
+ 64 309.77700 303.11569 202.04729   c   1.455  3.459        22.3       643.8     22808.7
+ 65 309.01234 305.74600 202.05395   c   1.455  3.290        24.4       705.1     24980.2
+ 66 307.14502 305.96411 203.84206   c   1.455  3.284        24.4       706.5     25031.1
+ 67 306.85193 303.47994 204.94777   c   1.455  3.462        22.2       642.4     22759.1
+ 68 305.31939 302.93215 207.00678   c   1.455  3.164        25.2       729.0     25827.6
+ 69 304.13132 304.44499 207.74532   h   1.091  1.006         3.1        37.3       552.8
+ 70 307.35007 294.41389 209.58838   c   1.455  3.164        25.2       729.1     25830.3
+ 71 306.90526 293.24980 211.22913   h   1.091  1.006         3.1        37.3       552.8
+ 72 311.44613 293.10083 201.58137   c   1.455  3.176        25.2       727.4     25770.8
+ 73 312.18375 291.48770 200.54101   h   1.091  1.007         3.1        37.3       552.6
+ 74 311.54624 302.10839 200.38902   c   1.455  3.164        25.2       729.0     25828.7
+ 75 312.49793 303.43005 199.12883   h   1.091  1.007         3.1        37.3       552.7
+ 76 303.86835 296.45242 213.75232   c   1.455  4.029        18.3       529.3     18753.0
+ 77 302.63337 297.61404 214.94803   h   1.091  0.998         3.1        37.4       553.4
+ 78 305.50328 295.88241 214.90782   h   1.091  0.997         3.1        37.4       553.5
+ 79 302.82177 294.71805 213.27064   h   1.091  0.997         3.1        37.4       553.5
+ 80 302.27481 302.07081 211.88336   c   1.455  4.029        18.3       529.3     18753.2
+ 81 301.44982 301.30060 213.62411   h   1.091  0.998         3.1        37.4       553.4
+ 82 303.27576 303.82503 212.39057   h   1.091  0.997         3.1        37.4       553.5
+ 83 300.70159 302.60214 210.62795   h   1.091  0.997         3.1        37.4       553.5
+ 84 309.00486 288.78225 209.63261   c   1.455  4.032        18.3       529.2     18750.7
+ 85 307.04859 288.06476 209.67113   h   1.091  0.997         3.1        37.4       553.5
+ 86 309.38780 289.62994 211.49189   h   1.091  0.998         3.1        37.4       553.4
+ 87 310.28062 287.16112 209.39010   h   1.091  1.001         3.1        37.4       553.2
+ 88 311.25635 287.83298 203.95203   c   1.455  4.046        18.3       529.0     18741.0
+ 89 311.92354 288.27983 202.03658   h   1.091  1.021         3.1        37.3       551.6
+ 90 309.14545 285.87965 203.69712   c   1.455  4.128        18.3       527.8     18700.6
+ 91 307.58090 286.67122 202.57861   h   1.091  0.997         3.1        37.4       553.5
+ 92 308.40075 285.31917 205.55370   h   1.091  0.999         3.1        37.4       553.3
+ 93 309.83438 284.16937 202.73482   h   1.091  0.999         3.1        37.4       553.3
+ 94 314.51512 293.77047 196.85076   c   1.455  4.034        18.3       529.2     18749.2
+ 95 313.01778 292.63323 195.95581   h   1.091  0.997         3.1        37.4       553.5
+ 96 315.62164 292.48091 198.05295   h   1.091  0.998         3.1        37.4       553.4
+ 97 315.76990 294.43847 195.35242   h   1.091  1.000         3.1        37.4       553.3
+ 98 315.27915 299.97895 196.38750   c   1.455  4.044        18.3       529.0     18742.6
+ 99 314.52099 301.91677 196.33463   h   1.091  1.031         3.1        37.2       551.0
+100 315.51131 299.09236 193.65691   c   1.455  4.079        18.3       528.4     18721.7
+101 313.64071 298.64908 192.85901   h   1.091  0.997         3.1        37.4       553.5
+102 316.71051 297.41123 193.45920   h   1.091  0.999         3.1        37.4       553.3
+103 316.38362 300.59021 192.51381   h   1.091  0.998         3.1        37.4       553.4
+104 310.09500 307.73127 200.37704   c   1.455  4.029        18.3       529.3     18753.2
+105 312.15197 307.91284 200.64179   h   1.091  0.997         3.1        37.4       553.5
+106 309.25049 309.58898 200.75153   h   1.091  0.998         3.1        37.4       553.4
+107 309.77529 307.29195 198.36699   h   1.091  0.997         3.1        37.4       553.5
+108 305.68820 308.24558 204.61808   c   1.455  4.029        18.3       529.3     18753.6
+109 306.18973 309.89721 203.46682   h   1.091  0.998         3.1        37.4       553.4
+110 303.63760 307.94534 204.42315   h   1.091  0.997         3.1        37.4       553.5
+111 306.04452 308.74123 206.60910   h   1.091  0.997         3.1        37.4       553.5
+
+molecular C6(AA) [au] =    133080.78
+
+           DFT-D V3
+ DF pbe0                                              
+ parameters
+ s6       :    1.0000
+ s8       :    0.9280
+ rs6      :    1.2870
+ rs18     :    1.0000
+ alpha6   :   14.0000
+ alpha8   :   16.0000
+ k1-k3    :   16.0000    1.3333   -4.0000
+ 
+ Edisp /kcal,au:   -66.8499 -0.10653212
+
+ E6    /kcal :   -26.0219
+ E8    /kcal :   -40.8280
+ % E8        : 61.07
+ nuclear repulsion energy                  =    9964.088988446
+  DFT-D3 Energy contribution               =      -0.106532122
+ nuclear repulsion + dispersion correction =    9963.982456324
+
+
+         -----------------
+         -S,T+V- integrals
+         -----------------
+
+ 1e-integrals will be neglected if expon. factor < 0.294706E-12
+ 
+ Difference densities algorithm switched on.
+ The maximal number of linear combinations of
+ difference densities is  20.
+
+ DIIS switched on: error vector is FDS-SDF
+ Max. Iterations for DIIS is     :   4
+ DIIS matrix (see manual) 
+    Scaling factor of diagonals  :  1.200
+    threshold for scaling factor :  0.000
+
+ scf convergence criterion : increment of total energy < .1000000D-06
+                  and increment of one-electron energy < .1000000D-03
+
+ MOs are in ASCII format !
+
+
+    mo occupation :
+   irrep   mo's   occupied
+    a     1075      217
+ 
+ number of basis functions   :  1075
+ number of occupied orbitals :   217
+ 
+
+ reading orbital data $scfmo  from file mos
+ orbital characterization : expanded
+ virtual MOs provided and orthogonalized by Cholesky decomposition
+
+ automatic virtual orbital shift switched on 
+      shift if e(lumo)-e(homo) < 0.10000000E-01
+
+  
+           ------------------------
+               RI-J - INFORMATION
+           ------------------------
+ Contributions to RI integral batches: 
+  neglected integral batches:                 66501
+  direct contribution:                         5186
+  memory contribution:                 57091
+ Memory core needed for (P|Q) and Cholesky     86 MByte
+ Memory core minimum needed except of (P|Q)     4 MByte
+ Total minimum memory core needed (sum)        90 MByte
+  
+ ****************************************
+ Memory allocated for RI-J  7407 MByte
+ ****************************************
+                                            
+
+ DSCF restart information will be dumped onto file mos
+
+
+ Starting SCF iterations
+
+          Overall gridpoints after grid construction =       1025506
+ Ordering of quadrature gridpoints disabled.
+ Caution, gridordering can improve performance!
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+   1  -4189.5650409442    -25681.534941     11527.987444    0.000D+00 0.294D-11
+                            Exc = -315.068969529     Coul =  11943.1870648    
+                            exK = -100.130651661    
+                              N = 434.00006972    
+                            current damping = 1.000
+ 
+          max. resid. norm for Fia-block=  8.893D-01 for orbital      2a         
+          max. resid. fock norm         =  1.651D+00 for orbital    119a         
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+   2  -4188.1678439941    -25427.025056     11274.874755    0.110D-01 0.189D-11
+                            Exc = -313.126711278      Eck =  11588.0014667    
+                              N = 434.00002539    
+                            current damping = 1.000
+ 
+          Norm of current diis error:  10.240    
+          max. resid. norm for Fia-block=  4.549D-01 for orbital      3a         
+          max. resid. fock norm         =  9.761D-01 for orbital   1056a         
+          irrep a   : virtual orbitals shifted by    0.53258
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+   3  -4195.8400999835    -25487.818629     11327.996073    0.597D-02 0.161D-11
+                            Exc = -314.758229476      Eck =  11642.7543021    
+                              N = 434.00001571    
+                            current damping = 0.950
+ 
+          Norm of current diis error:  8.1011    
+          max. resid. norm for Fia-block=  4.151D-01 for orbital    215a         
+          max. resid. fock norm         =  4.539D-01 for orbital    261a         
+          irrep a   : virtual orbitals shifted by    0.65064
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+   4  -4202.0672718678    -25583.971021     11417.921293    0.645D-02 0.156D-11
+                            Exc = -316.649444268      Eck =  11734.5707373    
+                              N = 434.00001481    
+                            current damping = 0.850
+ 
+          Norm of current diis error:  2.9961    
+          max. resid. norm for Fia-block=  2.114D-01 for orbital    215a         
+          max. resid. fock norm         =  2.222D-01 for orbital    215a         
+          irrep a   : virtual orbitals shifted by    0.15872
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+   5  -4201.7760081495    -25683.320722     11517.562258    0.674D-02 0.169D-11
+                            Exc = -318.469881216      Eck =  11836.0321391    
+                              N = 434.00002998    
+                            current damping = 0.900
+ 
+          Norm of current diis error:  4.0173    
+          max. resid. norm for Fia-block=  9.701D-02 for orbital    216a         
+          max. resid. fock norm         =  1.211D-01 for orbital    220a         
+          irrep a   : virtual orbitals shifted by    0.03428
+          mo-orthogonalization: Cholesky decomposition
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+   6  -4203.3761123981    -25648.994839     11481.636270    0.249D-02 0.150D-11
+                            Exc = -318.016101584      Eck =  11799.6523718    
+                              N = 434.00002559    
+                            current damping = 0.950
+ 
+          Norm of current diis error:  1.7620    
+          max. resid. norm for Fia-block=  7.024D-02 for orbital    217a         
+          max. resid. fock norm         =  1.287D-01 for orbital    220a         
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+   7  -4203.7989473659    -25628.621501     11460.840098    0.163D-02 0.132D-11
+                            Exc = -317.710909069      Eck =  11778.5510067    
+                              N = 434.00002002    
+                            current damping = 0.850
+ 
+          Norm of current diis error: 0.38681    
+          max. resid. norm for Fia-block=  4.472D-02 for orbital    217a         
+          max. resid. fock norm         =  5.050D-02 for orbital    200a         
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+   8  -4203.8458195706    -25629.548835     11461.720559    0.936D-03 0.126D-11
+                            Exc = -317.814605427      Eck =  11779.5351641    
+                              N = 434.00002041    
+                            current damping = 0.900
+ 
+          Norm of current diis error: 0.32526    
+          max. resid. norm for Fia-block=  2.579D-02 for orbital    200a         
+          max. resid. fock norm         =  2.990D-02 for orbital    225a         
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+   9  -4203.8658645866    -25626.575879     11458.727558    0.362D-03 0.120D-11
+                            Exc = -317.771486911      Eck =  11776.4990447    
+                              N = 434.00001934    
+                            current damping = 0.950
+ 
+          Norm of current diis error: 0.92505E-01
+          max. resid. norm for Fia-block=  1.237D-02 for orbital    216a         
+          max. resid. fock norm         =  1.662D-02 for orbital    216a         
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  10  -4203.8696522607    -25627.173230     11459.321121    0.211D-03 0.115D-11
+                            Exc = -317.790191588      Eck =  11777.1113129    
+                              N = 434.00001904    
+                            current damping = 1.000
+ 
+          Norm of current diis error: 0.57891E-01
+          max. resid. norm for Fia-block=  6.869D-03 for orbital    217a         
+          max. resid. fock norm         =  9.906D-03 for orbital    216a         
+          mo-orthogonalization: Cholesky decomposition
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  11  -4203.8710411353    -25626.609302     11458.755804    0.112D-03 0.111D-11
+                            Exc = -317.785198634      Eck =  11776.5410031    
+                              N = 434.00001905    
+                            current damping = 1.050
+ 
+          Norm of current diis error: 0.31331E-01
+          max. resid. norm for Fia-block=  4.413D-03 for orbital    217a         
+          max. resid. fock norm         =  7.332D-03 for orbital    215a         
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  12  -4203.8715011215    -25626.876490     11459.022532    0.672D-04 0.107D-11
+                            Exc = -317.791988928      Eck =  11776.8145213    
+                              N = 434.00001912    
+                            current damping = 1.100
+ 
+          Norm of current diis error: 0.20409E-01
+          max. resid. norm for Fia-block=  2.746D-03 for orbital    217a         
+          max. resid. fock norm         =  3.958D-03 for orbital    233a         
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  13  -4203.8717012690    -25626.571403     11458.717245    0.402D-04 0.104D-11
+                            Exc = -317.787580441      Eck =  11776.5048254    
+                              N = 434.00001903    
+                            current damping = 1.150
+ 
+          Norm of current diis error: 0.13411E-01
+          max. resid. norm for Fia-block=  2.323D-03 for orbital    216a         
+          max. resid. fock norm         =  3.304D-03 for orbital    213a         
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  14  -4203.8717754910    -25626.804646     11458.950414    0.268D-04 0.102D-11
+                            Exc = -317.793145924      Eck =  11776.7435601    
+                              N = 434.00001906    
+                            current damping = 1.200
+ 
+          Norm of current diis error: 0.10283E-01
+          max. resid. norm for Fia-block=  1.403D-03 for orbital    213a         
+          max. resid. fock norm         =  1.616D-03 for orbital    213a         
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  15  -4203.8718233024    -25626.713946     11458.859666    0.163D-04 0.989D-12
+                            Exc = -317.791467843      Eck =  11776.6511343    
+                              N = 434.00001904    
+                            current damping = 1.250
+ 
+          Norm of current diis error: 0.53277E-02
+          max. resid. norm for Fia-block=  1.124D-03 for orbital    213a         
+          max. resid. fock norm         =  1.321D-03 for orbital    213a         
+          mo-orthogonalization: Cholesky decomposition
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  16  -4203.8718446526    -25626.735026     11458.880725    0.116D-04 0.963D-12
+                            Exc = -317.791944055      Eck =  11776.6726690    
+                              N = 434.00001902    
+                            current damping = 1.300
+ 
+          Norm of current diis error: 0.42565E-02
+          max. resid. norm for Fia-block=  9.245D-04 for orbital    213a         
+          max. resid. fock norm         =  9.965D-04 for orbital    213a         
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  17  -4203.8718575791    -25626.685686     11458.831372    0.839D-05 0.935D-12
+                            Exc = -317.791331942      Eck =  11776.6227042    
+                              N = 434.00001900    
+                            current damping = 1.350
+ 
+          Norm of current diis error: 0.31088E-02
+          max. resid. norm for Fia-block=  6.767D-04 for orbital    213a         
+          max. resid. fock norm         =  7.907D-04 for orbital    213a         
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  18  -4203.8718642720    -25626.731798     11458.877477    0.606D-05 0.911D-12
+                            Exc = -317.792212458      Eck =  11776.6696894    
+                              N = 434.00001900    
+                            current damping = 1.400
+ 
+          Norm of current diis error: 0.28056E-02
+          max. resid. norm for Fia-block=  7.346D-04 for orbital    213a         
+          max. resid. fock norm         =  7.831D-04 for orbital    213a         
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  19  -4203.8718701424    -25626.696347     11458.842020    0.576D-05 0.876D-12
+                            Exc = -317.791465992      Eck =  11776.6334861    
+                              N = 434.00001899    
+                            current damping = 1.450
+ 
+          Norm of current diis error: 0.20623E-02
+          max. resid. norm for Fia-block=  4.913D-04 for orbital    213a         
+          max. resid. fock norm         =  5.353D-04 for orbital    213a         
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  20  -4203.8718731820    -25626.713081     11458.858752    0.377D-05 0.855D-12
+                            Exc = -317.791870101      Eck =  11776.6506218    
+                              N = 434.00001898    
+                            current damping = 1.500
+ 
+          Norm of current diis error: 0.14971E-02
+          max. resid. norm for Fia-block=  5.065D-04 for orbital    213a         
+          max. resid. fock norm         =  5.275D-04 for orbital    213a         
+          mo-orthogonalization: Cholesky decomposition
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  21  -4203.8718755356    -25626.702853     11458.848521    0.355D-05 0.825D-12
+                            Exc = -317.791749365      Eck =  11776.6402700    
+                              N = 434.00001897    
+                            current damping = 1.550
+ 
+          Norm of current diis error: 0.12245E-02
+          max. resid. norm for Fia-block=  3.724D-04 for orbital    213a         
+          max. resid. fock norm         =  3.925D-04 for orbital    213a         
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  22  -4203.8718769255    -25626.715567     11458.861234    0.261D-05 0.294D-11
+                            Exc = -317.791935016     Coul =  11877.8582188    
+                            exK = -101.205049675    
+                              N = 434.00001897    
+                            current damping = 1.600
+ 
+          Norm of current diis error: 0.10284E-02
+          max. resid. norm for Fia-block=  3.043D-04 for orbital    213a         
+          max. resid. fock norm         =  3.241D-04 for orbital    213a         
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  23  -4203.8718777681    -25626.699788     11458.845454    0.207D-05 0.186D-11
+                            Exc = -317.791638705      Eck =  11776.6370923    
+                              N = 434.00001896    
+                            current damping = 1.650
+ 
+          Norm of current diis error: 0.94158E-03
+          max. resid. norm for Fia-block=  2.471D-04 for orbital    213a         
+          max. resid. fock norm         =  2.660D-04 for orbital    213a         
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  24  -4203.8718783708    -25626.709902     11458.855567    0.165D-05 0.138D-11
+                            Exc = -317.791864359      Eck =  11776.6474318    
+                              N = 434.00001896    
+                            current damping = 1.700
+ 
+          Norm of current diis error: 0.66082E-03
+          max. resid. norm for Fia-block=  2.297D-04 for orbital    213a         
+          max. resid. fock norm         =  2.389D-04 for orbital    213a         
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  25  -4203.8718787984    -25626.705807     11458.851472    0.144D-05 0.113D-11
+                            Exc = -317.791786487      Eck =  11776.6432588    
+                              N = 434.00001896    
+                            current damping = 1.750
+ 
+          Norm of current diis error: 0.52960E-03
+          max. resid. norm for Fia-block=  1.830D-04 for orbital    213a         
+          max. resid. fock norm         =  1.904D-04 for orbital    213a         
+          mo-orthogonalization: Cholesky decomposition
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  26  -4203.8718790726    -25626.709874     11458.855538    0.112D-05 0.101D-11
+                            Exc = -317.791842914      Eck =  11776.6473813    
+                              N = 434.00001896    
+                            current damping = 1.800
+ 
+          Norm of current diis error: 0.43140E-03
+          max. resid. norm for Fia-block=  1.415D-04 for orbital    213a         
+          max. resid. fock norm         =  1.476D-04 for orbital    213a         
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  27  -4203.8718792378    -25626.705192     11458.850856    0.856D-06 0.949D-12
+                            Exc = -317.791773517      Eck =  11776.6426299    
+                              N = 434.00001896    
+                            current damping = 1.850
+ 
+          Norm of current diis error: 0.37502E-03
+          max. resid. norm for Fia-block=  1.263D-04 for orbital    213a         
+          max. resid. fock norm         =  1.344D-04 for orbital    213a         
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  28  -4203.8718793606    -25626.710088     11458.855752    0.764D-06 0.893D-12
+                            Exc = -317.791871897      Eck =  11776.6476242    
+                              N = 434.00001896    
+                            current damping = 1.900
+ 
+          Norm of current diis error: 0.33142E-03
+          max. resid. norm for Fia-block=  8.943D-05 for orbital    213a         
+          max. resid. fock norm         =  9.536D-05 for orbital    213a         
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  29  -4203.8718794348    -25626.706886     11458.852551    0.531D-06 0.861D-12
+                            Exc = -317.791799957      Eck =  11776.6443506    
+                              N = 434.00001895    
+                            current damping = 1.950
+ 
+          Norm of current diis error: 0.24943E-03
+          max. resid. norm for Fia-block=  9.041D-05 for orbital    213a         
+          max. resid. fock norm         =  9.394D-05 for orbital    213a         
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  30  -4203.8718794945    -25626.708378     11458.854042    0.510D-06 0.833D-12
+                            Exc = -317.791826398      Eck =  11776.6458683    
+                              N = 434.00001895    
+                            current damping = 2.000
+ 
+          Norm of current diis error: 0.20043E-03
+          max. resid. norm for Fia-block=  7.337D-05 for orbital    213a         
+          max. resid. fock norm         =  7.608D-05 for orbital    213a         
+          mo-orthogonalization: Cholesky decomposition
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  31  -4203.8718795322    -25626.706964     11458.852628    0.405D-06 0.810D-12
+                            Exc = -317.791809234      Eck =  11776.6444370    
+                              N = 434.00001895    
+                            current damping = 2.050
+ 
+          Norm of current diis error: 0.16867E-03
+          max. resid. norm for Fia-block=  5.795D-05 for orbital    213a         
+          max. resid. fock norm         =  6.072D-05 for orbital    213a         
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  32  -4203.8718795593    -25626.708773     11458.854437    0.321D-06 0.788D-12
+                            Exc = -317.791838547      Eck =  11776.6462758    
+                              N = 434.00001895    
+                            current damping = 2.100
+ 
+          Norm of current diis error: 0.14943E-03
+          max. resid. norm for Fia-block=  4.742D-05 for orbital    213a         
+          max. resid. fock norm         =  5.057D-05 for orbital    213a         
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  33  -4203.8718795752    -25626.706999     11458.852664    0.259D-06 0.772D-12
+                            Exc = -317.791801941      Eck =  11776.6444655    
+                              N = 434.00001895    
+                            current damping = 2.150
+ 
+          Norm of current diis error: 0.12916E-03
+          max. resid. norm for Fia-block=  4.052D-05 for orbital    213a         
+          max. resid. fock norm         =  4.273D-05 for orbital    213a         
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  34  -4203.8718795864    -25626.708067     11458.853731    0.218D-06 0.756D-12
+                            Exc = -317.791825437      Eck =  11776.6455563    
+                              N = 434.00001895    
+                            current damping = 2.200
+ 
+          Norm of current diis error: 0.10008E-03
+          max. resid. norm for Fia-block=  3.768D-05 for orbital    213a         
+          max. resid. fock norm         =  3.907D-05 for orbital    213a         
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  35  -4203.8718795898    -25626.707552     11458.853216    0.193D-06 0.839D-12
+                            Exc = -317.791817468      Eck =  11776.6450331    
+                              N = 434.00001895    
+                            current damping = 2.250
+ 
+          Norm of current diis error: 0.82567E-04
+          max. resid. norm for Fia-block=  3.191D-05 for orbital    213a         
+          max. resid. fock norm         =  3.308D-05 for orbital    213a         
+          mo-orthogonalization: Cholesky decomposition
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  36  -4203.8718795949    -25626.708095     11458.853759    0.162D-06 0.837D-12
+                            Exc = -317.791824390      Eck =  11776.6455833    
+                              N = 434.00001895    
+                            current damping = 2.300
+ 
+          Norm of current diis error: 0.70191E-04
+          max. resid. norm for Fia-block=  2.530D-05 for orbital    213a         
+          max. resid. fock norm         =  2.654D-05 for orbital    213a         
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  37  -4203.8718795942    -25626.707361     11458.853025    0.128D-06 0.837D-12
+                            Exc = -317.791811839      Eck =  11776.6448367    
+                              N = 434.00001895    
+                            current damping = 2.350
+ 
+          Norm of current diis error: 0.63245E-04
+          max. resid. norm for Fia-block=  1.926D-05 for orbital    213a         
+          max. resid. fock norm         =  2.009D-05 for orbital    213a         
+
+ ENERGY & DENSITY CONVERGED !
+
+
+ ITERATION  ENERGY          1e-ENERGY        2e-ENERGY     RMS[dD(SAO)]   TOL
+  38  -4203.8718795960    -25626.707653     11458.853317    0.949D-07 0.837D-12
+                            Exc = -317.791819042      Eck =  11776.6451365    
+                              N = 434.00001895    
+                            current damping = 2.400
+ 
+          Norm of current diis error: 0.52968E-04
+          max. resid. norm for Fia-block=  1.800D-05 for orbital    213a         
+          max. resid. fock norm         =  1.864D-05 for orbital    213a         
+
+ End of SCF iterations
+
+   convergence criteria satisfied after    38 iterations
+
+
+   *************************************************************************
+   ironII                                                                   
+   *************************************************************************
+
+
+                  ------------------------------------------ 
+                 |  total energy      =  -4203.87187959600  |
+                  ------------------------------------------ 
+                 :  kinetic energy    =   4176.81487983438  :
+                 :  potential energy  =  -8380.68675943037  :
+                 :  virial theorem    =      1.99356379059  :
+                 :  wavefunction norm =      1.00000000000  :
+                  .......................................... 
+
+
+ <geterg> : there is no data group $energy 
+
+
+ <skperg> : $end is missing 
+
+
+ orbitals $scfmo  will be written to file mos
+
+    irrep                213a        214a        215a        216a        217a   
+ eigenvalues H         -0.18484    -0.17381    -0.17001    -0.16653    -0.16120
+            eV          -5.0299     -4.7297     -4.6263     -4.5317     -4.3866
+ occupation              2.0000      2.0000      2.0000      2.0000      2.0000
+
+    irrep                218a        219a        220a        221a        222a   
+ eigenvalues H         -0.05432    -0.05257    -0.00188     0.02831     0.03100
+            eV          -1.4782     -1.4305     -0.0512      0.7703      0.8435
+ 
+ 
+ 
+ 
+ ==============================================================================
+                           electrostatic moments
+ ==============================================================================
+
+ reference point for electrostatic moments:    0.00000   0.00000   0.00000
+
+ 
+              nuc           elec       ->  total
+ ------------------------------------------------------------------------------
+                          charge      
+ ------------------------------------------------------------------------------
+         434.000000    -434.000000      -0.000000
+ 
+ ------------------------------------------------------------------------------
+                       dipole moment  
+ ------------------------------------------------------------------------------
+   x  134755.809186 -134756.335958      -0.526772
+   y  128939.678903 -128938.613632       1.065271
+   z   88446.268786  -88446.629688      -0.360902
+ 
+   | dipole moment | =     1.2420 a.u. =     3.1568 debye 
+ 
+ ------------------------------------------------------------------------------
+                     quadrupole moment
+ ------------------------------------------------------------------------------
+  xx41853307.417920***************    -563.563714
+  yy38319742.304444***************     374.792705
+  zz18033749.929960***************    -389.392193
+  xy40034348.844698***************     175.853567
+  xz27459667.866668***************    -201.963901
+  yz26276388.386705***************     119.726225
+ 
+     1/3  trace=    -192.721067
+     anisotropy=    1002.775305
+
+
+
+ ==============================================================================
+                  MULLIKEN POPULATION ANALYSIS (CAO-BASIS)
+ ==============================================================================
+
+         BRUTTO POPULATIONS  
+ 
+       values displayed are larger than   0.010000
+ 
+ 
+ atomic populations from total density:
+ 
+ atom      charge    n(s)      n(p)      n(d)      n(f)      n(g)
+     1h      0.03330   0.94301   0.02369
+     2c f   -0.07800   3.05184   2.99867   0.02749
+     3h      0.05737   0.91903   0.02360
+     4c f    0.02259   2.98613   2.95512   0.03616
+     5h      0.04241   0.93464   0.02295
+     6h      0.04501   0.93192   0.02307
+     7n     -0.14250   3.38541   3.73086   0.02623
+     8h      0.14180   0.81368   0.04452
+     9c     -0.06841   3.06821   2.94205   0.05816
+    10c      0.19983   3.06756   2.66159   0.07102
+    11h      0.07725   0.89750   0.02525
+    12n     -0.27322   3.51947   3.72322   0.03053
+    13c      0.06159   3.18684   2.70186   0.04971
+    14h      0.04182   0.93327   0.02492
+    15h      0.04852   0.92783   0.02365
+    16h      0.04534   0.93135   0.02331
+    17c f   -0.06467   3.03399   3.00349   0.02718
+    18h      0.05662   0.91976   0.02362
+    19c f   -0.18036   3.12732   3.01548   0.03756
+    20h      0.07429   0.90311   0.02260
+    21h      0.09574   0.88127   0.02299
+    22s     -0.08307   5.88480  10.11334   0.08493
+    23h      0.04268   0.93380   0.02352
+    24h      0.04940   0.92693   0.02367
+    25c f   -0.07352   3.02460   3.02085   0.02807
+    26h      0.05285   0.92359   0.02355
+    27c f   -0.18144   3.13978   3.00433   0.03733
+    28h      0.07293   0.90510   0.02197
+    29h      0.10082   0.87672   0.02246
+    30s     -0.09394   5.88779  10.12271   0.08344
+    31h      0.04446   0.93099   0.02455
+    32h      0.08229   0.89332   0.02439
+    33c f   -0.09329   3.05560   3.00965   0.02803
+    34h      0.03405   0.94224   0.02371
+    35c f    0.01153   2.96533   2.98509   0.03805
+    36h      0.03887   0.93778   0.02335
+    37h      0.04009   0.93682   0.02308
+    38n     -0.14228   3.38866   3.72741   0.02621
+    39h      0.14293   0.81243   0.04464
+    40c     -0.05833   3.06018   2.93841   0.05974
+    41c      0.19958   3.06688   2.66308   0.07046
+    42h      0.07322   0.90203   0.02475
+    43n     -0.26252   3.48779   3.74294   0.03179
+    44c      0.07561   3.17259   2.70108   0.05072
+    45h      0.04321   0.93190   0.02488
+    46h      0.04821   0.92814   0.02366
+    47fe f   0.59827   6.37438  12.55790   6.46756   0.00188
+    48n     -0.31553   3.50302   3.78423   0.02828
+    49n     -0.33357   3.51655   3.78889   0.02813
+    50n     -0.30951   3.51066   3.77050   0.02835
+    51n     -0.34211   3.51994   3.79392   0.02825
+    52c      0.14211   3.04854   2.74579   0.06355
+    53c     -0.18588   3.11629   3.02568   0.04391
+    54c     -0.18580   3.11834   3.02347   0.04399
+    55c      0.16029   3.04040   2.73611   0.06321
+    56c      0.15401   3.05099   2.73163   0.06337
+    57c     -0.17722   3.12626   3.00685   0.04411
+    58c     -0.06560   3.12863   2.89494   0.04203
+    59c      0.12056   3.05466   2.76042   0.06436
+    60c      0.12983   3.04655   2.75917   0.06444
+    61c     -0.19355   3.12308   3.02648   0.04399
+    62c     -0.05407   3.10018   2.91168   0.04221
+    63c      0.18250   3.04136   2.71282   0.06332
+    64c      0.12052   3.05573   2.76057   0.06318
+    65c     -0.18741   3.12396   3.01954   0.04392
+    66c     -0.18194   3.12003   3.01807   0.04384
+    67c      0.09264   3.06858   2.77518   0.06359
+    68c     -0.15268   3.24698   2.87225   0.03345
+    69h     -0.01811   0.99408   0.02403
+    70c     -0.14932   3.23496   2.88095   0.03341
+    71h     -0.01623   0.99202   0.02421
+    72c     -0.15435   3.22630   2.89407   0.03398
+    73h     -0.02388   0.99867   0.02521
+    74c     -0.14146   3.22802   2.88006   0.03338
+    75h     -0.01902   0.99441   0.02461
+    76c      0.05421   2.90908   3.00867   0.02804
+    77h      0.02633   0.94947   0.02421
+    78h      0.04619   0.92959   0.02422
+    79h      0.04841   0.92733   0.02426
+    80c      0.05603   2.90814   3.00774   0.02809
+    81h      0.02739   0.94839   0.02423
+    82h      0.04327   0.93250   0.02423
+    83h      0.04561   0.93017   0.02421
+    84c      0.05604   2.90763   3.00879   0.02754
+    85h      0.04766   0.92802   0.02432
+    86h      0.04085   0.93501   0.02414
+    87h      0.04403   0.93057   0.02540
+    88c     -0.20849   3.15575   3.00657   0.04616
+    89h      0.07267   0.90552   0.02181
+    90c      0.00670   3.01079   2.95493   0.02758
+    91h      0.04797   0.92838   0.02365
+    92h      0.04699   0.92936   0.02365
+    93h      0.04704   0.92934   0.02362
+    94c      0.07526   2.89037   3.00620   0.02817
+    95h      0.04889   0.92691   0.02420
+    96h      0.04379   0.93180   0.02441
+    97h      0.01362   0.96141   0.02496
+    98c     -0.21117   3.15387   3.01074   0.04656
+    99h      0.07274   0.90511   0.02215
+   100c      0.02807   2.99254   2.95179   0.02760
+   101h      0.04735   0.92901   0.02364
+   102h      0.04585   0.92973   0.02442
+   103h      0.03947   0.93694   0.02360
+   104c      0.05550   2.91008   3.00641   0.02802
+   105h      0.05051   0.92524   0.02425
+   106h      0.02683   0.94896   0.02420
+   107h      0.04502   0.93072   0.02426
+   108c      0.05841   2.90808   3.00544   0.02807
+   109h      0.02726   0.94852   0.02422
+   110h      0.04452   0.93126   0.02422
+   111h      0.04503   0.93071   0.02426
+ 
+ moments (from total density versus population analysis)
+ <charge> =            -0.000000           -0.000000
+ <x   >   =            -0.526772           -0.153743
+ <y   >   =             1.065271            0.159659
+ <z   >   =            -0.360902           -0.296611
+ 
+ 
+ MULLIKEN BRUTTO POPULATIONS FOR SELECTED MOS:
+
+   215a        energy/a.u.:     -0.1700108
+ atom      total       s         p         d         f
+    12n      0.01233   0.00346   0.00883   0.00004
+    47fe f   0.64580   0.00008   0.00250   0.64314   0.00008
+    48n      0.10697  -0.00001   0.10639   0.00059
+    49n      0.10448  -0.00001   0.10395   0.00054
+    50n      0.14078   0.00000   0.14009   0.00070
+    51n      0.11660   0.00000   0.11599   0.00060
+    68c      0.19330  -0.00026   0.19354   0.00003
+    70c      0.19515   0.00002   0.19512   0.00002
+    72c      0.18374  -0.00054   0.18426   0.00002
+    74c      0.19123  -0.00020   0.19140   0.00003
+ 
+   216a        energy/a.u.:     -0.1665344
+ atom      total       s         p         d         f
+    41c      0.01155   0.00136   0.01015   0.00003
+    47fe f   1.45119   0.00014   0.00018   1.45086   0.00000
+    49n      0.02927   0.00004   0.02781   0.00142
+    51n      0.03025  -0.00004   0.02885   0.00143
+    53c      0.01726   0.00001   0.01724   0.00002
+    55c      0.02468  -0.00000   0.02461   0.00007
+    56c      0.03074  -0.00006   0.03017   0.00063
+    57c      0.03917   0.00002   0.03847   0.00069
+    58c      0.05947  -0.00000   0.05911   0.00037
+    59c      0.01533  -0.00002   0.01455   0.00080
+    61c      0.01985   0.00003   0.01978   0.00004
+    63c      0.03441   0.00002   0.03438   0.00001
+    64c      0.03843  -0.00003   0.03788   0.00058
+    65c      0.03124   0.00001   0.03049   0.00075
+    66c      0.05700   0.00003   0.05666   0.00032
+ 
+   217a        energy/a.u.:     -0.1612026
+ atom      total       s         p         d         f
+    10c      0.02292   0.00005   0.02274   0.00013
+    38n      0.01525  -0.00005   0.01498   0.00032
+    41c      0.04739   0.00059   0.04657   0.00024
+    44c      0.01041   0.00004   0.01023   0.00014
+    47fe f   1.41283   0.00000  -0.00003   1.41286   0.00000
+    48n      0.04151   0.00001   0.04002   0.00148
+    52c      0.03101  -0.00011   0.03024   0.00087
+    53c      0.03635   0.00001   0.03573   0.00061
+    54c      0.04959   0.00002   0.04921   0.00037
+    55c      0.01191   0.00001   0.01097   0.00092
+    57c      0.01592   0.00003   0.01585   0.00005
+    59c      0.02423   0.00001   0.02404   0.00018
+    60c      0.03071  -0.00005   0.03047   0.00029
+    61c      0.02716   0.00006   0.02649   0.00061
+    62c      0.04114  -0.00033   0.04114   0.00033
+    63c      0.01229   0.00007   0.01182   0.00041
+    65c      0.01777  -0.00001   0.01776   0.00003
+    67c      0.02977  -0.00003   0.02976   0.00003
+    74c      0.01011   0.00022   0.00973   0.00016
+ 
+ 
+ ==============================================================================
+ 
+HOMO-LUMO Separation
+ HOMO         :   -0.16120265 H =     -4.38655 eV
+ LUMO         :   -0.05432395 H =     -1.47823 eV
+ HOMO-LUMO gap:    0.10687870 H =     +2.90832 eV
+ 
+ ==============================================================================
+
+
+    ------------------------------------------------------------------------
+         total  cpu-time :  2 hours  9 minutes and 52 seconds
+         total wall-time :  8 minutes and 41 seconds
+    ------------------------------------------------------------------------
+
+   ****  ridft : all done  ****
+
+
+    2024-06-22 12:20:18.817 
+
